@@ -1,40 +1,26 @@
 #ifndef TREE_COMMON_H
 #define TREE_COMMON_H
 
-#include "..\Operations.h"
+#include "Operations.h"
 
 enum types_of_node{
 
-    CONST_NODE = 0,
-    OPERATION_NODE, = 1
-    VARIABLE_NODE = 5
+    CONST_NODE      = 0,
+    OPERATION_NODE  = 1,
+    VARIABLE_NODE   = 2
 };
 
 enum branch_codes{
 
-    BRANCH_LEFT = 0,
-    BRANCH_RIGHT
-};
-
-enum var_codes{
-
-    X_VAR = 0,
-    Y_VAR,
-    Z_VAR
-};
-
-struct calc_context_t{
-
-    double x_value;
-    double y_value;
-    double z_value;
+    BRANCH_LEFT  = 0,
+    BRANCH_RIGHT = 1
 };
 
 union node_value_t{
 
     double          const_value   ;
     operation_codes operation_code;
-    var_codes       var_code      ;
+    int             var_num       ;
 };
 
 struct node_full_value_t{

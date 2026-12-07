@@ -1,10 +1,10 @@
-#ifndef VISUALIZATION_H
-#define VISUALIZATION_H
+#ifndef TREE_VISUALIZATION_H
+#define TREE_VISUALIZATION_H
 
 #include "..\Common.h"
-#include "Tree.h"
+#include "TreeOperations.h"
 #include "TreeTextFormat.h"
-#include "..\TexLogPrinting.h"
+
 
 const int         LEN_OF_STR_FOR_SYS_CALL = 250;
 

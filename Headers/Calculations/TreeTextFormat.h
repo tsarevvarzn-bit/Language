@@ -9,7 +9,7 @@
 
 
 #include "..\Common.h"
-#include "Tree.h"
+#include "TreeOperations.h"
 
 return_codes printTreeInFile      (const node_t* const root_p, const char* const name_of_out_file);
 void         printSubtreeInFile   (const node_t* const root_p, FILE* const out_file_p);
@@ -30,8 +30,8 @@ return_codes parseVarValue      (const char* const        tree_text   ,
                                  node_full_value_t* const full_value_p);
 
 return_codes parseConstValue    (const char* const        tree_text   ,
-                                size_t* const            symbol_idx_p,
-                                node_full_value_t* const full_value_p);
+                                size_t* const             symbol_idx_p,
+                                node_full_value_t* const  full_value_p);
 
 return_codes parseOperationValue(const char* const        tree_text   ,
                                  size_t* const            symbol_idx_p,
