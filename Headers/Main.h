@@ -4,7 +4,8 @@
 #include "assert.h"
 #include "stdio.h"
 
-#include ".\Calculations\NodeType.h"
-#include ".\Parser.h"
+#include ".\Tree\NodeType.h"
+#include ".\Tree\TreeVisualization.h"
+#include "Parser.h"
 
 #endif

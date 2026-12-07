@@ -8,5 +8,5 @@ int main(){
 
     node_t* result = getG(str, &counter);
 
-    printf("Result: %d", result);
+    visualizeTree(result);
 }

@@ -9,10 +9,10 @@ const double EXP_CONST = 2.718;
 
 enum operation_codes{
 
-    ADD    ,
-    SUB    ,
-    MUL    ,
-    DIV    ,
+    OP_ADD    ,
+    OP_SUB    ,
+    OP_MUL    ,
+    OP_DIV    ,
 
     SIN    ,
     COS    ,

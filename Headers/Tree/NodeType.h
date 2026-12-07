@@ -1,7 +1,7 @@
 #ifndef TREE_COMMON_H
 #define TREE_COMMON_H
 
-#include "Operations.h"
+#include "..\Operations.h"
 
 enum types_of_node{
 

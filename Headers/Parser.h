@@ -2,11 +2,13 @@
 #define PARSER_H
 
 #include "Common.h"
+#include ".\Tree\NodeType.h"
+#include ".\Tree\TreeOperations.h"
 
-int getG            (const char* const str, int* const counter_p);
-int getExpression   (const char* const str, int* const counter_p);
-int getMulDiv       (const char* const str, int* const counter_p);
-int getParenthesis  (const char* const str, int* const counter_p);
-int getNumber       (const char* const str, int* const counter_p);
+node_t* getG            (const char* const str, int* const counter_p);
+node_t* getExpression   (const char* const str, int* const counter_p);
+node_t* getMulDiv       (const char* const str, int* const counter_p);
+node_t* getParenthesis  (const char* const str, int* const counter_p);
+node_t* getNumber       (const char* const str, int* const counter_p);
 
 #endif

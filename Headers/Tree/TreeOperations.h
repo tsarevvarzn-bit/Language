@@ -19,8 +19,7 @@ void         deleteTree       (node_t* const root_p);
 void         deleteSubTree    (node_t* const parent_p, branch_codes branch_code);
 
 node_t**     getBranchPointer (node_t* const parent_p, const branch_codes branch_code);
+
 node_t*      createCopy       (const node_t* const root_p);
-//
-// void         replaceRootWithSubtree(node_t* const root_p, const branch_codes branch_code);
 
 #endif
