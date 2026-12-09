@@ -7,9 +7,9 @@
 
 node_t* createNode     (node_full_value_t full_value, node_t* left_p, node_t* right_p);
 
-node_t* createConstNode(double          value, node_t* left_p, node_t* right_p);
-node_t* createVarNode  (int             value, node_t* left_p, node_t* right_p);
-node_t* createOpNode   (operation_codes value, node_t* left_p, node_t* right_p);
+node_t* createConstNode(double            value, node_t* left_p, node_t* right_p);
+node_t* createVarNode  (const char* const value, node_t* left_p, node_t* right_p);
+node_t* createOpNode   (operation_codes   value, node_t* left_p, node_t* right_p);
 
 node_t* createSheet      (node_t* const parent_p, branch_codes branch_code, node_full_value_t full_value);
 

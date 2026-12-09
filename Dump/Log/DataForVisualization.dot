@@ -17,42 +17,49 @@ digraph {
         style = filled
         fillcolor = "yellow"
     ]
-    "0000029AA81EF0D0" [label = "+", fillcolor = "yellow"]
+    "0000025481D8F0D0" [label = "+", fillcolor = "yellow"]
 
-    "0000029AA81EF070" [label = "*", fillcolor = "yellow"]
+    "0000025481D8F370" [label = "*", fillcolor = "yellow"]
 
-    "0000029AA81EF250" [label = "+", fillcolor = "yellow"]
+    "0000025481D8F250" [label = "*", fillcolor = "yellow"]
 
-    "0000029AA81EF040" [label = "10", fillcolor = "#40b940"]
+    "0000025481D8F1F0" [label = "+", fillcolor = "yellow"]
 
-    "0000029AA81EF0A0" [label = "4", fillcolor = "#40b940"]
+    "0000025481D8F130" [label = "10", fillcolor = "#40b940"]
 
-   "0000029AA81EF250"->"0000029AA81EF040"
-   "0000029AA81EF250"->"0000029AA81EF0A0"
-   {rank=same; "0000029AA81EF040"; "0000029AA81EF040"}
-    "0000029AA81EF1F0" [label = "2", fillcolor = "#40b940"]
+    "0000025481D8F040" [label = "valueOfNode", fillcolor = "#4fb6b6"]
 
-   "0000029AA81EF070"->"0000029AA81EF250"
-   "0000029AA81EF070"->"0000029AA81EF1F0"
-   {rank=same; "0000029AA81EF250"; "0000029AA81EF250"}
-    "0000029AA81EF2E0" [label = "*", fillcolor = "yellow"]
+   "0000025481D8F1F0"->"0000025481D8F130"
+   "0000025481D8F1F0"->"0000025481D8F040"
+   {rank=same; "0000025481D8F130"; "0000025481D8F130"}
+    "0000025481D8F0A0" [label = "2", fillcolor = "#40b940"]
 
-    "0000029AA81EF2B0" [label = "3", fillcolor = "#40b940"]
+   "0000025481D8F250"->"0000025481D8F1F0"
+   "0000025481D8F250"->"0000025481D8F0A0"
+   {rank=same; "0000025481D8F1F0"; "0000025481D8F1F0"}
+    "0000025481D8F100" [label = "5", fillcolor = "#40b940"]
 
-    "0000029AA81EF010" [label = "-", fillcolor = "yellow"]
+   "0000025481D8F370"->"0000025481D8F250"
+   "0000025481D8F370"->"0000025481D8F100"
+   {rank=same; "0000025481D8F250"; "0000025481D8F250"}
+    "0000025481D8F310" [label = "*", fillcolor = "yellow"]
 
-    "0000029AA81EF280" [label = "10", fillcolor = "#40b940"]
+    "0000025481D8F280" [label = "3", fillcolor = "#40b940"]
 
-    "0000029AA81EF370" [label = "7", fillcolor = "#40b940"]
+    "0000025481D8F220" [label = "-", fillcolor = "yellow"]
 
-   "0000029AA81EF010"->"0000029AA81EF280"
-   "0000029AA81EF010"->"0000029AA81EF370"
-   {rank=same; "0000029AA81EF280"; "0000029AA81EF280"}
-   "0000029AA81EF2E0"->"0000029AA81EF2B0"
-   "0000029AA81EF2E0"->"0000029AA81EF010"
-   {rank=same; "0000029AA81EF2B0"; "0000029AA81EF2B0"}
-   "0000029AA81EF0D0"->"0000029AA81EF070"
-   "0000029AA81EF0D0"->"0000029AA81EF2E0"
-   {rank=same; "0000029AA81EF070"; "0000029AA81EF070"}
+    "0000025481D8F010" [label = "10", fillcolor = "#40b940"]
+
+    "0000025481D8F2B0" [label = "7", fillcolor = "#40b940"]
+
+   "0000025481D8F220"->"0000025481D8F010"
+   "0000025481D8F220"->"0000025481D8F2B0"
+   {rank=same; "0000025481D8F010"; "0000025481D8F010"}
+   "0000025481D8F310"->"0000025481D8F280"
+   "0000025481D8F310"->"0000025481D8F220"
+   {rank=same; "0000025481D8F280"; "0000025481D8F280"}
+   "0000025481D8F0D0"->"0000025481D8F370"
+   "0000025481D8F0D0"->"0000025481D8F310"
+   {rank=same; "0000025481D8F370"; "0000025481D8F370"}
 
 }

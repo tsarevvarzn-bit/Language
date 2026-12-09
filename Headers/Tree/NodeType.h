@@ -18,9 +18,9 @@ enum branch_codes{
 
 union node_value_t{
 
-    double          const_value   ;
-    operation_codes operation_code;
-    int             var_code      ;
+    double            const_value   ;
+    operation_codes   operation_code;
+    char*             var_name      ;
 };
 
 struct node_full_value_t{

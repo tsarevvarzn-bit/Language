@@ -37,9 +37,9 @@ node_t* createConstNode(double value, node_t* left_p, node_t* right_p){
     return createNode(full_node_value, left_p, right_p);
 }
 
-node_t* createVarNode(int value, node_t* left_p, node_t* right_p){
+node_t* createVarNode(const char* const value, node_t* left_p, node_t* right_p){
 
-    node_full_value_t full_node_value = {.node_type = VARIABLE_NODE, .value = { .var_code  = value}};
+    node_full_value_t full_node_value = {.node_type = VARIABLE_NODE, .value = { .var_name  = strdup(value)}};
 
     return createNode(full_node_value, left_p, right_p);
 }

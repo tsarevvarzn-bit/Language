@@ -2,7 +2,7 @@
 
 int main(){
 
-    const char* const str = "(10+4)*2+3*(10-7)$";
+    const char* const str = "(10+valueOfNode)*2*5+3*(10-7)$";
 
     int counter = 0;
 

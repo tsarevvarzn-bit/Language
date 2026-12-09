@@ -218,25 +218,25 @@ return_codes parseVarValue(const char* const        tree_text   ,
 
     full_value_p->node_type = VARIABLE_NODE;
 
-    if(tree_text[*symbol_idx_p] == 'x'){
+    // if(tree_text[*symbol_idx_p] == 'x'){
 
-        full_value_p->value.var_code = 0;
+    //     full_value_p->value.var_code = 0;
 
-    }else if(tree_text[*symbol_idx_p] == 'y'){
+    // }else if(tree_text[*symbol_idx_p] == 'y'){
 
-        full_value_p->value.var_code = 1;
+    //     full_value_p->value.var_code = 1;
 
-    }else if(tree_text[*symbol_idx_p] == 'z'){
+    // }else if(tree_text[*symbol_idx_p] == 'z'){
 
-        full_value_p->value.var_code = 2;
+    //     full_value_p->value.var_code = 2;
 
-    }else{
+    // }else{
 
-        printf(RED_COLOR "ERROR: incorrect data in file of tree, in %llu idx variable with name: <%c>\n" DEFAULT_COLOR,
-        *symbol_idx_p, tree_text[*symbol_idx_p]);
+    //     printf(RED_COLOR "ERROR: incorrect data in file of tree, in %llu idx variable with name: <%c>\n" DEFAULT_COLOR,
+    //     *symbol_idx_p, tree_text[*symbol_idx_p]);
 
-        return RET_ERROR;
-    }
+    //     return RET_ERROR;
+    // }
 
     return RET_CORRECT;
 }
@@ -336,27 +336,7 @@ void printVar(FILE* const out_file_p, const node_full_value_t node_full_value){
     assert(out_file_p);
     assert(node_full_value.node_type == VARIABLE_NODE);
 
-    switch(node_full_value.value.var_code){
-
-        case 0:
-
-            fprintf(out_file_p, "x");
-            break;
-
-        case 1:
-
-            fprintf(out_file_p, "y");
-            break;
-
-        case 2:
-
-            fprintf(out_file_p, "z");
-            break;
-
-        default:
-
-            printf(RED_COLOR "ERROR: incorrect value of node: incorrect operation\n" DEFAULT_COLOR);
-    }
+    fprintf(out_file_p, "%s", node_full_value.value.var_name);
 }
 
 void printNodeType(FILE* const out_file_p, const node_full_value_t node_full_value){
