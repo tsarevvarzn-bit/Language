@@ -37,4 +37,10 @@ struct node_t{
     node_full_value_t full_value;
 };
 
+struct token_t{
+
+    node_t* node_p     ;
+    int     idx_in_code;
+}
+
 #endif

@@ -6,6 +6,7 @@
 #include "Common.h"
 
 // const double EXP_CONST = 2.718;
+const int MAX_LEN_OF_OP_NAME = 20;
 
 enum operation_codes{
 
