@@ -10,7 +10,7 @@
 
 const double EPSILON = 0.0001;
 
-node_t*   copyAndSimplifyTree(const node_t* const root_p);
+node_t* simplifyTree(node_t* const root_p);
 
 bool   simplifyConstSubtrees(      node_t* const orig_func_root_p);
 bool   simplifyConstSubtree (      node_t*       orig_func_root_p, const double value_of_tree);

@@ -11,6 +11,10 @@
 const int LEN_OF_STR_BUFFER     = 500;
 const int SYSTEM_CORRECT_RETURN =   0;
 
+const char* const LOG_FILE_NAME    = ".\\Dump\\LogFile.html";
+
+FILE* printError(const char* const str);
+FILE* printInLog(const char* const str);
 
 enum return_codes{
 
@@ -40,6 +44,18 @@ enum return_codes{
 
     #define ON_DEBUG_CONSOLE(...)
     #define OFF_DEBUG_CONSOLE(...) __VA_ARGS__
+
+#endif
+
+#ifdef LOG
+
+    #define ON_LOG(...) __VA_ARGS__
+    #define OFF_LOG(...)
+
+#else
+
+    #define ON_LOG(...)
+    #define OFF_LOG(...) __VA_ARGS__
 
 #endif
 

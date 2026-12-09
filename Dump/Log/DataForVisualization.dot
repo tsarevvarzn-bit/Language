@@ -1,0 +1,58 @@
+digraph {
+
+    graph [
+        rankdir=TB,
+        nodesep=0.5,
+        ranksep=0.8,
+        bgcolor="#312d4b"
+    ]
+
+    edge [
+        penwidth=5,
+        color="#0e6fbe",
+    ]
+
+    node [
+        shape=Mrecord
+        style = filled
+        fillcolor = "yellow"
+    ]
+    "0000029AA81EF0D0" [label = "+", fillcolor = "yellow"]
+
+    "0000029AA81EF070" [label = "*", fillcolor = "yellow"]
+
+    "0000029AA81EF250" [label = "+", fillcolor = "yellow"]
+
+    "0000029AA81EF040" [label = "10", fillcolor = "#40b940"]
+
+    "0000029AA81EF0A0" [label = "4", fillcolor = "#40b940"]
+
+   "0000029AA81EF250"->"0000029AA81EF040"
+   "0000029AA81EF250"->"0000029AA81EF0A0"
+   {rank=same; "0000029AA81EF040"; "0000029AA81EF040"}
+    "0000029AA81EF1F0" [label = "2", fillcolor = "#40b940"]
+
+   "0000029AA81EF070"->"0000029AA81EF250"
+   "0000029AA81EF070"->"0000029AA81EF1F0"
+   {rank=same; "0000029AA81EF250"; "0000029AA81EF250"}
+    "0000029AA81EF2E0" [label = "*", fillcolor = "yellow"]
+
+    "0000029AA81EF2B0" [label = "3", fillcolor = "#40b940"]
+
+    "0000029AA81EF010" [label = "-", fillcolor = "yellow"]
+
+    "0000029AA81EF280" [label = "10", fillcolor = "#40b940"]
+
+    "0000029AA81EF370" [label = "7", fillcolor = "#40b940"]
+
+   "0000029AA81EF010"->"0000029AA81EF280"
+   "0000029AA81EF010"->"0000029AA81EF370"
+   {rank=same; "0000029AA81EF280"; "0000029AA81EF280"}
+   "0000029AA81EF2E0"->"0000029AA81EF2B0"
+   "0000029AA81EF2E0"->"0000029AA81EF010"
+   {rank=same; "0000029AA81EF2B0"; "0000029AA81EF2B0"}
+   "0000029AA81EF0D0"->"0000029AA81EF070"
+   "0000029AA81EF0D0"->"0000029AA81EF2E0"
+   {rank=same; "0000029AA81EF070"; "0000029AA81EF070"}
+
+}

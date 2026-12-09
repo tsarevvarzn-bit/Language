@@ -6,6 +6,10 @@ void visualizeTree(const node_t* const root_p){
 
     FILE* out_dot_file_p = fopen(NAME_OF_DOT_DATA_FILE, "w");
 
+    if(out_dot_file_p == NULL){
+
+        printError("ERROR: can't open a dot file for visualization");
+    }
     static int num_of_vis = 0;
     num_of_vis++;
 

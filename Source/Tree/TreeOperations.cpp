@@ -1,10 +1,10 @@
-#include "..\..\Headers\Tree\NodeType.h"
+#include "..\..\Headers\Tree\TreeOperations.h"
 
 
 
 node_t* createNode(node_full_value_t full_value, node_t* left_p, node_t* right_p){
 
-    node_t* new_node_p = calloc(sizeof(node_t), 1);
+    node_t* new_node_p = (node_t*) calloc(sizeof(node_t), 1);
 
     if(new_node_p == NULL){
 
@@ -37,7 +37,7 @@ node_t* createConstNode(double value, node_t* left_p, node_t* right_p){
     return createNode(full_node_value, left_p, right_p);
 }
 
-node_t* createVarNode(var_codes value, node_t* left_p, node_t* right_p){
+node_t* createVarNode(int value, node_t* left_p, node_t* right_p){
 
     node_full_value_t full_node_value = {.node_type = VARIABLE_NODE, .value = { .var_code  = value}};
 
@@ -51,7 +51,7 @@ node_t* createOpNode(operation_codes value, node_t* left_p, node_t* right_p){
     return createNode(full_node_value, left_p, right_p);
 }
 
-return_codes createSheet(node_t* const parent_p, branch_codes branch_code, node_full_value_t full_value){
+node_t* createSheet(node_t* const parent_p, branch_codes branch_code, node_full_value_t full_value){
 
     assert(parent_p);
 
@@ -161,4 +161,34 @@ node_t* createCopy(const node_t* const root_p){
     }
 
     return createNode(root_p->full_value, createCopy(root_p->left_p), createCopy(root_p->right_p));
+}
+
+void replaceRootWithSubtree(node_t* const root_p, const branch_codes branch_code){
+
+    assert(root_p);
+
+    node_t* subtree_p = *getBranchPointer(root_p, branch_code);
+
+    assert(subtree_p);
+
+    root_p->full_value = subtree_p->full_value;
+    root_p->left_p     = subtree_p->left_p    ;
+    root_p->right_p    = subtree_p->right_p   ;
+
+    if(subtree_p->left_p != NULL){
+
+        subtree_p->left_p->parent_p = root_p;
+
+    }
+
+    if(subtree_p->right_p != NULL){
+
+        subtree_p->right_p->parent_p = root_p;
+
+    }
+
+    subtree_p->left_p  = NULL;
+    subtree_p->right_p = NULL;
+
+    deleteNode(subtree_p);
 }

@@ -20,7 +20,7 @@ union node_value_t{
 
     double          const_value   ;
     operation_codes operation_code;
-    int             var_num       ;
+    int             var_code      ;
 };
 
 struct node_full_value_t{

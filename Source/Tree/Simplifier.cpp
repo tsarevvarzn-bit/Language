@@ -33,7 +33,7 @@
 //     }
 // }
 
-node_t* SimplifyTree(node_t* const root_p){
+node_t* simplifyTree(node_t* const root_p){
 
     assert(root_p);
 
@@ -183,30 +183,30 @@ bool tryDeleteNeutralNode(node_t* root_p){
 
         switch(root_p->full_value.value.operation_code){
 
-            case ADD:       return optimizeAddSub(root_p);
-            case SUB:       return optimizeAddSub(root_p);
-            case MUL:       return optimizeMul(root_p);
-            case DIV:       return optimizeDiv(root_p);
+            case OP_ADD:       return optimizeAddSub(root_p);
+            case OP_SUB:       return optimizeAddSub(root_p);
+            case OP_MUL:       return optimizeMul(root_p);
+            case OP_DIV:       return optimizeDiv(root_p);
 
-            case SIN:       return false;
-            case COS:       return false;
-            case TG :       return false;
-            case CTG:       return false;
+            // case SIN:       return false;
+            // case COS:       return false;
+            // case TG :       return false;
+            // case CTG:       return false;
 
-            case ARC_SIN:   return false;
-            case ARC_COS:   return false;
-            case ARC_TG :   return false;
-            case ARC_CTG:   return false;
+            // case ARC_SIN:   return false;
+            // case ARC_COS:   return false;
+            // case ARC_TG :   return false;
+            // case ARC_CTG:   return false;
 
-            case SINH :     return false;
-            case COSH :     return false;
-            case TANH :     return false;
-            case CTANH:     return false;
+            // case SINH :     return false;
+            // case COSH :     return false;
+            // case TANH :     return false;
+            // case CTANH:     return false;
 
-            case POW   :    return optimizePow(root_p);
-            case LN    :    return false;
-            case LOGTHM:    return false;
-            case EXP   :    return false;
+            // case POW   :    return optimizePow(root_p);
+            // case LN    :    return false;
+            // case LOGTHM:    return false;
+            // case EXP   :    return false;
 
             default:
 
@@ -224,7 +224,7 @@ bool optimizeAddSub(node_t* root_p){
     assert(root_p->left_p);
     assert(root_p->right_p);
 
-    if(IS_LEFT(0) && root_p->full_value.value.operation_code != SUB){
+    if(IS_LEFT(0) && root_p->full_value.value.operation_code != OP_SUB){
 
         deleteSheet(root_p, BRANCH_LEFT);
 

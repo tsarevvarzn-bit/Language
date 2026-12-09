@@ -45,7 +45,7 @@ node_t* getExpression(const char* const str, int* const counter_p){
         }
     }
 
-    ON_DEBUG_CONSOLE(printf("getExpression result: %d\n", val);)
+    ON_DEBUG_CONSOLE(printf("getExpression result: %p\n", left_part);)
 
     return left_part;
 }

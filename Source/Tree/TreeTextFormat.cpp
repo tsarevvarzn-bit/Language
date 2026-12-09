@@ -93,7 +93,7 @@ return_codes startProcessingFile(node_t** const root_p_p, const char* const tree
         return RET_ERROR;
     }
 
-    if(createNode(root_p_p, full_value, NULL, NULL) == RET_ERROR){
+    if((*root_p_p = createNode(full_value, NULL, NULL)) == NULL){
 
         printf(RED_COLOR "ERROR: can't create a root of tree from file\n" DEFAULT_COLOR);
         return RET_ERROR;
@@ -156,7 +156,7 @@ return_codes processBranch(node_t* const parent_p, const char* const tree_text, 
 
     )
 
-    if(createSheet(parent_p, branch_code, full_value) == RET_ERROR){
+    if(createSheet(parent_p, branch_code, full_value) == NULL){
 
         return RET_ERROR;
     }
@@ -220,15 +220,15 @@ return_codes parseVarValue(const char* const        tree_text   ,
 
     if(tree_text[*symbol_idx_p] == 'x'){
 
-        full_value_p->value.var_code = X_VAR;
+        full_value_p->value.var_code = 0;
 
     }else if(tree_text[*symbol_idx_p] == 'y'){
 
-        full_value_p->value.var_code = Y_VAR;
+        full_value_p->value.var_code = 1;
 
     }else if(tree_text[*symbol_idx_p] == 'z'){
 
-        full_value_p->value.var_code = Z_VAR;
+        full_value_p->value.var_code = 2;
 
     }else{
 
@@ -338,17 +338,17 @@ void printVar(FILE* const out_file_p, const node_full_value_t node_full_value){
 
     switch(node_full_value.value.var_code){
 
-        case X_VAR:
+        case 0:
 
             fprintf(out_file_p, "x");
             break;
 
-        case Y_VAR:
+        case 1:
 
             fprintf(out_file_p, "y");
             break;
 
-        case Z_VAR:
+        case 2:
 
             fprintf(out_file_p, "z");
             break;
