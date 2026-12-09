@@ -1,5 +1,5 @@
-#ifndef TREE_VISUALIZATION_H
-#define TREE_VISUALIZATION_H
+#ifndef TREE_VIS_H
+#define TREE_VIS_H
 
 #include "..\Common.h"
 #include "TreeOperations.h"
