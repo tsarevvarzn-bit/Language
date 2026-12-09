@@ -44,9 +44,16 @@ node_t* createVarNode(const char* const value, node_t* left_p, node_t* right_p){
     return createNode(full_node_value, left_p, right_p);
 }
 
-node_t* createOpNode(operation_codes value, node_t* left_p, node_t* right_p){
+node_t* createOpNode(math_op_codes value, node_t* left_p, node_t* right_p){
 
-    node_full_value_t full_node_value = {.node_type = OPERATION_NODE, .value = { .operation_code = value}};
+    node_full_value_t full_node_value = {.node_type = MATH_OP_NODE, .value = { .math_op_code = value}};
+
+    return createNode(full_node_value, left_p, right_p);
+}
+
+node_t* createLangOpNode(lang_op_codes value, node_t* left_p, node_t* right_p){
+
+    node_full_value_t full_node_value = {.node_type = LANG_OP_NODE, .value = { .lang_op_code = value}};
 
     return createNode(full_node_value, left_p, right_p);
 }

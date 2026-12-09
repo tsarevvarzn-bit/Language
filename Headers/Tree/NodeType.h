@@ -6,8 +6,9 @@
 enum types_of_node{
 
     CONST_NODE      = 0,
-    OPERATION_NODE  = 1,
-    VARIABLE_NODE   = 2
+    MATH_OP_NODE    = 1,
+    VARIABLE_NODE   = 2,
+    LANG_OP_NODE    = 3,
 };
 
 enum branch_codes{
@@ -19,8 +20,9 @@ enum branch_codes{
 union node_value_t{
 
     double            const_value   ;
-    operation_codes   operation_code;
+    math_op_codes     math_op_code  ;
     char*             var_name      ;
+    lang_op_codes     lang_op_code  ;
 };
 
 struct node_full_value_t{
@@ -36,11 +38,5 @@ struct node_t{
     node_t*           right_p   ;
     node_full_value_t full_value;
 };
-
-struct token_t{
-
-    node_t* node_p     ;
-    int     idx_in_code;
-}
 
 #endif

@@ -8,7 +8,7 @@
 // const double EXP_CONST = 2.718;
 const int MAX_LEN_OF_OP_NAME = 20;
 
-enum operation_codes{
+enum math_op_codes{
 
     OP_ADD    ,
     OP_SUB    ,
@@ -38,7 +38,7 @@ enum operation_codes{
 
 typedef double (*function_t)(double, double);
 
-struct operation_t{
+struct math_op_t{
 
     const char*       txt_form     ;
     unsigned char     num_of_args  ;
@@ -73,7 +73,7 @@ double calcDiv(double left_arg, double right_arg);
 // double calcExp(double left_arg, double right_arg);
 
 
-const operation_t OPERATIONS[] = {
+const math_op_t MATH_OPS[] = {
 
     {.txt_form = "+"     , .num_of_args = 2, .calc_func_p = calcAdd   , .math_priority = 2},
     {.txt_form = "-"     , .num_of_args = 2, .calc_func_p = calcSub   , .math_priority = 2},
@@ -99,6 +99,20 @@ const operation_t OPERATIONS[] = {
     // {.txt_form = "ln"    , .num_of_args = 1, .calc_func_p = calcLn    , .math_priority = 0},
     // {.txt_form = "log"   , .num_of_args = 2, .calc_func_p = calcLog   , .math_priority = 0},
     // {.txt_form = "exp"   , .num_of_args = 1, .calc_func_p = calcExp   , .math_priority = 0}
+};
+
+enum lang_op_codes{
+
+    LEFT_P  = 0,
+    RIGHT_P = 1,
+    EQUAL   = 2
+};
+
+const char* const LANG_OPS[] = {
+
+    "(",
+    ")",
+    "="
 };
 
 #endif

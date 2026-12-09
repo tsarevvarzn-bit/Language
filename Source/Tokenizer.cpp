@@ -1,8 +1,30 @@
 #include "..\Headers\Tokenizer.h"
 
+token_t* createToken(node_t* node_p, int idx){
+
+    token_t* token_p = (token_t*) calloc(sizeof(token_t), 1);
+
+    if(token_p == NULL){
+
+        printError("ERROR: can't allocate memory to create new token\n");
+        return NULL;
+    }
+
+    token_p->node_p       = node_p;
+    token_p->token_idx    = idx   ;
+    token_p->next_token_p = NULL  ;
+
+    return token_p;
+}
+
 token_t* splitOnTokens(const char* txt){
 
     int idx = 0;
+
+    token_t* zero_token_p = createToken(NULL, -1);
+    token_t* last_token_p = zero_token_p;
+
+    node_t*  new_node_p    = NULL;
 
     while(txt[idx] != '\0'){
         
@@ -10,24 +32,31 @@ token_t* splitOnTokens(const char* txt){
 
         if(txt[idx] == '('){
 
-            createToken(LEFT_P);
+            new_node_p = createLangOpNode(LEFT_P, NULL, NULL);
+            last_token_p->next_token_p = createToken(new_node_p, idx);
             idx++;
             continue;
         }
         
         if(txt[idx] == ')'){
 
-            createToken(RIGHT_P);
+            new_node_p = createLangOpNode(RIGHT_P, NULL, NULL);
+            last_token_p->next_token_p = createToken(new_node_p, idx);
             idx++;
             continue;
         }
         
-        if(tryToParseOperation(txt, &idx))
+        if((last_token_p->next_token_p = tryToParseLangOp(txt, &idx)) != NULL)
+            continue;
+
+        if((last_token_p->next_token_p = tryToParseMathOp(txt, &idx)) != NULL)
             continue;
         
-        if(tryToParseVar(txt, %idx))
+        if((last_token_p->next_token_p = tryToParseVar   (txt, &idx)) != NULL)
             continue;   
     }
+
+    return zero_token_p;
 }
 
 void skipCommentsAndSpaces(const char* const txt, int* const idx_p){
@@ -89,18 +118,81 @@ void skipComment(const char* const txt, int* const idx_p){
     }
 }
 
-bool tryToParseOperation(const char* const txt, int* const idx_p){
+token_t* tryToParseLangOp(const char* const txt, int* const idx_p){
 
     assert(txt);
     assert(idx_p);
 
-    for(int i; i < sizeof(OPERATIONS) / sizeof(OPERATIONS[0]); i++){
+    token_t* new_token_p = NULL;
+    node_t*  new_node_p  = NULL;
 
-        if(strncmp(txt + (*idx_p), OPERATIONS[i].txt_form, MAX_LEN_OF_OP_NAME) == 0){
+    for(int i; i < sizeof(LANG_OPS) / sizeof(LANG_OPS[0]); i++){
 
-                create;
-                *(idx_p) += strnlen(OPERATIONS[i].txt_form, MAX_LEN_OF_OP_NAME);
-                return 
+        if(strncmp(txt + (*idx_p), LANG_OPS[i], MAX_LEN_OF_OP_NAME) == 0){
+
+                new_node_p  = createLangOpNode(i, NULL, NULL);
+                new_token_p = createToken(new_node_p, *idx_p);
+                *(idx_p) += strnlen(LANG_OPS[i], MAX_LEN_OF_OP_NAME);
+                break;
         }
     }
+
+    return new_token_p;
+}
+
+token_t* tryToParseMathOp(const char* const txt, int* const idx_p){
+
+    assert(txt);
+    assert(idx_p);
+
+    token_t* new_token_p = NULL;
+    node_t*  new_node_p  = NULL;
+
+    for(int i; i < sizeof(MATH_OPS) / sizeof(MATH_OPS[0]); i++){
+
+        if(strncmp(txt + (*idx_p), MATH_OPS[i].txt_form, MAX_LEN_OF_OP_NAME) == 0){
+
+                new_node_p  = createMathOpNode(i, NULL, NULL);
+                new_token_p = createToken(new_node_p, *idx_p);
+                *(idx_p) += strnlen(MATH_OPS[i].txt_form, MAX_LEN_OF_OP_NAME);
+        }
+    }
+
+    return new_token_p;
+}
+
+token_t* tryToParseVar(const char* const txt, int* const idx_p){
+
+    assert(txt);
+    assert(idx_p);
+
+    char name_of_var[MAX_LEN_OF_VAR_NAME + 1] = "";
+
+    if(! isalpha(txt[*idx_p])){
+
+        return NULL;
+    }
+
+    int i = 0;
+
+    while(isalpha(txt[*idx_p]) || isdigit(txt[*idx_p])){
+
+        if(i >= MAX_LEN_OF_VAR_NAME){
+
+            printf(RED_COLOR "SYNTAX ERROR: too long name of var (max %d symbols) in %d idx\n" DEFAULT_COLOR, MAX_LEN_OF_VAR_NAME, *idx_p);
+            printSyntaxError(txt, idx_p);
+            return NULL;
+        }
+
+        name_of_var[i] = txt[*idx_p];
+        
+        i++;
+        (*idx_p)++;
+    }
+
+    name_of_var[i] = '\0';
+
+    node_t* new_node_p = createVarNode(name_of_var, NULL, NULL);
+
+    return createToken(new_node_p, *idx_p);
 }
