@@ -44,7 +44,7 @@ node_t* createVarNode(const char* const value, node_t* left_p, node_t* right_p){
     return createNode(full_node_value, left_p, right_p);
 }
 
-node_t* createOpNode(math_op_codes value, node_t* left_p, node_t* right_p){
+node_t* createMathOpNode(math_op_codes value, node_t* left_p, node_t* right_p){
 
     node_full_value_t full_node_value = {.node_type = MATH_OP_NODE, .value = { .math_op_code = value}};
 

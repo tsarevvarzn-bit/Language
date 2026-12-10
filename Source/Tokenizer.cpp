@@ -17,7 +17,7 @@ token_t* createToken(node_t* node_p, int idx){
     return token_p;
 }
 
-token_t* splitOnTokens(const char* txt){
+token_t* splitOnTokens(const char* const txt){
 
     int idx = 0;
 
@@ -26,7 +26,9 @@ token_t* splitOnTokens(const char* txt){
 
     node_t*  new_node_p    = NULL;
 
-    while(txt[idx] != '\0'){
+    while(txt[idx] != '$' && txt[idx] != '\0'){
+
+        ON_DEBUG_CONSOLE(printf("Tokenization idx: %d, now str: <%s>\n", idx, txt + idx);)
         
         skipCommentsAndSpaces(txt, &idx);
 
@@ -51,12 +53,19 @@ token_t* splitOnTokens(const char* txt){
 
         if((last_token_p->next_token_p = tryToParseMathOp(txt, &idx)) != NULL)
             continue;
+
+        if((last_token_p->next_token_p = tryToParseNum(txt, &idx)) != NULL)
+            continue;
         
         if((last_token_p->next_token_p = tryToParseVar   (txt, &idx)) != NULL)
             continue;   
+
+        printf("ERROR of tokenization on idx: %d, now str: <%s>\n", idx, txt + idx);
+        
+        return NULL;
     }
 
-    return zero_token_p;
+    return zero_token_p->next_token_p;
 }
 
 void skipCommentsAndSpaces(const char* const txt, int* const idx_p){
@@ -71,7 +80,7 @@ void skipCommentsAndSpaces(const char* const txt, int* const idx_p){
         skipSpaces(txt, idx_p);
         skipComment(txt, idx_p);
 
-    } while (idx_prev != *idx_p);
+    } while (idx_prev != (*idx_p));
 }
 
 void skipSpaces(const char* const txt, int* const idx_p){
@@ -126,13 +135,13 @@ token_t* tryToParseLangOp(const char* const txt, int* const idx_p){
     token_t* new_token_p = NULL;
     node_t*  new_node_p  = NULL;
 
-    for(int i; i < sizeof(LANG_OPS) / sizeof(LANG_OPS[0]); i++){
+    for(int i; i < (int) (sizeof(LANG_OPS) / sizeof(LANG_OPS[0])); i++){
 
         if(strncmp(txt + (*idx_p), LANG_OPS[i], MAX_LEN_OF_OP_NAME) == 0){
 
-                new_node_p  = createLangOpNode(i, NULL, NULL);
+                new_node_p  = createLangOpNode((lang_op_codes)i, NULL, NULL);
                 new_token_p = createToken(new_node_p, *idx_p);
-                *(idx_p) += strnlen(LANG_OPS[i], MAX_LEN_OF_OP_NAME);
+                (*idx_p) += (int) strnlen(LANG_OPS[i], MAX_LEN_OF_OP_NAME);
                 break;
         }
     }
@@ -148,13 +157,13 @@ token_t* tryToParseMathOp(const char* const txt, int* const idx_p){
     token_t* new_token_p = NULL;
     node_t*  new_node_p  = NULL;
 
-    for(int i; i < sizeof(MATH_OPS) / sizeof(MATH_OPS[0]); i++){
+    for(int i; i < (int) (sizeof(MATH_OPS) / sizeof(MATH_OPS[0])); i++){
 
         if(strncmp(txt + (*idx_p), MATH_OPS[i].txt_form, MAX_LEN_OF_OP_NAME) == 0){
 
-                new_node_p  = createMathOpNode(i, NULL, NULL);
+                new_node_p  = createMathOpNode((math_op_codes) i, NULL, NULL);
                 new_token_p = createToken(new_node_p, *idx_p);
-                *(idx_p) += strnlen(MATH_OPS[i].txt_form, MAX_LEN_OF_OP_NAME);
+                (*idx_p) += (int) strnlen(MATH_OPS[i].txt_form, MAX_LEN_OF_OP_NAME);
         }
     }
 
@@ -195,4 +204,25 @@ token_t* tryToParseVar(const char* const txt, int* const idx_p){
     node_t* new_node_p = createVarNode(name_of_var, NULL, NULL);
 
     return createToken(new_node_p, *idx_p);
+}
+
+token_t* tryToParseNum(const char* const txt, int* const idx_p){
+
+    assert(txt);
+    assert(idx_p);
+
+    int  shift = 0;
+    bool isAfterDot = 0;
+
+    while(isdigit(txt[(*idx_p) + shift]) || ((! isAfterDot) && txt[(*idx_p) + shift] == '.')){
+
+        
+    }
+    
+
+    node_t*  new_node    = createConstNode(node_value, NULL, NULL);
+    token_t* new_token_p = createToken    (new_node, *idx_p);
+
+
+    return new_token_p;
 }

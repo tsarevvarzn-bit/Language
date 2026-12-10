@@ -122,15 +122,15 @@ double calculateConstSubtree(const node_t* const func_root_p){
 
         value_of_tree = func_root_p->full_value.value.const_value;
 
-    }else if(func_root_p->full_value.node_type == OPERATION_NODE){
+    }else if(func_root_p->full_value.node_type == MATH_OP_NODE){
 
-        if(OPERATIONS[func_root_p->full_value.value.operation_code].num_of_args == 1){
+        if(MATH_OPS[func_root_p->full_value.value.math_op_code].num_of_args == 1){
 
             value_of_left_subtree = calculateConstSubtree(func_root_p->left_p);
 
             if(!isnan(value_of_left_subtree)){
 
-                value_of_tree = (OPERATIONS[func_root_p->full_value.value.operation_code].calc_func_p)(value_of_left_subtree, NAN);
+                value_of_tree = (MATH_OPS[func_root_p->full_value.value.math_op_code].calc_func_p)(value_of_left_subtree, NAN);
             }
 
         }else{
@@ -140,7 +140,7 @@ double calculateConstSubtree(const node_t* const func_root_p){
 
             if(!isnan(value_of_left_subtree) && !isnan(value_of_right_subtree)){
 
-                value_of_tree = (OPERATIONS[func_root_p->full_value.value.operation_code].calc_func_p)(value_of_left_subtree, value_of_right_subtree);
+                value_of_tree = (MATH_OPS[func_root_p->full_value.value.math_op_code].calc_func_p)(value_of_left_subtree, value_of_right_subtree);
 
             }
         }
@@ -179,9 +179,9 @@ bool deleteNeutralNodes(node_t* root_p){
 
 bool tryDeleteNeutralNode(node_t* root_p){
 
-    if(root_p->full_value.node_type == OPERATION_NODE){
+    if(root_p->full_value.node_type == MATH_OP_NODE){
 
-        switch(root_p->full_value.value.operation_code){
+        switch(root_p->full_value.value.math_op_code){
 
             case OP_ADD:       return optimizeAddSub(root_p);
             case OP_SUB:       return optimizeAddSub(root_p);
@@ -224,7 +224,7 @@ bool optimizeAddSub(node_t* root_p){
     assert(root_p->left_p);
     assert(root_p->right_p);
 
-    if(IS_LEFT(0) && root_p->full_value.value.operation_code != OP_SUB){
+    if(IS_LEFT(0) && root_p->full_value.value.math_op_code != OP_SUB){
 
         deleteSheet(root_p, BRANCH_LEFT);
 

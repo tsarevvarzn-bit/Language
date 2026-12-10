@@ -1,5 +1,5 @@
-#ifndef TREE_COMMON_H
-#define TREE_COMMON_H
+#ifndef NODE_TYPE
+#define NODE_TYPE
 
 #include "..\Operations.h"
 
@@ -37,6 +37,13 @@ struct node_t{
     node_t*           left_p    ;
     node_t*           right_p   ;
     node_full_value_t full_value;
+};
+
+struct token_t{
+    
+    node_t*  node_p      ;
+    int      token_idx   ;
+    token_t* next_token_p;
 };
 
 #endif

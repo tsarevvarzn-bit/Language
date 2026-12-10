@@ -4,7 +4,7 @@
 #include "NodeType.h"
 #include "TreeOperations.h"
 #include "TreeTextFormat.h"
-#include "TreeVisualization.h"
+#include "Vis.h"
 #include "..\Operations.h"
 #include "..\Common.h"
 

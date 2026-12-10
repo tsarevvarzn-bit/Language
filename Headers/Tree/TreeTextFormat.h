@@ -38,7 +38,8 @@ return_codes parseOperationValue(const char* const        tree_text   ,
                                  node_full_value_t* const full_value_p);
 
 void printValueOfNode(FILE* const out_file_p, const node_full_value_t node_full_value);
-void printOperation  (FILE* const out_file_p, const node_full_value_t node_full_value);
+void printMathOp     (FILE* const out_file_p, const node_full_value_t node_full_value);
+void printLangOp     (FILE* const out_file_p, const node_full_value_t node_full_value);
 void printVar        (FILE* const out_file_p, const node_full_value_t node_full_value);
 void printNodeType   (FILE* const out_file_p, const node_full_value_t node_full_value);
 

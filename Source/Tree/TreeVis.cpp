@@ -1,4 +1,4 @@
-#include "..\..\Headers\Tree\TreeVisualization.h"
+#include "..\..\Headers\Tree\Vis.h"
 
 void visualizeTree(const node_t* const root_p){
 
@@ -14,7 +14,7 @@ void visualizeTree(const node_t* const root_p){
     num_of_vis++;
 
     char name_of_svg_file[LEN_OF_STR_BUFFER] = "";
-    sprintf(name_of_svg_file, ".\\Dump\\Log\\%d.svg", num_of_vis);
+    sprintf(name_of_svg_file, ".\\Dump\\Log\\Tree_%d.svg", num_of_vis);
 
     fprintf(out_dot_file_p,
 
@@ -180,13 +180,17 @@ const char* getNodeColor(const node_t* const root_p){
 
             return CONST_NODE_COLOR;
 
-        case OPERATION_NODE:
+        case MATH_OP_NODE:
 
-            return OPERATION_NODE_COLOR;
+            return MATH_OP_NODE_COLOR;
 
         case VARIABLE_NODE:
 
             return VARIABLE_NODE_COLOR;
+
+        case LANG_OP_NODE:
+
+            return LANG_OP_NODE_COLOR;
 
         default:
 

@@ -29,6 +29,8 @@ digraph {
 
     "0000025481D8F040" [label = "valueOfNode", fillcolor = "#4fb6b6"]
 
+    "new_node_t" [label = "{type = CONST | value = 3.14 | text_idx = 5}"]
+
    "0000025481D8F1F0"->"0000025481D8F130"
    "0000025481D8F1F0"->"0000025481D8F040"
    {rank=same; "0000025481D8F130"; "0000025481D8F130"}

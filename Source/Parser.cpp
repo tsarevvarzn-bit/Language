@@ -43,11 +43,11 @@ node_t* getExpression(const char* const str, int* const counter_p){
 
         if(symbol == '+'){
 
-            left_part  = createOpNode(OP_ADD, left_part, right_part);
+            left_part  = createMathOpNode(OP_ADD, left_part, right_part);
 
         }else{
             
-            left_part  = createOpNode(OP_SUB, left_part, right_part);
+            left_part  = createMathOpNode(OP_SUB, left_part, right_part);
         }
     }
 
@@ -78,11 +78,11 @@ node_t* getMulDiv(const char* const str, int* const counter_p){
 
         if(symbol == '*'){
             
-            left_part = createOpNode(OP_MUL, left_part, right_part);
+            left_part = createMathOpNode(OP_MUL, left_part, right_part);
 
         }else{
 
-            left_part = createOpNode(OP_DIV, left_part, right_part);
+            left_part = createMathOpNode(OP_DIV, left_part, right_part);
         }
     }
 

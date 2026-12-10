@@ -6,7 +6,7 @@ int main(){
 
     token_t* zero_token_p = splitOnTokens(str);
 
-    visualizeListOfTokens(zero_token_p);
+    // visListOfTokens(zero_token_p);
 
     // int counter = 0;
 

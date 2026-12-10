@@ -1,6 +1,6 @@
-#include "..\Headers\Tree\TreeVis.h"
+#include "..\Headers\Tree\Vis.h"
 
-void visualizeList(const token_t* const root_p){
+void visListOfTokens(const token_t* const root_p){
 
     assert(root_p);
 
@@ -14,7 +14,7 @@ void visualizeList(const token_t* const root_p){
     num_of_vis++;
 
     char name_of_svg_file[LEN_OF_STR_BUFFER] = "";
-    sprintf(name_of_svg_file, ".\\Dump\\Log\\%d.svg", num_of_vis);
+    sprintf(name_of_svg_file, ".\\Dump\\Log\\List_%d.svg", num_of_vis);
 
     fprintf(out_dot_file_p,
 
@@ -57,7 +57,7 @@ void addListToVisualization(const token_t* const root_p, FILE* const out_file_p)
         return;
     }
 
-    addTreeToVisualization(root_p->next_token_p, out_file_p);
+    addListToVisualization(root_p->next_token_p, out_file_p);
     fprintf(out_file_p, "   \"%p\"->\"%p\"\n", root_p, root_p->next_token_p);
 
 
@@ -77,28 +77,23 @@ void addTokenToVisualization(const token_t* const root_p, FILE* const out_file_p
     assert(root_p);
     assert(out_file_p);
 
-    const char* node_color = getNodeColor(root_p);
-
-    ON_DEBUG_VIS(
+    const char* node_color = getNodeColor(root_p->node_p);
 
     fprintf(out_file_p,
     "    \"%p\" [label= \"{\n"
-    "               <parent> parent = \\\"%p\\\" |\n"
+    "               token_idx = %d |\n"
     "               node type = ",
-    root_p, root_p->parent_p);
+    root_p, root_p->token_idx);
 
-    printNodeType(out_file_p, root_p->full_value);
+    printNodeType(out_file_p, root_p->node_p->full_value);
 
     fprintf(out_file_p,
     "|\n               value = "
     );
 
-    printValueOfNode(out_file_p, root_p->full_value);
+    printValueOfNode(out_file_p, root_p->node_p->full_value);
 
     fprintf(out_file_p,
-    "|\n               { <left> left = \\\"%p\\\"| pointer = \\\"%p\\\" | <right> right = \\\"%p\\\"}\n"
-    "           }\", fillcolor = \"%s]\n\n",
-    root_p->left_p, root_p, root_p->right_p, node_color);
-
-    )
+    "}\", fillcolor = \"%s]\n\n",
+    node_color);
 }
