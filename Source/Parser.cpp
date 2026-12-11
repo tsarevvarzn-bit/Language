@@ -37,7 +37,11 @@ node_t* getExpression(const char* const str, const token_t* * token_p_p){
     types_of_node node_type = (*token_p_p)->node_p->full_value.node_type;
     node_value_t  value     = (*token_p_p)->node_p->full_value.value    ;
 
+    printf("Try to detect AddSub in %d idx\n", (*token_p_p)->token_idx);
+
     while(node_type == MATH_OP_NODE && (value.math_op_code == OP_ADD || value.math_op_code == OP_SUB)){
+
+        printf("Detect AddSub in %d idx\n", (*token_p_p)->token_idx);
 
         (*token_p_p) = (*token_p_p)->next_token_p;
 
