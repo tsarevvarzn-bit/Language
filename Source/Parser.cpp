@@ -1,5 +1,9 @@
 #include "..\Headers\Parser.h"
 
+#define RET_NULL_IF_END     \
+    if(*token_p_p == NULL)  \
+            return NULL
+
 node_t* getG(const char* const str, const token_t* token_p){
 
     assert(str);
@@ -7,9 +11,9 @@ node_t* getG(const char* const str, const token_t* token_p){
 
     node_t* val = getExpression(str, &token_p);
 
-    if(token_p == NULL){
+    if(token_p != NULL){
         
-        printf(RED_COLOR "SYNTAX ERROR: expected $ in %d idx\n" DEFAULT_COLOR, token_p->token_idx);
+        printf(RED_COLOR "SYNTAX ERROR: expected end of file in %d idx\n" DEFAULT_COLOR, token_p->token_idx);
         printSyntaxError(str, token_p->token_idx);
 
         deleteTree(val);
@@ -23,7 +27,10 @@ node_t* getExpression(const char* const str, const token_t* * token_p_p){
 
     assert(str);
     assert(token_p_p);
-    assert(*token_p_p);
+    RET_NULL_IF_END;
+    
+    if(*token_p_p == NULL)
+        return NULL;
 
     node_t* left_part = getMulDiv(str, token_p_p);
 
@@ -41,7 +48,7 @@ node_t* getExpression(const char* const str, const token_t* * token_p_p){
 
     while(node_type == MATH_OP_NODE && (value.math_op_code == OP_ADD || value.math_op_code == OP_SUB)){
 
-        printf("Detect AddSub in %d idx\n", (*token_p_p)->token_idx);
+        printf(YELLOW_COLOR "Detect AddSub in %d idx\n" DEFAULT_COLOR, (*token_p_p)->token_idx);
 
         (*token_p_p) = (*token_p_p)->next_token_p;
 
@@ -55,6 +62,9 @@ node_t* getExpression(const char* const str, const token_t* * token_p_p){
             
             left_part  = createMathOpNode(OP_SUB, left_part, right_part);
         }
+
+        node_type = (*token_p_p)->node_p->full_value.node_type;
+        value     = (*token_p_p)->node_p->full_value.value    ;
     }
 
     return left_part;
@@ -64,7 +74,7 @@ node_t* getMulDiv(const char* const str, const token_t* * token_p_p){
 
     assert(str);
     assert(token_p_p);
-    assert(*token_p_p);
+    RET_NULL_IF_END;
 
     node_t* left_part  = getParenthesis(str, token_p_p);
 
@@ -82,7 +92,7 @@ node_t* getMulDiv(const char* const str, const token_t* * token_p_p){
 
     while(node_type == MATH_OP_NODE && (value.math_op_code == OP_MUL || value.math_op_code == OP_DIV)){
 
-        printf("Detected muldiv on idx: %d\n", (*token_p_p)->token_idx);
+        printf(YELLOW_COLOR "Detected muldiv on idx: %d\n" DEFAULT_COLOR, (*token_p_p)->token_idx);
 
         (*token_p_p) = (*token_p_p)->next_token_p;
 
@@ -96,6 +106,9 @@ node_t* getMulDiv(const char* const str, const token_t* * token_p_p){
 
             left_part = createMathOpNode(OP_DIV, left_part, right_part);
         }
+
+        node_type = (*token_p_p)->node_p->full_value.node_type;
+        value     = (*token_p_p)->node_p->full_value.value    ;
     }
 
     return left_part;
@@ -105,7 +118,7 @@ node_t* getParenthesis(const char* const str, const token_t* * token_p_p){
 
     assert(str);
     assert(token_p_p);
-    assert(*token_p_p);
+    RET_NULL_IF_END;
 
     node_t* val  = NULL;
 
@@ -114,7 +127,7 @@ node_t* getParenthesis(const char* const str, const token_t* * token_p_p){
 
     if(node_type == LANG_OP_NODE && value.lang_op_code == LEFT_P){
 
-        printf("Detected ( in %d idx\n", (*token_p_p)->token_idx);
+        printf(YELLOW_COLOR "Detected ( in %d idx\n" DEFAULT_COLOR, (*token_p_p)->token_idx);
 
         (*token_p_p) = (*token_p_p)->next_token_p;
 
@@ -129,6 +142,7 @@ node_t* getParenthesis(const char* const str, const token_t* * token_p_p){
 
         if(node_type == LANG_OP_NODE && value.lang_op_code == RIGHT_P){
 
+            printf("Detected ) on idx: %d\n", (*token_p_p)->token_idx);
             (*token_p_p) = (*token_p_p)->next_token_p;
 
         }else{
@@ -155,7 +169,7 @@ node_t* getNumberOrVar(const char* const str, const token_t* * token_p_p){
 
     assert(str);
     assert(token_p_p);
-    assert(*token_p_p);
+    RET_NULL_IF_END;
 
     node_t* val = NULL;
 
@@ -179,12 +193,13 @@ node_t* getNumber(const char* const str, const token_t* * token_p_p){
 
     assert(str);
     assert(token_p_p);
-    assert(*token_p_p);
+    RET_NULL_IF_END;
 
     types_of_node node_type = (*token_p_p)->node_p->full_value.node_type;
 
     if(node_type == CONST_NODE){
 
+        printf(YELLOW_COLOR "Detected const on idx: %d\n" DEFAULT_COLOR, (*token_p_p)->token_idx);
         node_t* new_node = (*token_p_p)->node_p;
         (*token_p_p) = (*token_p_p)->next_token_p;
         return new_node;
@@ -197,12 +212,13 @@ node_t* getVar(const char* const str, const token_t* * token_p_p){
 
     assert(str);
     assert(token_p_p);
-    assert(*token_p_p);
+    RET_NULL_IF_END;
 
     types_of_node node_type = (*token_p_p)->node_p->full_value.node_type;
 
     if(node_type == VARIABLE_NODE){
 
+        printf(YELLOW_COLOR "Detected var on idx: %d\n" DEFAULT_COLOR, (*token_p_p)->token_idx);
         node_t* new_node = (*token_p_p)->node_p;
         (*token_p_p) = (*token_p_p)->next_token_p;
         return new_node;
