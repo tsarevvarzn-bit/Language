@@ -6,13 +6,12 @@
 #include ".\Tree\TreeOperations.h"
 #include "Tokenizer.h"
 
-node_t* getG            (const char* const str, int* const counter_p);
-node_t* getExpression   (const char* const str, int* const counter_p);
-node_t* getMulDiv       (const char* const str, int* const counter_p);
-node_t* getParenthesis  (const char* const str, int* const counter_p);
-node_t* getNumberOrVar  (const char* const str, int* const counter_p);
-node_t* getNumber       (const char* const str, int* const counter_p);
-node_t* getVar          (const char* const str, int* const counter_p);
-
+node_t* getG            (const char* const str, const token_t* token_p);
+node_t* getExpression   (const char* const str, const token_t* * token_p);
+node_t* getMulDiv       (const char* const str, const token_t* * token_p);
+node_t* getParenthesis  (const char* const str, const token_t* * token_p);
+node_t* getNumberOrVar  (const char* const str, const token_t* * token_p);
+node_t* getNumber       (const char* const str, const token_t* * token_p);
+node_t* getVar          (const char* const str, const token_t* * token_p);
 
 #endif

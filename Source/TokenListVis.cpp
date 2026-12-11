@@ -21,7 +21,7 @@ void visListOfTokens(const token_t* const root_p){
     "digraph {\n"
     "\n"
     "    graph [\n"
-    "        rankdir=TB,\n"
+    "        rankdir=LR,\n"
     "        nodesep=0.5,\n"
     "        ranksep=0.8,\n"
     "        bgcolor=\"#312d4b\"\n"
@@ -80,7 +80,7 @@ void addTokenToVisualization(const token_t* const root_p, FILE* const out_file_p
     const char* node_color = getNodeColor(root_p->node_p);
 
     fprintf(out_file_p,
-    "    \"%p\" [label= \"{\n"
+    "    \"%p\" [label= \"{{\n"
     "               token_idx = %d |\n"
     "               node type = ",
     root_p, root_p->token_idx);
@@ -94,6 +94,6 @@ void addTokenToVisualization(const token_t* const root_p, FILE* const out_file_p
     printValueOfNode(out_file_p, root_p->node_p->full_value);
 
     fprintf(out_file_p,
-    "}\", fillcolor = \"%s]\n\n",
+    "}}\", fillcolor = \"%s\"]\n\n",
     node_color);
 }

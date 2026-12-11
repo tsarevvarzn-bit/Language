@@ -36,6 +36,7 @@ token_t* splitOnTokens(const char* const txt){
 
             new_node_p = createLangOpNode(LEFT_P, NULL, NULL);
             last_token_p->next_token_p = createToken(new_node_p, idx);
+            last_token_p = last_token_p->next_token_p;
             idx++;
             continue;
         }
@@ -44,21 +45,34 @@ token_t* splitOnTokens(const char* const txt){
 
             new_node_p = createLangOpNode(RIGHT_P, NULL, NULL);
             last_token_p->next_token_p = createToken(new_node_p, idx);
+            last_token_p = last_token_p->next_token_p;
             idx++;
             continue;
         }
         
-        if((last_token_p->next_token_p = tryToParseLangOp(txt, &idx)) != NULL)
+        if((last_token_p->next_token_p = tryToParseLangOp(txt, &idx)) != NULL){
+            
+            last_token_p = last_token_p->next_token_p;
             continue;
+        }
 
-        if((last_token_p->next_token_p = tryToParseMathOp(txt, &idx)) != NULL)
+        if((last_token_p->next_token_p = tryToParseMathOp(txt, &idx)) != NULL){
+            
+            last_token_p = last_token_p->next_token_p;
             continue;
+        }
 
-        if((last_token_p->next_token_p = tryToParseNum(txt, &idx)) != NULL)
+        if((last_token_p->next_token_p = tryToParseNum(txt, &idx)) != NULL){
+            
+            last_token_p = last_token_p->next_token_p;
             continue;
-        
-        if((last_token_p->next_token_p = tryToParseVar   (txt, &idx)) != NULL)
+        }
+
+        if((last_token_p->next_token_p = tryToParseVar   (txt, &idx)) != NULL){
+            
+            last_token_p = last_token_p->next_token_p;
             continue;   
+        }
 
         printf("ERROR of tokenization on idx: %d, now str: <%s>\n", idx, txt + idx);
         
@@ -73,10 +87,12 @@ void skipCommentsAndSpaces(const char* const txt, int* const idx_p){
     assert(txt);
     assert(idx_p);
 
-    int idx_prev = *idx_p;
+    int idx_prev = (*idx_p);
 
     do
-    {
+    {   
+        idx_prev = (*idx_p);
+
         skipSpaces(txt, idx_p);
         skipComment(txt, idx_p);
 
@@ -121,7 +137,7 @@ void skipComment(const char* const txt, int* const idx_p){
         if(txt[*idx_p] == '\0'){
 
             printf(RED_COLOR "SYNTAX ERROR: expected */ in %d idx\n" DEFAULT_COLOR, *idx_p);
-            printSyntaxError(txt, idx_p);
+            printSyntaxError(txt, *idx_p);
             return;
         }
     }
@@ -157,9 +173,13 @@ token_t* tryToParseMathOp(const char* const txt, int* const idx_p){
     token_t* new_token_p = NULL;
     node_t*  new_node_p  = NULL;
 
-    for(int i; i < (int) (sizeof(MATH_OPS) / sizeof(MATH_OPS[0])); i++){
+    // printf("Now we try to parse math op %d\n", (int) (sizeof(MATH_OPS) / sizeof(MATH_OPS[0])));
 
-        if(strncmp(txt + (*idx_p), MATH_OPS[i].txt_form, MAX_LEN_OF_OP_NAME) == 0){
+    for(int i = 0; i < (int) (sizeof(MATH_OPS) / sizeof(MATH_OPS[0])); i++){
+
+        // printf("<%s> <%s> len = %llu\n", txt + (*idx_p), MATH_OPS[i].txt_form, strnlen(MATH_OPS[i].txt_form, MAX_LEN_OF_OP_NAME));
+
+        if(strncmp(txt + (*idx_p), MATH_OPS[i].txt_form, strnlen(MATH_OPS[i].txt_form, MAX_LEN_OF_OP_NAME)) == 0){
 
                 new_node_p  = createMathOpNode((math_op_codes) i, NULL, NULL);
                 new_token_p = createToken(new_node_p, *idx_p);
@@ -175,6 +195,8 @@ token_t* tryToParseVar(const char* const txt, int* const idx_p){
     assert(txt);
     assert(idx_p);
 
+    int start_idx = *idx_p;
+
     char name_of_var[MAX_LEN_OF_VAR_NAME + 1] = "";
 
     if(! isalpha(txt[*idx_p])){
@@ -189,7 +211,7 @@ token_t* tryToParseVar(const char* const txt, int* const idx_p){
         if(i >= MAX_LEN_OF_VAR_NAME){
 
             printf(RED_COLOR "SYNTAX ERROR: too long name of var (max %d symbols) in %d idx\n" DEFAULT_COLOR, MAX_LEN_OF_VAR_NAME, *idx_p);
-            printSyntaxError(txt, idx_p);
+            printSyntaxError(txt, *idx_p);
             return NULL;
         }
 
@@ -203,7 +225,7 @@ token_t* tryToParseVar(const char* const txt, int* const idx_p){
 
     node_t* new_node_p = createVarNode(name_of_var, NULL, NULL);
 
-    return createToken(new_node_p, *idx_p);
+    return createToken(new_node_p, start_idx);
 }
 
 token_t* tryToParseNum(const char* const txt, int* const idx_p){
@@ -211,18 +233,28 @@ token_t* tryToParseNum(const char* const txt, int* const idx_p){
     assert(txt);
     assert(idx_p);
 
-    int  shift = 0;
-    bool isAfterDot = 0;
+    bool   isAfterDot = 0;
+    double num_value  = 0;
 
-    while(isdigit(txt[(*idx_p) + shift]) || ((! isAfterDot) && txt[(*idx_p) + shift] == '.')){
+    if(sscanf(txt + (*idx_p), "%lg", &num_value) == 1){
 
-        
+        node_t*  new_node    = createConstNode(num_value, NULL, NULL);
+        token_t* new_token_p = createToken    (new_node, *idx_p);
+
+        while(isdigit(txt[*idx_p]) || (txt[*idx_p] == '.' && (! isAfterDot))){
+            
+            if(txt[*idx_p] == '.'){
+
+                isAfterDot = true;
+            }
+
+            (*idx_p)++;
+        }
+
+        ON_DEBUG_CONSOLE(printf("Parse num: %lg, end in %d idx\n", num_value, *idx_p);)
+
+        return new_token_p;
     }
-    
 
-    node_t*  new_node    = createConstNode(node_value, NULL, NULL);
-    token_t* new_token_p = createToken    (new_node, *idx_p);
-
-
-    return new_token_p;
+    return NULL;
 }

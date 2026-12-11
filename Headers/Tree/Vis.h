@@ -10,7 +10,7 @@ const int         LEN_OF_STR_FOR_SYS_CALL = 250;
 
 const char* const CONST_NODE_COLOR        = "#40b940";
 const char* const MATH_OP_NODE_COLOR      = "yellow"   ;
-const char* const LANG_OP_NODE_COLOR      = "blue"   ;
+const char* const LANG_OP_NODE_COLOR      = "blue"     ;
 const char* const VARIABLE_NODE_COLOR     = "#4fb6b6";
 
 

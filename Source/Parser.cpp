@@ -1,16 +1,16 @@
 #include "..\Headers\Parser.h"
 
-node_t* getG(const char* const str, int* const counter_p){
+node_t* getG(const char* const str, const token_t* token_p){
 
     assert(str);
-    assert(counter_p);
+    assert(token_p);
 
-    node_t* val = getExpression(str, counter_p);
+    node_t* val = getExpression(str, &token_p);
 
-    if(str[*counter_p] != '$'){
+    if(token_p == NULL){
         
-        printf(RED_COLOR "SYNTAX ERROR: expected $ in %d idx\n" DEFAULT_COLOR, *counter_p);
-        printSyntaxError(str, counter_p);
+        printf(RED_COLOR "SYNTAX ERROR: expected $ in %d idx\n" DEFAULT_COLOR, token_p->token_idx);
+        printSyntaxError(str, token_p->token_idx);
 
         deleteTree(val);
         return NULL;
@@ -19,12 +19,13 @@ node_t* getG(const char* const str, int* const counter_p){
     return val;
 }
 
-node_t* getExpression(const char* const str, int* const counter_p){
+node_t* getExpression(const char* const str, const token_t* * token_p_p){
 
     assert(str);
-    assert(counter_p);
+    assert(token_p_p);
+    assert(*token_p_p);
 
-    node_t* left_part = getMulDiv(str, counter_p);
+    node_t* left_part = getMulDiv(str, token_p_p);
 
     if(left_part == NULL){
 
@@ -33,15 +34,16 @@ node_t* getExpression(const char* const str, int* const counter_p){
 
     node_t* right_part = NULL;
 
-    char symbol = 0;
+    types_of_node node_type = (*token_p_p)->node_p->full_value.node_type;
+    node_value_t  value     = (*token_p_p)->node_p->full_value.value    ;
 
-    while((symbol = str[*counter_p]) == '+' || symbol == '-'){
+    while(node_type == MATH_OP_NODE && (value.math_op_code == OP_ADD || value.math_op_code == OP_SUB)){
 
-        (*counter_p)++;
+        (*token_p_p) = (*token_p_p)->next_token_p;
 
-        right_part = getMulDiv(str, counter_p);
+        right_part = getMulDiv(str, token_p_p);
 
-        if(symbol == '+'){
+        if(value.math_op_code == OP_ADD){
 
             left_part  = createMathOpNode(OP_ADD, left_part, right_part);
 
@@ -54,12 +56,13 @@ node_t* getExpression(const char* const str, int* const counter_p){
     return left_part;
 }
 
-node_t* getMulDiv(const char* const str, int* const counter_p){
+node_t* getMulDiv(const char* const str, const token_t* * token_p_p){
 
     assert(str);
-    assert(counter_p);
+    assert(token_p_p);
+    assert(*token_p_p);
 
-    node_t* left_part  = getParenthesis(str, counter_p);
+    node_t* left_part  = getParenthesis(str, token_p_p);
 
     if(left_part == NULL){
 
@@ -68,15 +71,20 @@ node_t* getMulDiv(const char* const str, int* const counter_p){
 
     node_t* right_part = NULL;
 
-    char symbol = 0;
+    types_of_node node_type = (*token_p_p)->node_p->full_value.node_type;
+    node_value_t  value     = (*token_p_p)->node_p->full_value.value    ;
 
-    while((symbol = str[*counter_p]) == '*' || symbol == '/'){
+    printf("Try to detect MulDiv in %d idx\n", (*token_p_p)->token_idx);
 
-        (*counter_p)++;
+    while(node_type == MATH_OP_NODE && (value.math_op_code == OP_MUL || value.math_op_code == OP_DIV)){
 
-        right_part = getParenthesis(str, counter_p);
+        printf("Detected muldiv on idx: %d\n", (*token_p_p)->token_idx);
 
-        if(symbol == '*'){
+        (*token_p_p) = (*token_p_p)->next_token_p;
+
+        right_part = getParenthesis(str, token_p_p);
+
+        if(value.math_op_code == OP_MUL){
             
             left_part = createMathOpNode(OP_MUL, left_part, right_part);
 
@@ -89,127 +97,123 @@ node_t* getMulDiv(const char* const str, int* const counter_p){
     return left_part;
 }
 
-node_t* getParenthesis(const char* const str, int* const counter_p){
+node_t* getParenthesis(const char* const str, const token_t* * token_p_p){
 
     assert(str);
-    assert(counter_p);
+    assert(token_p_p);
+    assert(*token_p_p);
 
     node_t* val  = NULL;
 
-    if(str[*counter_p] == '('){
+    types_of_node node_type = (*token_p_p)->node_p->full_value.node_type;
+    node_value_t  value     = (*token_p_p)->node_p->full_value.value    ;
 
-        (*counter_p)++;
+    if(node_type == LANG_OP_NODE && value.lang_op_code == LEFT_P){
 
-        val = getExpression(str, counter_p);
+        printf("Detected ( in %d idx\n", (*token_p_p)->token_idx);
 
-        if(str[*counter_p] == ')'){
+        (*token_p_p) = (*token_p_p)->next_token_p;
 
-            (*counter_p)++;
+        printf("Try to detect after ( in %d idx\n", (*token_p_p)->token_idx);
+
+        val = getExpression(str, token_p_p);
+
+        printf("Try to detect ) in %d idx\n", (*token_p_p)->token_idx);
+
+        node_type = (*token_p_p)->node_p->full_value.node_type;
+        value     = (*token_p_p)->node_p->full_value.value    ;
+
+        if(node_type == LANG_OP_NODE && value.lang_op_code == RIGHT_P){
+
+            (*token_p_p) = (*token_p_p)->next_token_p;
 
         }else{
 
-            printf(RED_COLOR "SYNTAX ERROR: expected ')' in %d idx\n" DEFAULT_COLOR, *counter_p);
-            printSyntaxError(str, counter_p);
+            printf(RED_COLOR "SYNTAX ERROR: expected ')' in %d idx\n" DEFAULT_COLOR, (*token_p_p)->token_idx);
+            printSyntaxError(str, (*token_p_p)->token_idx);
 
             deleteTree(val);
             return NULL;
         }
 
+        printf("End of parsing of (...) in %d idx\n", (*token_p_p)->token_idx);
+
     }else{
 
-        val = getNumberOrVar(str, counter_p);
+        val = getNumberOrVar(str, token_p_p);
     }
 
+    
     return val;
 }
 
-node_t* getNumberOrVar(const char* const str, int* const counter_p){
+node_t* getNumberOrVar(const char* const str, const token_t* * token_p_p){
 
     assert(str);
-    assert(counter_p);
+    assert(token_p_p);
+    assert(*token_p_p);
 
     node_t* val = NULL;
 
-    if((val = getNumber(str, counter_p)) != NULL){
+    if((val = getNumber(str, token_p_p)) != NULL){
 
         return val;
     }
 
-    if((val = getVar(str, counter_p)) != NULL){
+    if((val = getVar(str, token_p_p)) != NULL){
 
         return val;
     }
 
-    printf(RED_COLOR "SYNTAX ERROR: expected number or var in %d idx\n" DEFAULT_COLOR, *counter_p);
-    printSyntaxError(str, counter_p);
+    printf(RED_COLOR "SYNTAX ERROR: expected number or var in %d idx\n" DEFAULT_COLOR, (*token_p_p)->token_idx);
+    printSyntaxError(str, (*token_p_p)->token_idx);
 
     return NULL;
 }
 
-node_t* getNumber(const char* const str, int* const counter_p){
+node_t* getNumber(const char* const str, const token_t* * token_p_p){
 
     assert(str);
-    assert(counter_p);
+    assert(token_p_p);
+    assert(*token_p_p);
 
-    int val = 0;
+    types_of_node node_type = (*token_p_p)->node_p->full_value.node_type;
 
-    if(str[*counter_p] < '0' || str[*counter_p] > '9'){
+    if(node_type == CONST_NODE){
 
-        return NULL;
+        node_t* new_node = (*token_p_p)->node_p;
+        (*token_p_p) = (*token_p_p)->next_token_p;
+        return new_node;
     }
 
-    while(str[*counter_p] >= '0' && str[*counter_p] <= '9'){
-
-        val = val * 10 + (str[*counter_p] - '0');
-
-        (*counter_p)++;
-    }
-
-    return createConstNode(val, NULL, NULL);
+    return NULL;
 }
 
-node_t* getVar(const char* const str, int* const counter_p){
+node_t* getVar(const char* const str, const token_t* * token_p_p){
 
     assert(str);
-    assert(counter_p);
+    assert(token_p_p);
+    assert(*token_p_p);
 
-    char name_of_var[MAX_LEN_OF_VAR_NAME + 1] = "";
+    types_of_node node_type = (*token_p_p)->node_p->full_value.node_type;
 
-    if(! isalpha(str[*counter_p])){
+    if(node_type == VARIABLE_NODE){
 
-        return NULL;
+        node_t* new_node = (*token_p_p)->node_p;
+        (*token_p_p) = (*token_p_p)->next_token_p;
+        return new_node;
     }
 
-    int i = 0;
-
-    while(isalpha(str[*counter_p]) || isdigit(str[*counter_p])){
-
-        if(i >= MAX_LEN_OF_VAR_NAME){
-
-            printf(RED_COLOR "SYNTAX ERROR: too long name of var (max %d symbols) in %d idx\n" DEFAULT_COLOR, MAX_LEN_OF_VAR_NAME, *counter_p);
-            printSyntaxError(str, counter_p);
-            return NULL;
-        }
-
-        name_of_var[i] = str[*counter_p];
-        
-        i++;
-        (*counter_p)++;
-    }
-
-    name_of_var[i] = '\0';
-
-    return createVarNode(name_of_var, NULL, NULL);
+    return NULL;
 }
 
-void printSyntaxError(const char* const str, const int* const counter_p){
+void printSyntaxError(const char* const str, const int idx){
 
     assert(str);
-    assert(counter_p);
 
     printf("\n%s\n", str);
 
-    for(int i = 0; i < *counter_p; i++){
+    for(int i = 0; i < idx; i++){
 
         putchar('_');
     }

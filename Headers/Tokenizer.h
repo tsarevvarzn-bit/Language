@@ -19,6 +19,6 @@ token_t* tryToParseMathOp   (const char* const txt, int* const idx_p);
 token_t* tryToParseVar      (const char* const txt, int* const idx_p);
 token_t* tryToParseNum      (const char* const txt, int* const idx_p);
 
-void printSyntaxError       (const char* const str, const int* const counter_p);
+void printSyntaxError       (const char* const str, const int idx);
 
 #endif
