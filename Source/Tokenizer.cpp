@@ -32,37 +32,17 @@ token_t* splitOnTokens(const char* const txt){
         
         skipCommentsAndSpaces(txt, &idx);
 
-        if((last_token_p->next_token_p = tryToParseParentheses(txt, &idx)) != NULL){
+        if(      (last_token_p->next_token_p = tryToParseParentheses(txt, &idx)) != NULL){
             
-            last_token_p = last_token_p->next_token_p;
-            continue;
-        }
-        
-        if((last_token_p->next_token_p = tryToParseLangOp(txt, &idx)) != NULL){
+        }else if((last_token_p->next_token_p = tryToParseLangOp     (txt, &idx)) != NULL){
             
-            last_token_p = last_token_p->next_token_p;
-            continue;
-        }
-
-        if((last_token_p->next_token_p = tryToParseMathOp(txt, &idx)) != NULL){
+        }else if((last_token_p->next_token_p = tryToParseMathOp     (txt, &idx)) != NULL){
             
-            last_token_p = last_token_p->next_token_p;
-            continue;
-        }
-
-        if((last_token_p->next_token_p = tryToParseNum(txt, &idx)) != NULL){
+        }else if((last_token_p->next_token_p = tryToParseNum        (txt, &idx)) != NULL){
             
-            last_token_p = last_token_p->next_token_p;
-            continue;
-        }
-
-        if((last_token_p->next_token_p = tryToParseVar   (txt, &idx)) != NULL){
+        }else if((last_token_p->next_token_p = tryToParseVar        (txt, &idx)) != NULL){
             
-            last_token_p = last_token_p->next_token_p;
-            continue;   
-        }
-        
-        if(txt[idx] == '$'){
+        }else if(txt[idx] == '$'){
 
             new_node_p = createLangOpNode(DOLLAR, NULL, NULL);
             last_token_p->next_token_p = createToken(new_node_p, idx);
@@ -76,6 +56,8 @@ token_t* splitOnTokens(const char* const txt){
             //TODO фришить список
             return NULL;
         }
+
+        last_token_p = last_token_p->next_token_p;  
     }    
 }
 
