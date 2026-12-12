@@ -112,7 +112,12 @@ const char* const LANG_OPS[] = {
 
     "(",
     ")",
-    "="
+    "{",
+    "}",
+    "val",
+    "=",
+    "if",
+    
 };
 
 #endif
