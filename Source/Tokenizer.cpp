@@ -26,7 +26,7 @@ token_t* splitOnTokens(const char* const txt){
 
     node_t*  new_node_p    = NULL;
 
-    while(txt[idx] != '$' && txt[idx] != '\0'){
+    while(true){
 
         ON_DEBUG_CONSOLE(printf("Tokenization idx: %d, now str: <%s>\n", idx, txt + idx);)
         
@@ -73,13 +73,22 @@ token_t* splitOnTokens(const char* const txt){
             last_token_p = last_token_p->next_token_p;
             continue;   
         }
-
-        printf("ERROR of tokenization on idx: %d, now str: <%s>\n", idx, txt + idx);
         
-        return NULL;
-    }
+        if(txt[idx] == '$'){
 
-    return zero_token_p->next_token_p;
+            new_node_p = createLangOpNode(DOLLAR, NULL, NULL);
+            last_token_p->next_token_p = createToken(new_node_p, idx);
+            last_token_p = last_token_p->next_token_p;
+            return zero_token_p->next_token_p;
+
+        }else{
+
+            printf(RED_COLOR "SYNTAX ERROR: expected $ in %d idx\n" DEFAULT_COLOR, idx);
+            printSyntaxError(txt, idx);
+            //TODO фришить список
+            return NULL;
+        }
+    }    
 }
 
 void skipCommentsAndSpaces(const char* const txt, int* const idx_p){

@@ -1,7 +1,7 @@
 digraph {
 
     graph [
-        rankdir=LR,
+        rankdir=TB,
         nodesep=0.5,
         ranksep=0.8,
         bgcolor="#312d4b"
@@ -17,118 +17,66 @@ digraph {
         style = filled
         fillcolor = "yellow"
     ]
-    "00000167BDE11C20" [label= "{{
-               token_idx = 0 |
-               node type = LANG_OP|
-               value = (}}", fillcolor = "blue"]
+    "00000248AE8C3E70" [label = "-", fillcolor = "yellow"]
 
-    "00000167BDE11AA0" [label= "{{
-               token_idx = 1 |
-               node type = CONST|
-               value = 10}}", fillcolor = "#40b940"]
+    "00000248AE8C3C90" [label = "-", fillcolor = "yellow"]
 
-    "00000167BDE11C60" [label= "{{
-               token_idx = 3 |
-               node type = MATH_OP|
-               value = +}}", fillcolor = "yellow"]
+    "00000248AE8C3A80" [label = "+", fillcolor = "yellow"]
 
-    "00000167BDE11920" [label= "{{
-               token_idx = 4 |
-               node type = VARIABLE|
-               value = valueOfNode}}", fillcolor = "#4fb6b6"]
+    "00000248AE8C3BA0" [label = "+", fillcolor = "yellow"]
 
-    "00000167BDE11960" [label= "{{
-               token_idx = 15 |
-               node type = LANG_OP|
-               value = )}}", fillcolor = "blue"]
+    "00000248AE8C3EA0" [label = "*", fillcolor = "yellow"]
 
-    "00000167BDE11980" [label= "{{
-               token_idx = 16 |
-               node type = MATH_OP|
-               value = *}}", fillcolor = "yellow"]
+    "00000248AE8C3DB0" [label = "*", fillcolor = "yellow"]
 
-    "00000167BDE119E0" [label= "{{
-               token_idx = 19 |
-               node type = CONST|
-               value = 24.27}}", fillcolor = "#40b940"]
+    "00000248AE8C3F90" [label = "+", fillcolor = "yellow"]
 
-    "00000167BDE11A00" [label= "{{
-               token_idx = 25 |
-               node type = MATH_OP|
-               value = *}}", fillcolor = "yellow"]
+    "00000248AE8BEFB0" [label = "10", fillcolor = "#40b940"]
 
-    "00000167BDE11A20" [label= "{{
-               token_idx = 26 |
-               node type = CONST|
-               value = 5}}", fillcolor = "#40b940"]
+    "00000248AE8BF010" [label = "valueOfNode", fillcolor = "#4fb6b6"]
 
-    "00000167BDE11A40" [label= "{{
-               token_idx = 27 |
-               node type = MATH_OP|
-               value = +}}", fillcolor = "yellow"]
+   "00000248AE8C3F90"->"00000248AE8BEFB0"
+   "00000248AE8C3F90"->"00000248AE8BF010"
+   {rank=same; "00000248AE8BEFB0"; "00000248AE8BEFB0"}
+    "00000248AE8BEF80" [label = "24.27", fillcolor = "#40b940"]
 
-    "00000167BDE11B20" [label= "{{
-               token_idx = 28 |
-               node type = CONST|
-               value = 3.79}}", fillcolor = "#40b940"]
+   "00000248AE8C3DB0"->"00000248AE8C3F90"
+   "00000248AE8C3DB0"->"00000248AE8BEF80"
+   {rank=same; "00000248AE8C3F90"; "00000248AE8C3F90"}
+    "00000248AE8BF070" [label = "5", fillcolor = "#40b940"]
 
-    "00000167BDE11A60" [label= "{{
-               token_idx = 38 |
-               node type = MATH_OP|
-               value = +}}", fillcolor = "yellow"]
+   "00000248AE8C3EA0"->"00000248AE8C3DB0"
+   "00000248AE8C3EA0"->"00000248AE8BF070"
+   {rank=same; "00000248AE8C3DB0"; "00000248AE8C3DB0"}
+    "00000248AE8BEF20" [label = "3.79", fillcolor = "#40b940"]
 
-    "00000167BDE11A80" [label= "{{
-               token_idx = 43 |
-               node type = CONST|
-               value = 9}}", fillcolor = "#40b940"]
+   "00000248AE8C3BA0"->"00000248AE8C3EA0"
+   "00000248AE8C3BA0"->"00000248AE8BEF20"
+   {rank=same; "00000248AE8C3EA0"; "00000248AE8C3EA0"}
+    "00000248AE8BEDD0" [label = "99", fillcolor = "#40b940"]
 
-    "00000167BDE13410" [label= "{{
-               token_idx = 44 |
-               node type = MATH_OP|
-               value = +}}", fillcolor = "yellow"]
+   "00000248AE8C3A80"->"00000248AE8C3BA0"
+   "00000248AE8C3A80"->"00000248AE8BEDD0"
+   {rank=same; "00000248AE8C3BA0"; "00000248AE8C3BA0"}
+    "00000248AE8BF0A0" [label = "10", fillcolor = "#40b940"]
 
-    "00000167BDE13750" [label= "{{
-               token_idx = 52 |
-               node type = LANG_OP|
-               value = (}}", fillcolor = "blue"]
+   "00000248AE8C3C90"->"00000248AE8C3A80"
+   "00000248AE8C3C90"->"00000248AE8BF0A0"
+   {rank=same; "00000248AE8C3A80"; "00000248AE8C3A80"}
+    "00000248AE8C3840" [label = "/", fillcolor = "yellow"]
 
-    "00000167BDE133B0" [label= "{{
-               token_idx = 53 |
-               node type = CONST|
-               value = 10}}", fillcolor = "#40b940"]
+    "00000248AE8C3F30" [label = "*", fillcolor = "yellow"]
 
-    "00000167BDE13230" [label= "{{
-               token_idx = 55 |
-               node type = MATH_OP|
-               value = -}}", fillcolor = "yellow"]
+    "00000248AE8C39F0" [label = "7", fillcolor = "#40b940"]
 
-    "00000167BDE13050" [label= "{{
-               token_idx = 56 |
-               node type = CONST|
-               value = 7}}", fillcolor = "#40b940"]
+    "00000248AE8C3CC0" [label = "4", fillcolor = "#40b940"]
 
-    "00000167BDE13210" [label= "{{
-               token_idx = 57 |
-               node type = LANG_OP|
-               value = )}}", fillcolor = "blue"]
-
-   "00000167BDE13050"->"00000167BDE13210"
-   "00000167BDE13230"->"00000167BDE13050"
-   "00000167BDE133B0"->"00000167BDE13230"
-   "00000167BDE13750"->"00000167BDE133B0"
-   "00000167BDE13410"->"00000167BDE13750"
-   "00000167BDE11A80"->"00000167BDE13410"
-   "00000167BDE11A60"->"00000167BDE11A80"
-   "00000167BDE11B20"->"00000167BDE11A60"
-   "00000167BDE11A40"->"00000167BDE11B20"
-   "00000167BDE11A20"->"00000167BDE11A40"
-   "00000167BDE11A00"->"00000167BDE11A20"
-   "00000167BDE119E0"->"00000167BDE11A00"
-   "00000167BDE11980"->"00000167BDE119E0"
-   "00000167BDE11960"->"00000167BDE11980"
-   "00000167BDE11920"->"00000167BDE11960"
-   "00000167BDE11C60"->"00000167BDE11920"
-   "00000167BDE11AA0"->"00000167BDE11C60"
-   "00000167BDE11C20"->"00000167BDE11AA0"
+   "00000248AE8C3F30"->"00000248AE8C39F0"
+   "00000248AE8C3F30"->"00000248AE8C3CC0"
+   {rank=same; "00000248AE8C39F0"; "00000248AE8C39F0"}
+   "00000248AE8C3840"->"00000248AE8C3F30"
+   "00000248AE8C3E70"->"00000248AE8C3C90"
+   "00000248AE8C3E70"->"00000248AE8C3840"
+   {rank=same; "00000248AE8C3C90"; "00000248AE8C3C90"}
 
 }

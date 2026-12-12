@@ -105,19 +105,19 @@ enum lang_op_codes{
 
     LEFT_P  = 0,
     RIGHT_P = 1,
-    EQUAL   = 2
+    DOLLAR  = 2
 };
 
 const char* const LANG_OPS[] = {
 
     "(",
     ")",
-    "{",
-    "}",
-    "val",
-    "=",
-    "if",
-    
+    // "{",
+    // "}",
+    // "val",
+    // "=",
+    // "if",
+    "$"
 };
 
 #endif
