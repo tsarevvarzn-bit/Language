@@ -59,17 +59,6 @@ void addListToVisualization(const token_t* const root_p, FILE* const out_file_p)
 
     addListToVisualization(root_p->next_token_p, out_file_p);
     fprintf(out_file_p, "   \"%p\"->\"%p\"\n", root_p, root_p->next_token_p);
-
-
-    // addTreeToVisualization(root_p->left_p , out_file_p);
-    // addTreeToVisualization(root_p->right_p, out_file_p);
-
-    // ON_DEBUG_VIS( fprintf(out_file_p, "   \"%p\":left->\"%p\"\n" , root_p, root_p->left_p );)
-    // OFF_DEBUG_VIS(fprintf(out_file_p, "   \"%p\"->\"%p\"\n"      , root_p, root_p->left_p );)
-    // ON_DEBUG_VIS( fprintf(out_file_p, "   \"%p\":right->\"%p\"\n" , root_p, root_p->right_p);)
-    // OFF_DEBUG_VIS(fprintf(out_file_p, "   \"%p\"->\"%p\"\n"       , root_p, root_p->right_p);)
-
-    // fprintf(out_file_p, "   {rank=same; \"%p\"; \"%p\"}\n", root_p->left_p, root_p->left_p);
 }
 
 void addTokenToVisualization(const token_t* const root_p, FILE* const out_file_p){

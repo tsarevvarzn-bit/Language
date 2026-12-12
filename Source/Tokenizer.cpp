@@ -32,21 +32,9 @@ token_t* splitOnTokens(const char* const txt){
         
         skipCommentsAndSpaces(txt, &idx);
 
-        if(txt[idx] == '('){
-
-            new_node_p = createLangOpNode(LEFT_P, NULL, NULL);
-            last_token_p->next_token_p = createToken(new_node_p, idx);
+        if((last_token_p->next_token_p = tryToParseParentheses(txt, &idx)) != NULL){
+            
             last_token_p = last_token_p->next_token_p;
-            idx++;
-            continue;
-        }
-        
-        if(txt[idx] == ')'){
-
-            new_node_p = createLangOpNode(RIGHT_P, NULL, NULL);
-            last_token_p->next_token_p = createToken(new_node_p, idx);
-            last_token_p = last_token_p->next_token_p;
-            idx++;
             continue;
         }
         
@@ -150,6 +138,28 @@ void skipComment(const char* const txt, int* const idx_p){
             return;
         }
     }
+}
+
+token_t* tryToParseParentheses(const char* const txt, int* const idx_p){
+
+    assert(txt);
+    assert(idx_p);
+
+    if(txt[*idx_p] == '('){
+
+        (*idx_p)++;
+        node_t* new_node_p = createLangOpNode(LEFT_P, NULL, NULL);
+        return createToken(new_node_p, *idx_p);
+    }
+    
+    if(txt[*idx_p] == ')'){
+
+        (*idx_p)++;
+        node_t* new_node_p = createLangOpNode(RIGHT_P, NULL, NULL);
+        return createToken(new_node_p, *idx_p);
+    }
+
+    return NULL;
 }
 
 token_t* tryToParseLangOp(const char* const txt, int* const idx_p){
