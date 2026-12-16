@@ -1,7 +1,7 @@
 digraph {
 
     graph [
-        rankdir=LR,
+        rankdir=TB,
         nodesep=0.5,
         ranksep=0.8,
         bgcolor="#312d4b"
@@ -17,64 +17,35 @@ digraph {
         style = filled
         fillcolor = "yellow"
     ]
-    "000001AD8CFB1B60" [label= "{{
-               token_idx = 0 |
-               node type = VARIABLE|
-               value = \<x\>}}", fillcolor = "#4fb6b6"]
+    "00000254BB864280" [label = "OP_CONNECT", fillcolor = "#554dec"]
 
-    "000001AD8CFB1BC0" [label= "{{
-               token_idx = 2 |
-               node type = LANG_OP|
-               value = \<=\>}}", fillcolor = "#554dec"]
+    "00000254BB85F6F0" [label = "double", fillcolor = "#554dec"]
 
-    "000001AD8CFB1C60" [label= "{{
-               token_idx = 4 |
-               node type = CONST|
-               value = \<10\>}}", fillcolor = "#40b940"]
+    "00000254BB85F660" [label = "x", fillcolor = "#4fb6b6"]
 
-    "000001AD8CFB1A40" [label= "{{
-               token_idx = 6 |
-               node type = LANG_OP|
-               value = \<;\>}}", fillcolor = "#554dec"]
+    "00000254BB85F780" [label = "10", fillcolor = "#40b940"]
 
-    "000001AD8CFB1CA0" [label= "{{
-               token_idx = 8 |
-               node type = VARIABLE|
-               value = \<y_speed\>}}", fillcolor = "#4fb6b6"]
+   "00000254BB85F6F0"->"00000254BB85F660"
+   "00000254BB85F6F0"->"00000254BB85F780"
+   {rank=same; "00000254BB85F660"; "00000254BB85F660"}
+    "00000254BB863FE0" [label = "double", fillcolor = "#554dec"]
 
-    "000001AD8CFB19A0" [label= "{{
-               token_idx = 16 |
-               node type = LANG_OP|
-               value = \<=\>}}", fillcolor = "#554dec"]
+    "00000254BB85F420" [label = "y_speed", fillcolor = "#4fb6b6"]
 
-    "000001AD8CFB1A80" [label= "{{
-               token_idx = 18 |
-               node type = CONST|
-               value = \<34.2\>}}", fillcolor = "#40b940"]
+    "00000254BB85F5D0" [label = "-", fillcolor = "yellow"]
 
-    "000001AD8CFB1940" [label= "{{
-               token_idx = 22 |
-               node type = MATH_OP|
-               value = \<-\>}}", fillcolor = "yellow"]
+    "00000254BB85F4E0" [label = "34.2", fillcolor = "#40b940"]
 
-    "000001AD8CFB1920" [label= "{{
-               token_idx = 23 |
-               node type = VARIABLE|
-               value = \<x\>}}", fillcolor = "#4fb6b6"]
+    "00000254BB85F540" [label = "x", fillcolor = "#4fb6b6"]
 
-    "000001AD8CFB1BA0" [label= "{{
-               token_idx = 24 |
-               node type = LANG_OP|
-               value = \<;\>}}", fillcolor = "#554dec"]
-
-   "000001AD8CFB1920"->"000001AD8CFB1BA0"
-   "000001AD8CFB1940"->"000001AD8CFB1920"
-   "000001AD8CFB1A80"->"000001AD8CFB1940"
-   "000001AD8CFB19A0"->"000001AD8CFB1A80"
-   "000001AD8CFB1CA0"->"000001AD8CFB19A0"
-   "000001AD8CFB1A40"->"000001AD8CFB1CA0"
-   "000001AD8CFB1C60"->"000001AD8CFB1A40"
-   "000001AD8CFB1BC0"->"000001AD8CFB1C60"
-   "000001AD8CFB1B60"->"000001AD8CFB1BC0"
+   "00000254BB85F5D0"->"00000254BB85F4E0"
+   "00000254BB85F5D0"->"00000254BB85F540"
+   {rank=same; "00000254BB85F4E0"; "00000254BB85F4E0"}
+   "00000254BB863FE0"->"00000254BB85F420"
+   "00000254BB863FE0"->"00000254BB85F5D0"
+   {rank=same; "00000254BB85F420"; "00000254BB85F420"}
+   "00000254BB864280"->"00000254BB85F6F0"
+   "00000254BB864280"->"00000254BB863FE0"
+   {rank=same; "00000254BB85F6F0"; "00000254BB85F6F0"}
 
 }

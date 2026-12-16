@@ -101,6 +101,7 @@ const math_op_t MATH_OPS[] = {
     // {.txt_form = "exp"   , .num_of_args = 1, .calc_func_p = calcExp   , .math_priority = 0}
 };
 
+//Номера, которые хранятся в ноде
 enum lang_op_codes{
 
     L_P_ROUND_CODE   = 0,
@@ -114,13 +115,14 @@ enum lang_op_codes{
     R_P_CURLY_CODE   = 8
 };
 
+//Соответствующие обозначения в языке или фиктивные
 const char* const LANG_OPS[] = {
 
     "(",
     ")",
     "=",
     ";",
-    "OP_CONNECT",
+    "OP_CONNECT",  //Фиктивное
     "double",
     "if",
     "{",

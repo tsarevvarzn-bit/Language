@@ -131,14 +131,14 @@ token_t* tryToParseParentheses(const char* const txt, int* const idx_p){
     if(txt[*idx_p] == '('){
 
         (*idx_p)++;
-        node_t* new_node_p = createLangOpNode(LEFT_P, NULL, NULL);
+        node_t* new_node_p = createLangOpNode(L_P_ROUND_CODE, NULL, NULL);
         return createToken(new_node_p, *idx_p);
     }
     
     if(txt[*idx_p] == ')'){
 
         (*idx_p)++;
-        node_t* new_node_p = createLangOpNode(RIGHT_P, NULL, NULL);
+        node_t* new_node_p = createLangOpNode(R_P_ROUND_CODE, NULL, NULL);
         return createToken(new_node_p, *idx_p);
     }
 
