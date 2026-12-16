@@ -33,17 +33,19 @@ node_t* getCommands(const char* const str, const token_t* * token_p_p){
     assert(token_p_p);
     RET_NULL_IF_END
 
-    node_t* left_p  = getCommand(str, token_p_p);
+    node_t* left_p  = createLangOpNode(OP_CONNECT_CODE, getCommand(str, token_p_p), NULL);
+    node_t* first_p = left_p;
     node_t* right_p = getCommand(str, token_p_p);
 
     while(right_p != NULL){
 
-        left_p = createLangOpNode(OP_CONNECT_CODE, left_p, right_p);
+        left_p->right_p = createLangOpNode(OP_CONNECT_CODE, right_p, NULL);
+        left_p = left_p->right_p;
         right_p = getCommand(str, token_p_p);
 
     }
 
-    return left_p;
+    return first_p;
 }
 
 node_t* getCommand(const char* const str, const token_t* * token_p_p){

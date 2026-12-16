@@ -5,6 +5,12 @@ int main(const int argc, const char* * argv){
     // const char* const str1 = "(10+valueOfNode)*  24.27 *5+3.79   +    99-     10-7 * 4 / (3.32)";
     // const char* const str2 = "double x = 10; double y_speed = 34.2-x;";
 
+    if(argc != 2){
+
+        printf(RED_COLOR "ERROR: enter the name of file with code in first CMD argument\n" DEFAULT_COLOR);
+        return errno;
+    }
+
     char* txt = getTxtFromFile(argv[1]);
 
     token_t* zero_token_p = splitOnTokens(txt);
@@ -48,7 +54,7 @@ char* getTxtFromFile(const char* const name_of_file){
 
     read(descr, txt, file_stats.st_size);
 
-    printf("Size of file: %llu, prelast: %c last elem: %c, end: %c", file_stats.st_size, txt[file_stats.st_size - 2],
+    printf("Size of file: %lu, prelast: %c last elem: %c, end: %c", file_stats.st_size, txt[file_stats.st_size - 2],
         txt[file_stats.st_size - 1], txt[file_stats.st_size]);
     txt[file_stats.st_size] = '\0';
 
