@@ -103,21 +103,27 @@ const math_op_t MATH_OPS[] = {
 
 enum lang_op_codes{
 
-    LEFT_P  = 0,
-    RIGHT_P = 1,
-    DOLLAR  = 2
+    LEFT_P      = 0,
+    RIGHT_P     = 1,
+    EQUAL       = 2,
+    EOL         = 3,
+    OP_CONNECT  = 4,
+    VAR_INIT    = 5
 };
 
 const char* const LANG_OPS[] = {
 
     "(",
     ")",
+    "=",
+    ";",
+    "OP_CONNECT",
+    "double",
     // "{",
     // "}",
     // "val",
-    // "=",
+    
     // "if",
-    "$"
 };
 
 #endif

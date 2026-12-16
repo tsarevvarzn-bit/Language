@@ -24,36 +24,35 @@ token_t* splitOnTokens(const char* const txt){
     token_t* zero_token_p = createToken(NULL, -1);
     token_t* last_token_p = zero_token_p;
 
-    node_t*  new_node_p    = NULL;
-
     while(true){
-
-        ON_DEBUG_CONSOLE(printf("Tokenization idx: %d, now str: <%s>\n", idx, txt + idx);)
         
         skipCommentsAndSpaces(txt, &idx);
 
+        ON_DEBUG_CONSOLE(printf("Tokenization idx: %d, now str: <%s>\n", idx, txt + idx);)
+
         if(      (last_token_p->next_token_p = tryToParseParentheses(txt, &idx)) != NULL){
-            ON_DEBUG_CONSOLE(("Parse parentheses in %d idx\n", idx);)
+            ON_DEBUG_CONSOLE(printf("Parse parentheses in %d idx\n", idx);)
             
         }else if((last_token_p->next_token_p = tryToParseLangOp     (txt, &idx)) != NULL){
-            ON_DEBUG_CONSOLE(("Parse lang operator in %d idx\n", idx);)
+            ON_DEBUG_CONSOLE(printf("Parse lang operator in %d idx\n", idx);)
 
         }else if((last_token_p->next_token_p = tryToParseMathOp     (txt, &idx)) != NULL){
-            ON_DEBUG_CONSOLE(("Parse math operator in %d idx\n", idx);)
+            ON_DEBUG_CONSOLE(printf("Parse math operator in %d idx\n", idx);)
 
         }else if((last_token_p->next_token_p = tryToParseNum        (txt, &idx)) != NULL){
-            ON_DEBUG_CONSOLE(("Parse number in %d idx\n", idx);)
+            ON_DEBUG_CONSOLE(printf("Parse number in %d idx\n", idx);)
 
         }else if((last_token_p->next_token_p = tryToParseVar        (txt, &idx)) != NULL){
-            ON_DEBUG_CONSOLE(("Parse variable in %d idx\n", idx);)
+            ON_DEBUG_CONSOLE(printf("Parse variable in %d idx\n", idx);)
 
-        }else if((last_token_p->next_token_p = tryToParseEndOfFile  (txt, &idx)) != NULL){
-            ON_DEBUG_CONSOLE(("Parse end of file in %d idx, end of parsing\n", idx);)
-            return zero_token_p->next_token_p;
+        }else if(txt[idx] == '\0'){
+            ON_DEBUG_CONSOLE(printf("Parse end of file in %d idx, end of parsing\n", idx);)
+            assert(zero_token_p->next_token_p);
+            return zero_token_p->next_token_p; //TODO Фришить нулевой токен
 
         }else{
 
-            printf(RED_COLOR "SYNTAX ERROR: expected $ in %d idx\n" DEFAULT_COLOR, idx);
+            printf(RED_COLOR "SYNTAX ERROR: expected end of file in %d idx\n" DEFAULT_COLOR, idx);
             printSyntaxError(txt, idx);
             //TODO фришить список
             return NULL;
@@ -154,9 +153,12 @@ token_t* tryToParseLangOp(const char* const txt, int* const idx_p){
     token_t* new_token_p = NULL;
     node_t*  new_node_p  = NULL;
 
-    for(int i; i < (int) (sizeof(LANG_OPS) / sizeof(LANG_OPS[0])); i++){
+    for(int i = 0; i < (int) (sizeof(LANG_OPS) / sizeof(LANG_OPS[0])); i++){
 
-        if(strncmp(txt + (*idx_p), LANG_OPS[i], MAX_LEN_OF_OP_NAME) == 0){
+        // printf("Comare <%s> with %s in %llu symbols", txt + (*idx_p), LANG_OPS[i], 
+        // strnlen(LANG_OPS[i], MAX_LEN_OF_OP_NAME));
+
+        if(strncmp(txt + (*idx_p), LANG_OPS[i], strnlen(LANG_OPS[i], MAX_LEN_OF_OP_NAME)) == 0){
 
                 new_node_p  = createLangOpNode((lang_op_codes)i, NULL, NULL);
                 new_token_p = createToken(new_node_p, *idx_p);
@@ -176,11 +178,7 @@ token_t* tryToParseMathOp(const char* const txt, int* const idx_p){
     token_t* new_token_p = NULL;
     node_t*  new_node_p  = NULL;
 
-    // printf("Now we try to parse math op %d\n", (int) (sizeof(MATH_OPS) / sizeof(MATH_OPS[0])));
-
     for(int i = 0; i < (int) (sizeof(MATH_OPS) / sizeof(MATH_OPS[0])); i++){
-
-        // printf("<%s> <%s> len = %llu\n", txt + (*idx_p), MATH_OPS[i].txt_form, strnlen(MATH_OPS[i].txt_form, MAX_LEN_OF_OP_NAME));
 
         if(strncmp(txt + (*idx_p), MATH_OPS[i].txt_form, strnlen(MATH_OPS[i].txt_form, MAX_LEN_OF_OP_NAME)) == 0){
 
@@ -209,7 +207,7 @@ token_t* tryToParseVar(const char* const txt, int* const idx_p){
 
     int i = 0;
 
-    while(isalpha(txt[*idx_p]) || isdigit(txt[*idx_p])){
+    while(isalpha(txt[*idx_p]) || isdigit(txt[*idx_p]) || txt[*idx_p] == '_'){
 
         if(i >= MAX_LEN_OF_VAR_NAME){
 
@@ -262,15 +260,15 @@ token_t* tryToParseNum(const char* const txt, int* const idx_p){
     return NULL;
 }
 
-token_t* tryToParseEndOfFile  (const char* const txt, int* const idx_p){
+// token_t* tryToParseEndOfFile  (const char* const txt, int* const idx_p){
 
-    token_t* new_token_p = NULL;
+//     token_t* new_token_p = NULL;
 
-    if(txt[*idx_p] == '$'){
+//     if(txt[*idx_p] == '$'){
 
-        node_t* new_node_p = createLangOpNode(DOLLAR, NULL, NULL);
-        new_token_p = createToken(new_node_p, *idx_p);
-    }
+//         node_t* new_node_p = createLangOpNode(DOLLAR, NULL, NULL);
+//         new_token_p = createToken(new_node_p, *idx_p);
+//     }
     
-    return new_token_p;
-}
+//     return new_token_p;
+// }

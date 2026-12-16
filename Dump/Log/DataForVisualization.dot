@@ -1,7 +1,7 @@
 digraph {
 
     graph [
-        rankdir=TB,
+        rankdir=LR,
         nodesep=0.5,
         ranksep=0.8,
         bgcolor="#312d4b"
@@ -17,70 +17,64 @@ digraph {
         style = filled
         fillcolor = "yellow"
     ]
-    "000001D1CCBD3990" [label = "-", fillcolor = "yellow"]
+    "000001AD8CFB1B60" [label= "{{
+               token_idx = 0 |
+               node type = VARIABLE|
+               value = \<x\>}}", fillcolor = "#4fb6b6"]
 
-    "000001D1CCBD3AB0" [label = "-", fillcolor = "yellow"]
+    "000001AD8CFB1BC0" [label= "{{
+               token_idx = 2 |
+               node type = LANG_OP|
+               value = \<=\>}}", fillcolor = "#554dec"]
 
-    "000001D1CCBD3D80" [label = "+", fillcolor = "yellow"]
+    "000001AD8CFB1C60" [label= "{{
+               token_idx = 4 |
+               node type = CONST|
+               value = \<10\>}}", fillcolor = "#40b940"]
 
-    "000001D1CCBD39C0" [label = "+", fillcolor = "yellow"]
+    "000001AD8CFB1A40" [label= "{{
+               token_idx = 6 |
+               node type = LANG_OP|
+               value = \<;\>}}", fillcolor = "#554dec"]
 
-    "000001D1CCBD3A20" [label = "*", fillcolor = "yellow"]
+    "000001AD8CFB1CA0" [label= "{{
+               token_idx = 8 |
+               node type = VARIABLE|
+               value = \<y_speed\>}}", fillcolor = "#4fb6b6"]
 
-    "000001D1CCBD3900" [label = "*", fillcolor = "yellow"]
+    "000001AD8CFB19A0" [label= "{{
+               token_idx = 16 |
+               node type = LANG_OP|
+               value = \<=\>}}", fillcolor = "#554dec"]
 
-    "000001D1CCBD3E70" [label = "+", fillcolor = "yellow"]
+    "000001AD8CFB1A80" [label= "{{
+               token_idx = 18 |
+               node type = CONST|
+               value = \<34.2\>}}", fillcolor = "#40b940"]
 
-    "000001D1CCBCF8D0" [label = "10", fillcolor = "#40b940"]
+    "000001AD8CFB1940" [label= "{{
+               token_idx = 22 |
+               node type = MATH_OP|
+               value = \<-\>}}", fillcolor = "yellow"]
 
-    "000001D1CCBCF6C0" [label = "valueOfNode", fillcolor = "#4fb6b6"]
+    "000001AD8CFB1920" [label= "{{
+               token_idx = 23 |
+               node type = VARIABLE|
+               value = \<x\>}}", fillcolor = "#4fb6b6"]
 
-   "000001D1CCBD3E70"->"000001D1CCBCF8D0"
-   "000001D1CCBD3E70"->"000001D1CCBCF6C0"
-   {rank=same; "000001D1CCBCF8D0"; "000001D1CCBCF8D0"}
-    "000001D1CCBCF7B0" [label = "24.27", fillcolor = "#40b940"]
+    "000001AD8CFB1BA0" [label= "{{
+               token_idx = 24 |
+               node type = LANG_OP|
+               value = \<;\>}}", fillcolor = "#554dec"]
 
-   "000001D1CCBD3900"->"000001D1CCBD3E70"
-   "000001D1CCBD3900"->"000001D1CCBCF7B0"
-   {rank=same; "000001D1CCBD3E70"; "000001D1CCBD3E70"}
-    "000001D1CCBCF810" [label = "5", fillcolor = "#40b940"]
-
-   "000001D1CCBD3A20"->"000001D1CCBD3900"
-   "000001D1CCBD3A20"->"000001D1CCBCF810"
-   {rank=same; "000001D1CCBD3900"; "000001D1CCBD3900"}
-    "000001D1CCBCF840" [label = "3.79", fillcolor = "#40b940"]
-
-   "000001D1CCBD39C0"->"000001D1CCBD3A20"
-   "000001D1CCBD39C0"->"000001D1CCBCF840"
-   {rank=same; "000001D1CCBD3A20"; "000001D1CCBD3A20"}
-    "000001D1CCBCF8A0" [label = "99", fillcolor = "#40b940"]
-
-   "000001D1CCBD3D80"->"000001D1CCBD39C0"
-   "000001D1CCBD3D80"->"000001D1CCBCF8A0"
-   {rank=same; "000001D1CCBD39C0"; "000001D1CCBD39C0"}
-    "000001D1CCBCF600" [label = "10", fillcolor = "#40b940"]
-
-   "000001D1CCBD3AB0"->"000001D1CCBD3D80"
-   "000001D1CCBD3AB0"->"000001D1CCBCF600"
-   {rank=same; "000001D1CCBD3D80"; "000001D1CCBD3D80"}
-    "000001D1CCBD39F0" [label = "/", fillcolor = "yellow"]
-
-    "000001D1CCBD3DE0" [label = "*", fillcolor = "yellow"]
-
-    "000001D1CCBD3F00" [label = "7", fillcolor = "#40b940"]
-
-    "000001D1CCBD3D50" [label = "4", fillcolor = "#40b940"]
-
-   "000001D1CCBD3DE0"->"000001D1CCBD3F00"
-   "000001D1CCBD3DE0"->"000001D1CCBD3D50"
-   {rank=same; "000001D1CCBD3F00"; "000001D1CCBD3F00"}
-    "000001D1CCBD38A0" [label = "3.32", fillcolor = "#40b940"]
-
-   "000001D1CCBD39F0"->"000001D1CCBD3DE0"
-   "000001D1CCBD39F0"->"000001D1CCBD38A0"
-   {rank=same; "000001D1CCBD3DE0"; "000001D1CCBD3DE0"}
-   "000001D1CCBD3990"->"000001D1CCBD3AB0"
-   "000001D1CCBD3990"->"000001D1CCBD39F0"
-   {rank=same; "000001D1CCBD3AB0"; "000001D1CCBD3AB0"}
+   "000001AD8CFB1920"->"000001AD8CFB1BA0"
+   "000001AD8CFB1940"->"000001AD8CFB1920"
+   "000001AD8CFB1A80"->"000001AD8CFB1940"
+   "000001AD8CFB19A0"->"000001AD8CFB1A80"
+   "000001AD8CFB1CA0"->"000001AD8CFB19A0"
+   "000001AD8CFB1A40"->"000001AD8CFB1CA0"
+   "000001AD8CFB1C60"->"000001AD8CFB1A40"
+   "000001AD8CFB1BC0"->"000001AD8CFB1C60"
+   "000001AD8CFB1B60"->"000001AD8CFB1BC0"
 
 }

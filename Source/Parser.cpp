@@ -11,20 +11,123 @@ node_t* getG(const char* const str, const token_t* token_p){
     assert(str);
     assert(token_p);
 
-    node_t* val = getExpression(str, &token_p);
+    node_t* left_p  = getCommand(str, &token_p);
+    node_t* right_p = NULL;
 
-    if(! (token_p->node_p->full_value.node_type          == LANG_OP_NODE && 
-          token_p->node_p->full_value.value.lang_op_code == DOLLAR)){
-        
-        printf(RED_COLOR "SYNTAX ERROR: expected $ in %d idx\n" DEFAULT_COLOR, token_p->token_idx);
-        printSyntaxError(str, token_p->token_idx);
+    if(left_p == NULL){
 
-        deleteTree(val);
+        deleteTree(left_p);
         return NULL;
     }
 
-    assert(val);
-    return val;
+    while(token_p != NULL){
+
+        right_p = getCommand(str, &token_p);
+
+        left_p  = createLangOpNode(OP_CONNECT, left_p, right_p);
+
+        if(right_p == NULL){
+
+            deleteTree(left_p);
+            return NULL;
+        }
+    }
+
+    assert(left_p);
+    return left_p;
+}
+
+node_t* getCommand(const char* const str, const token_t* * token_p_p){
+
+    assert(str);
+    assert(token_p_p);
+    assert(*token_p_p);
+
+    node_t* val = getInit(str, token_p_p);
+    
+    if(val != NULL){
+        
+        node_full_value_t full_value = (*token_p_p)->node_p->full_value;
+        if(full_value.node_type == LANG_OP_NODE && full_value.value.lang_op_code == EOL){
+
+            (*token_p_p) = (*token_p_p)->next_token_p;
+            
+        }else{
+
+            printf(RED_COLOR "SYNTAX ERROR: expected end of line <%s> in %d idx\n" DEFAULT_COLOR, LANG_OPS[EOL], (*token_p_p)->token_idx);
+            printSyntaxError(str, (*token_p_p)->token_idx);
+
+            return NULL;
+        }
+
+    }else{
+
+        val = getIf(str, token_p_p);
+    }
+
+    if(val == NULL){
+
+        printf(RED_COLOR "SYNTAX ERROR: expected end of line <%s> in %d idx\n" DEFAULT_COLOR, LANG_OPS[EOL], (*token_p_p)->token_idx);
+        printSyntaxError(str, (*token_p_p)->token_idx);
+    }
+}
+
+node_t* getInit(const char* const str, const token_t * * token_p_p){
+
+    assert(str);
+    assert(token_p_p);
+    assert(*token_p_p);
+
+    const token_t* start_token_p = *token_p_p;
+
+    if(! ((*token_p_p)->node_p->full_value.node_type          == LANG_OP_NODE && 
+          (*token_p_p)->node_p->full_value.value.lang_op_code == VAR_INIT)){
+
+        return NULL;
+    }
+
+    (*token_p_p) = (*token_p_p)->next_token_p;
+
+    node_t* var = NULL;
+
+    if((*token_p_p) != NULL && (*token_p_p)->node_p->full_value.node_type == VARIABLE_NODE){
+
+        var = (*token_p_p)->node_p;
+        (*token_p_p) = (*token_p_p)->next_token_p;
+
+    }else{
+
+        printf(RED_COLOR "SYNTAX ERROR: expected name of new var in %d idx\n" DEFAULT_COLOR, (*token_p_p)->token_idx);
+        printSyntaxError(str, (*token_p_p)->token_idx);
+        *token_p_p = start_token_p;
+        return NULL;
+    }
+
+
+    if(! ((*token_p_p) != NULL &&
+          (*token_p_p)->node_p->full_value.node_type          == LANG_OP_NODE && 
+          (*token_p_p)->node_p->full_value.value.lang_op_code == EQUAL)){
+
+        printf(RED_COLOR "SYNTAX ERROR: expected name of new var in %d idx\n" DEFAULT_COLOR, (*token_p_p)->token_idx);
+        printSyntaxError(str, (*token_p_p)->token_idx);
+        *token_p_p = start_token_p;
+        return NULL;
+    }
+
+    (*token_p_p) = (*token_p_p)->next_token_p;
+
+    node_t* expr = NULL;
+    if(! (expr = getExpression(str, token_p_p))){
+
+        printf(RED_COLOR "SYNTAX ERROR: expected expression - the value of new variable in %d idx\n" DEFAULT_COLOR, (*token_p_p)->token_idx);
+        printSyntaxError(str, (*token_p_p)->token_idx);
+        *token_p_p = start_token_p;
+        return NULL;
+    }
+
+    (*token_p_p) = (*token_p_p)->next_token_p;
+
+    return createLangOpNode(OP_CONNECT, var, expr);
 }
 
 node_t* getExpression(const char* const str, const token_t* * token_p_p){
