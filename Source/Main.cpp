@@ -5,7 +5,7 @@ int main(const int argc, const char* * argv){
     // const char* const str1 = "(10+valueOfNode)*  24.27 *5+3.79   +    99-     10-7 * 4 / (3.32)";
     // const char* const str2 = "double x = 10; double y_speed = 34.2-x;";
 
-    const char* const txt = getTxtFromFile(argv[1]);
+    char* txt = getTxtFromFile(argv[1]);
 
     token_t* zero_token_p = splitOnTokens(txt);
 
@@ -13,14 +13,22 @@ int main(const int argc, const char* * argv){
 
     node_t* result = getG(txt, zero_token_p);
 
+    free(txt);
+
     visualizeTree(result);
 }
 
-const char* const getTxtFromFile(const char* const name_of_file){
+char* getTxtFromFile(const char* const name_of_file){
 
     assert(name_of_file);
 
-    int descr = open(name_of_file, O_RDONLY);
+    int descr = open(name_of_file, O_RDONLY | _O_BINARY);
+
+    if(descr == EOF){
+
+        printf(RED_COLOR "ERROR: can't open file with name: %s\n" DEFAULT_COLOR, name_of_file);
+        return NULL;
+    }
     struct stat file_stats = {};
     fstat(descr, &file_stats);
 
@@ -30,7 +38,7 @@ const char* const getTxtFromFile(const char* const name_of_file){
         return NULL;
     }
 
-    char* txt = (char*) calloc(sizeof(char), file_stats.st_size);
+    char* txt = (char*) calloc(sizeof(char), file_stats.st_size + 1);
 
     if(txt == NULL){
 
@@ -38,7 +46,13 @@ const char* const getTxtFromFile(const char* const name_of_file){
         return NULL;
     }
 
-    read(descr, txt, MAX_CODE_LEN);
+    read(descr, txt, file_stats.st_size);
+
+    printf("Size of file: %llu, prelast: %c last elem: %c, end: %c", file_stats.st_size, txt[file_stats.st_size - 2],
+        txt[file_stats.st_size - 1], txt[file_stats.st_size]);
+    txt[file_stats.st_size] = '\0';
+
+    printf("Txt: %s", txt);
 
     return txt;
 }

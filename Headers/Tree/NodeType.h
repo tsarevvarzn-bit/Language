@@ -39,11 +39,17 @@ struct node_t{
     node_full_value_t full_value;
 };
 
+struct position_t{
+
+    int str   ;
+    int symbol;
+};
+
 struct token_t{
     
-    node_t*  node_p      ;
-    int      token_idx   ;
-    token_t* next_token_p;
+    node_t*    node_p      ;
+    position_t position    ;
+    token_t*   next_token_p;
 };
 
 #endif
