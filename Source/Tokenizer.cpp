@@ -33,20 +33,22 @@ token_t* splitOnTokens(const char* const txt){
         skipCommentsAndSpaces(txt, &idx);
 
         if(      (last_token_p->next_token_p = tryToParseParentheses(txt, &idx)) != NULL){
+            ON_DEBUG_CONSOLE(("Parse parentheses in %d idx\n", idx);)
             
         }else if((last_token_p->next_token_p = tryToParseLangOp     (txt, &idx)) != NULL){
-            
-        }else if((last_token_p->next_token_p = tryToParseMathOp     (txt, &idx)) != NULL){
-            
-        }else if((last_token_p->next_token_p = tryToParseNum        (txt, &idx)) != NULL){
-            
-        }else if((last_token_p->next_token_p = tryToParseVar        (txt, &idx)) != NULL){
-            
-        }else if(txt[idx] == '$'){
+            ON_DEBUG_CONSOLE(("Parse lang operator in %d idx\n", idx);)
 
-            new_node_p = createLangOpNode(DOLLAR, NULL, NULL);
-            last_token_p->next_token_p = createToken(new_node_p, idx);
-            last_token_p = last_token_p->next_token_p;
+        }else if((last_token_p->next_token_p = tryToParseMathOp     (txt, &idx)) != NULL){
+            ON_DEBUG_CONSOLE(("Parse math operator in %d idx\n", idx);)
+
+        }else if((last_token_p->next_token_p = tryToParseNum        (txt, &idx)) != NULL){
+            ON_DEBUG_CONSOLE(("Parse number in %d idx\n", idx);)
+
+        }else if((last_token_p->next_token_p = tryToParseVar        (txt, &idx)) != NULL){
+            ON_DEBUG_CONSOLE(("Parse variable in %d idx\n", idx);)
+
+        }else if((last_token_p->next_token_p = tryToParseEndOfFile  (txt, &idx)) != NULL){
+            ON_DEBUG_CONSOLE(("Parse end of file in %d idx, end of parsing\n", idx);)
             return zero_token_p->next_token_p;
 
         }else{
@@ -258,4 +260,17 @@ token_t* tryToParseNum(const char* const txt, int* const idx_p){
     }
 
     return NULL;
+}
+
+token_t* tryToParseEndOfFile  (const char* const txt, int* const idx_p){
+
+    token_t* new_token_p = NULL;
+
+    if(txt[*idx_p] == '$'){
+
+        node_t* new_node_p = createLangOpNode(DOLLAR, NULL, NULL);
+        new_token_p = createToken(new_node_p, *idx_p);
+    }
+    
+    return new_token_p;
 }
