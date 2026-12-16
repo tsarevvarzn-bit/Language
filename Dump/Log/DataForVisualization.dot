@@ -17,59 +17,90 @@ digraph {
         style = filled
         fillcolor = "yellow"
     ]
-    "0000025CDCF35D70" [label = "OP_CONNECT", fillcolor = "#554dec"]
+    "000001F67D6C5FE0" [label = "OP_CONNECT", fillcolor = "#554dec"]
 
-    "0000025CDCF35DD0" [label = "double", fillcolor = "#554dec"]
+    "000001F67D6C5A10" [label = "double", fillcolor = "#554dec"]
 
-    "0000025CDCF2F6A0" [label = "x", fillcolor = "#4fb6b6"]
+    "000001F67D6BF730" [label = "x", fillcolor = "#4fb6b6"]
 
-    "0000025CDCF35A40" [label = "9", fillcolor = "#40b940"]
+    "000001F67D6C5BF0" [label = "9", fillcolor = "#40b940"]
 
-   "0000025CDCF35DD0"->"0000025CDCF2F6A0"
-   "0000025CDCF35DD0"->"0000025CDCF35A40"
-   {rank=same; "0000025CDCF2F6A0"; "0000025CDCF2F6A0"}
-    "0000025CDCF35F20" [label = "OP_CONNECT", fillcolor = "#554dec"]
+   "000001F67D6C5A10"->"000001F67D6BF730"
+   "000001F67D6C5A10"->"000001F67D6C5BF0"
+   {rank=same; "000001F67D6BF730"; "000001F67D6BF730"}
+    "000001F67D6C5E90" [label = "OP_CONNECT", fillcolor = "#554dec"]
 
-    "0000025CDCF35F80" [label = "double", fillcolor = "#554dec"]
+    "000001F67D6C5DA0" [label = "double", fillcolor = "#554dec"]
 
-    "0000025CDCF35A70" [label = "y", fillcolor = "#4fb6b6"]
+    "000001F67D6C5E00" [label = "y", fillcolor = "#4fb6b6"]
 
-    "0000025CDCF35950" [label = "0", fillcolor = "#40b940"]
+    "000001F67D6C5950" [label = "0", fillcolor = "#40b940"]
 
-   "0000025CDCF35F80"->"0000025CDCF35A70"
-   "0000025CDCF35F80"->"0000025CDCF35950"
-   {rank=same; "0000025CDCF35A70"; "0000025CDCF35A70"}
-    "0000025CDCF35E00" [label = "OP_CONNECT", fillcolor = "#554dec"]
+   "000001F67D6C5DA0"->"000001F67D6C5E00"
+   "000001F67D6C5DA0"->"000001F67D6C5950"
+   {rank=same; "000001F67D6C5E00"; "000001F67D6C5E00"}
+    "000001F67D6C5AA0" [label = "OP_CONNECT", fillcolor = "#554dec"]
 
-    "0000025CDCF35DA0" [label = "double", fillcolor = "#554dec"]
+    "000001F67D6C6040" [label = "double", fillcolor = "#554dec"]
 
-    "0000025CDCF35EC0" [label = "y", fillcolor = "#4fb6b6"]
+    "000001F67D6C58F0" [label = "y", fillcolor = "#4fb6b6"]
 
-    "0000025CDCF35AA0" [label = "0", fillcolor = "#40b940"]
+    "000001F67D6C5EC0" [label = "0", fillcolor = "#40b940"]
 
-   "0000025CDCF35DA0"->"0000025CDCF35EC0"
-   "0000025CDCF35DA0"->"0000025CDCF35AA0"
-   {rank=same; "0000025CDCF35EC0"; "0000025CDCF35EC0"}
-    "0000025CDCF35B30" [label = "OP_CONNECT", fillcolor = "#554dec"]
+   "000001F67D6C6040"->"000001F67D6C58F0"
+   "000001F67D6C6040"->"000001F67D6C5EC0"
+   {rank=same; "000001F67D6C58F0"; "000001F67D6C58F0"}
+    "000001F67D6C5B60" [label = "OP_CONNECT", fillcolor = "#554dec"]
 
-    "0000025CDCF36040" [label = "double", fillcolor = "#554dec"]
+    "000001F67D6C5B00" [label = "double", fillcolor = "#554dec"]
 
-    "0000025CDCF358F0" [label = "y", fillcolor = "#4fb6b6"]
+    "000001F67D6C5CB0" [label = "y", fillcolor = "#4fb6b6"]
 
-    "0000025CDCF35BF0" [label = "0", fillcolor = "#40b940"]
+    "000001F67D6C5C80" [label = "0", fillcolor = "#40b940"]
 
-   "0000025CDCF36040"->"0000025CDCF358F0"
-   "0000025CDCF36040"->"0000025CDCF35BF0"
-   {rank=same; "0000025CDCF358F0"; "0000025CDCF358F0"}
-   "0000025CDCF35B30"->"0000025CDCF36040"
-   "0000025CDCF35E00"->"0000025CDCF35DA0"
-   "0000025CDCF35E00"->"0000025CDCF35B30"
-   {rank=same; "0000025CDCF35DA0"; "0000025CDCF35DA0"}
-   "0000025CDCF35F20"->"0000025CDCF35F80"
-   "0000025CDCF35F20"->"0000025CDCF35E00"
-   {rank=same; "0000025CDCF35F80"; "0000025CDCF35F80"}
-   "0000025CDCF35D70"->"0000025CDCF35DD0"
-   "0000025CDCF35D70"->"0000025CDCF35F20"
-   {rank=same; "0000025CDCF35DD0"; "0000025CDCF35DD0"}
+   "000001F67D6C5B00"->"000001F67D6C5CB0"
+   "000001F67D6C5B00"->"000001F67D6C5C80"
+   {rank=same; "000001F67D6C5CB0"; "000001F67D6C5CB0"}
+    "000001F67D6CB7D0" [label = "OP_CONNECT", fillcolor = "#554dec"]
+
+    "000001F67D6CB560" [label = "if", fillcolor = "#554dec"]
+
+    "000001F67D6C5B90" [label = "-", fillcolor = "yellow"]
+
+    "000001F67D6C5F50" [label = "x", fillcolor = "#4fb6b6"]
+
+    "000001F67D6C59B0" [label = "3", fillcolor = "#40b940"]
+
+   "000001F67D6C5B90"->"000001F67D6C5F50"
+   "000001F67D6C5B90"->"000001F67D6C59B0"
+   {rank=same; "000001F67D6C5F50"; "000001F67D6C5F50"}
+    "000001F67D6CB650" [label = "OP_CONNECT", fillcolor = "#554dec"]
+
+    "000001F67D6CBBC0" [label = "double", fillcolor = "#554dec"]
+
+    "000001F67D6C5D10" [label = "z", fillcolor = "#4fb6b6"]
+
+    "000001F67D6C5980" [label = "0", fillcolor = "#40b940"]
+
+   "000001F67D6CBBC0"->"000001F67D6C5D10"
+   "000001F67D6CBBC0"->"000001F67D6C5980"
+   {rank=same; "000001F67D6C5D10"; "000001F67D6C5D10"}
+   "000001F67D6CB650"->"000001F67D6CBBC0"
+   "000001F67D6CB560"->"000001F67D6C5B90"
+   "000001F67D6CB560"->"000001F67D6CB650"
+   {rank=same; "000001F67D6C5B90"; "000001F67D6C5B90"}
+   "000001F67D6CB7D0"->"000001F67D6CB560"
+   "000001F67D6C5B60"->"000001F67D6C5B00"
+   "000001F67D6C5B60"->"000001F67D6CB7D0"
+   {rank=same; "000001F67D6C5B00"; "000001F67D6C5B00"}
+   "000001F67D6C5AA0"->"000001F67D6C6040"
+   "000001F67D6C5AA0"->"000001F67D6C5B60"
+   {rank=same; "000001F67D6C6040"; "000001F67D6C6040"}
+   "000001F67D6C5E90"->"000001F67D6C5DA0"
+   "000001F67D6C5E90"->"000001F67D6C5AA0"
+   {rank=same; "000001F67D6C5DA0"; "000001F67D6C5DA0"}
+   "000001F67D6C5FE0"->"000001F67D6C5A10"
+   "000001F67D6C5FE0"->"000001F67D6C5E90"
+   {rank=same; "000001F67D6C5A10"; "000001F67D6C5A10"}
 
 }

@@ -2,4 +2,6 @@ double x = 9;
 double y = 0;
 double y = 0;
 double y = 0;
-//r24g4g2
+if(x-3){
+    double z = 0;
+}

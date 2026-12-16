@@ -89,9 +89,12 @@ void skipSpaces(const char* const txt, int* const idx_p, position_t* position_p)
 
             position_p->str++;
             position_p->symbol = 0;
+
+        }else{
+
+            position_p->symbol++;
         }
 
-        position_p->symbol++;
         (*idx_p)++;
     }
 }
@@ -111,6 +114,8 @@ void skipComment(const char* const txt, int* const idx_p, position_t* position_p
             (*idx_p)++;
             position_p->symbol++;
         }
+        
+        (*idx_p)++;
         position_p->str++;
         position_p->symbol = 0;
     }
@@ -134,7 +139,7 @@ void skipComment(const char* const txt, int* const idx_p, position_t* position_p
 
         if(txt[*idx_p] == '\0'){
 
-            printf(RED_COLOR "SYNTAX ERROR: expected */ in %d idx\n" DEFAULT_COLOR, *idx_p);
+            printf(RED_COLOR "SYNTAX ERROR: expected */ in %d str %d symbol\n" DEFAULT_COLOR, position_p->str, position_p->symbol);
             printSyntaxError(txt, *position_p);
             return;
         }

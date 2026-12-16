@@ -427,14 +427,18 @@ void printSyntaxError(const char* const str, position_t position){
     assert(str);
     
     int idx = 0;
-    int num_of_str = 0;
+    int num_of_str = 1;
 
-    while(str[idx] != '\0' || num_of_str < position.str){
+    // printf("%d\n%s", position.str, str);
 
-        if(str[idx] == '\r'){
+    while(str[idx] != '\0' && num_of_str < position.str){
+
+        if(str[idx] == '\n'){
 
             num_of_str++;
-            idx += 2;
+            idx ++;
+
+            // printf("<%s>, %d, %d\n", str + idx, idx, num_of_str);
 
         }else{
 
@@ -442,17 +446,19 @@ void printSyntaxError(const char* const str, position_t position){
         }
     }
 
-    printf("\n %d | ", position.str);
+    putchar('\n');
 
-    while(str[idx] != '\r'){
+    // printf("%d, %s\n", idx, str + idx);
 
-        putchar(str[idx]);
+    while(str[idx] != '\r' && str[idx] != '\0'){
+
+        printf("%c",(str[idx]));
         idx++;
     }
 
     putchar('\n');
 
-    for(int i = 0; i < position.symbol; i++){
+    for(int i = 0; i < position.symbol - 1; i++){
 
         putchar('_');
     }
