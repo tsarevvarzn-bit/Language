@@ -8,7 +8,7 @@ enum types_of_node{
     CONST_NODE      = 0,
     MATH_OP_NODE    = 1,
     VARIABLE_NODE   = 2,
-    LANG_OP_NODE    = 3,
+    LANG_OP_NODE    = 3
 };
 
 enum branch_codes{

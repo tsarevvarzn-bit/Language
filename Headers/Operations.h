@@ -43,7 +43,7 @@ struct math_op_t{
     const char*       txt_form     ;
     unsigned char     num_of_args  ;
     function_t        calc_func_p  ;
-    unsigned char     math_priority;
+    const char*       asm_txt_code ;
 
 };
 
@@ -75,10 +75,10 @@ double calcDiv(double left_arg, double right_arg);
 
 const math_op_t MATH_OPS[] = {
 
-    {.txt_form = "+"     , .num_of_args = 2, .calc_func_p = calcAdd   , .math_priority = 2},
-    {.txt_form = "-"     , .num_of_args = 2, .calc_func_p = calcSub   , .math_priority = 2},
-    {.txt_form = "*"     , .num_of_args = 2, .calc_func_p = calcMul   , .math_priority = 1},
-    {.txt_form = "/"     , .num_of_args = 2, .calc_func_p = calcDiv   , .math_priority = 3},
+    {.txt_form = "+"     , .num_of_args = 2, .calc_func_p = calcAdd   , .asm_txt_code = "ADD"},
+    {.txt_form = "-"     , .num_of_args = 2, .calc_func_p = calcSub   , .asm_txt_code = "SUB"},
+    {.txt_form = "*"     , .num_of_args = 2, .calc_func_p = calcMul   , .asm_txt_code = "MUL"},
+    {.txt_form = "/"     , .num_of_args = 2, .calc_func_p = calcDiv   , .asm_txt_code = "DIV"},
 
     // {.txt_form = "sin"   , .num_of_args = 1, .calc_func_p = calcSin   , .math_priority = 0},
     // {.txt_form = "cos"   , .num_of_args = 1, .calc_func_p = calcCos   , .math_priority = 0},

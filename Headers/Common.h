@@ -14,6 +14,7 @@
 
 const int LEN_OF_STR_BUFFER     = 500;
 const int SYSTEM_CORRECT_RETURN =   0;
+const int MAX_LEN_OF_VAR_NAME   = 100;
 
 const char* const LOG_FILE_NAME    = ".\\Dump\\LogFile.html";
 

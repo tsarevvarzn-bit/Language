@@ -1,8 +1,6 @@
 #ifndef TOKENIZER_H
 #define TOKENIZER_H
 
-const int MAX_LEN_OF_VAR_NAME = 100;
-
 #include "Common.h"
 #include ".\Tree\NodeType.h"
 #include ".\Tree\TreeOperations.h"
