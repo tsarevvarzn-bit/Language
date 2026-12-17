@@ -113,8 +113,8 @@ enum lang_op_codes{
     IF_CODE          = 6,
     L_P_CURLY_CODE   = 7,
     R_P_CURLY_CODE   = 8,
-    IN               = 9,
-    OUT              = 10,
+    INPUT_CODE       = 9,
+    OUTPUT_CODE      = 10,
     NEW_VAR_VAL      = 11
 };
 

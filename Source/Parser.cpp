@@ -61,6 +61,10 @@ node_t* getCommand(const char* const str, const token_t* * token_p_p){
 
         return checkOnEOL(str, token_p_p, val);
 
+    }else if((val = getOutput(str, token_p_p)) != NULL){
+
+        return checkOnEOL(str, token_p_p, val);
+
     }else if((val = getIf(str, token_p_p)) != NULL){
 
         return val;
@@ -275,6 +279,38 @@ node_t* getVarEqual(const char* const str, const token_t * * token_p_p){
     return createLangOpNode(NEW_VAR_VAL, var, expr);
 }
 
+node_t* getOutput(const char* const str, const token_t * * token_p_p){
+
+    assert(str);
+    assert(token_p_p);
+    assert(*token_p_p);
+
+    const token_t* start_token_p = *token_p_p;
+
+    if(! ((*token_p_p)->node_p->full_value.node_type          == LANG_OP_NODE && 
+          (*token_p_p)->node_p->full_value.value.lang_op_code == OUTPUT_CODE)){
+
+        return NULL;
+    }
+
+    (*token_p_p) = (*token_p_p)->next_token_p;
+
+    node_t* expr = NULL;
+    if(! (expr = getExpression(str, token_p_p))){
+
+        printf(RED_COLOR "SYNTAX ERROR: expected expression - the value for output in %d str %d idx\n" DEFAULT_COLOR, 
+            (*token_p_p)->position.str, (*token_p_p)->position.symbol);
+        printSyntaxError(str, (*token_p_p)->position);
+        *token_p_p = start_token_p;
+        return NULL;
+    }
+
+    printf(YELLOW_COLOR "Detected output on %d str %d idx\n" DEFAULT_COLOR, 
+        start_token_p->position.str, start_token_p->position.symbol);
+
+    return createLangOpNode(OUTPUT_CODE, expr, NULL);
+}
+
 node_t* getExpression(const char* const str, const token_t* * token_p_p){
 
     assert(str);
@@ -419,13 +455,13 @@ node_t* getParenthesis(const char* const str, const token_t* * token_p_p){
 
     }else{
 
-        val = getNumberOrVar(str, token_p_p);
+        val = getNumberOrVarOrIn(str, token_p_p);
     }
     
     return val;
 }
 
-node_t* getNumberOrVar(const char* const str, const token_t* * token_p_p){
+node_t* getNumberOrVarOrIn(const char* const str, const token_t* * token_p_p){
 
     assert(str);
     assert(token_p_p);
@@ -439,6 +475,11 @@ node_t* getNumberOrVar(const char* const str, const token_t* * token_p_p){
     }
 
     if((val = getVar(str, token_p_p)) != NULL){
+
+        return val;
+    }
+
+    if((val = getInput(str, token_p_p)) != NULL){
 
         return val;
     }
@@ -489,6 +530,27 @@ node_t* getVar(const char* const str, const token_t* * token_p_p){
 
     return NULL;
 }
+
+node_t* getInput(const char* const str, const token_t* * token_p_p){
+
+    assert(str);
+    assert(token_p_p);
+    RET_NULL_IF_END
+
+    node_full_value_t full_value = (*token_p_p)->node_p->full_value;
+
+    if((full_value.node_type == LANG_OP_NODE) && (full_value.value.lang_op_code = INPUT_CODE)){
+
+        printf(YELLOW_COLOR "Detected input on %d str %d idx\n" DEFAULT_COLOR, 
+            (*token_p_p)->position.str, (*token_p_p)->position.symbol);
+        node_t* new_node = (*token_p_p)->node_p;
+        (*token_p_p) = (*token_p_p)->next_token_p;
+        return new_node;
+    }
+
+    return NULL;
+}
+
 
 node_t* checkOnEOL(const char* const str, const token_t* * token_p_p, node_t* val){
 
