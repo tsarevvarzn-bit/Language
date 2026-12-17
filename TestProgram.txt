@@ -1,7 +1,10 @@
-double x = 9;
-double y = 0;
-double y = 0;
-double y = 0;
-if(x-3){
-    double z = 0;
+signal x = 9;
+signal y = 0;
+signal y = 0;
+signal y = 0;
+prozvonit(x-1){
+    signal z = 0;
+    z = 3;
+    //z = izmerit;
+    // vivesti_na_oscilograph z;
 }

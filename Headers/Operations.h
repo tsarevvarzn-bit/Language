@@ -6,7 +6,7 @@
 #include "Common.h"
 
 // const double EXP_CONST = 2.718;
-const int MAX_LEN_OF_OP_NAME = 20;
+const int MAX_LEN_OF_OP_NAME = 100;
 
 enum math_op_codes{
 
@@ -112,7 +112,10 @@ enum lang_op_codes{
     VAR_INIT_CODE    = 5,
     IF_CODE          = 6,
     L_P_CURLY_CODE   = 7,
-    R_P_CURLY_CODE   = 8
+    R_P_CURLY_CODE   = 8,
+    IN               = 9,
+    OUT              = 10,
+    NEW_VAR_VAL      = 11
 };
 
 //Соответствующие обозначения в языке или фиктивные
@@ -122,11 +125,14 @@ const char* const LANG_OPS[] = {
     ")",
     "=",
     ";",
-    "OP_CONNECT",  //Фиктивное
-    "double",
-    "if",
+    "OP_CONNECT",  // Фиктивное
+    "signal",
+    "prozvonit",
     "{",
-    "}"
+    "}",
+    "izmerit",
+    "vivesti_na_oscilograph",
+    "="            // Фиктивное
 };
 
 #endif

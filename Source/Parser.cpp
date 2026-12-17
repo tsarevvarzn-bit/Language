@@ -13,9 +13,6 @@ node_t* getG(const char* const str, const token_t* token_p){
 
     node_t* val = getCommands(str, &token_p);
 
-    // assert(val);
-    // printValueOfNode(stdout, val->full_value);
-
     if(token_p != NULL){
 
         printf(RED_COLOR "SYNTAX ERROR: expected command in %d str %d idx\n" DEFAULT_COLOR, token_p->position.str, token_p->position.symbol);
@@ -33,18 +30,18 @@ node_t* getCommands(const char* const str, const token_t* * token_p_p){
     assert(token_p_p);
     RET_NULL_IF_END
 
-    node_t* left_p  = createLangOpNode(OP_CONNECT_CODE, getCommand(str, token_p_p), NULL);
-    node_t* first_p = left_p;
-    node_t* right_p = getCommand(str, token_p_p);
+    node_t* left_part  = createLangOpNode(OP_CONNECT_CODE, getCommand(str, token_p_p), NULL);
+    node_t* first_p = left_part;
+    node_t* right_part = getCommand(str, token_p_p);
 
-    while(right_p != NULL){
+    while(right_part != NULL){
 
-        left_p->right_p = createLangOpNode(OP_CONNECT_CODE, right_p, NULL);
-        left_p = left_p->right_p;
-        right_p = getCommand(str, token_p_p);
+        left_part->right_p = createLangOpNode(OP_CONNECT_CODE, right_part, NULL);
+        left_part = left_part->right_p;
+        right_part = getCommand(str, token_p_p);
 
     }
-
+    
     return first_p;
 }
 
@@ -54,14 +51,22 @@ node_t* getCommand(const char* const str, const token_t* * token_p_p){
     assert(token_p_p);
     RET_NULL_IF_END
 
-    node_t* val = getInit(str, token_p_p);
+    node_t* val = NULL;
     
-    if(val != NULL){
+    if((val = getInit(str, token_p_p)) != NULL){
         
+        return checkOnEOL(str, token_p_p, val);
+
+    }else if((val = getVarEqual(str, token_p_p)) != NULL){
+
+        return checkOnEOL(str, token_p_p, val);
+
+    }else if((val = getIf(str, token_p_p)) != NULL){
+
         return val;
     }
 
-    return getIf(str, token_p_p);
+    return NULL;
 }
 
 node_t* getInit(const char* const str, const token_t * * token_p_p){
@@ -89,7 +94,8 @@ node_t* getInit(const char* const str, const token_t * * token_p_p){
 
     }else{
 
-        printf(RED_COLOR "SYNTAX ERROR: expected name of new var in %d str %d idx\n" DEFAULT_COLOR, (*token_p_p)->position.str, (*token_p_p)->position.symbol);
+        printf(RED_COLOR "SYNTAX ERROR: expected name of new var in %d str %d idx\n" DEFAULT_COLOR, 
+            (*token_p_p)->position.str, (*token_p_p)->position.symbol);
         printSyntaxError(str, (*token_p_p)->position);
         *token_p_p = start_token_p;
         return NULL;
@@ -99,7 +105,8 @@ node_t* getInit(const char* const str, const token_t * * token_p_p){
           (*token_p_p)->node_p->full_value.node_type          == LANG_OP_NODE && 
           (*token_p_p)->node_p->full_value.value.lang_op_code == EQUAL_CODE)){
 
-        printf(RED_COLOR "SYNTAX ERROR: expected name of new var in %d str %d idx\n" DEFAULT_COLOR, (*token_p_p)->position.str, (*token_p_p)->position.symbol);
+        printf(RED_COLOR "SYNTAX ERROR: expected name of new var in %d str %d idx\n" DEFAULT_COLOR, 
+            (*token_p_p)->position.str, (*token_p_p)->position.symbol);
         printSyntaxError(str, (*token_p_p)->position);
         *token_p_p = start_token_p;
         return NULL;
@@ -117,9 +124,8 @@ node_t* getInit(const char* const str, const token_t * * token_p_p){
         return NULL;
     }
 
-    (*token_p_p) = (*token_p_p)->next_token_p;
-
-    printf(YELLOW_COLOR "Detected init on %d str %d idx\n" DEFAULT_COLOR, start_token_p->position.str, start_token_p->position.symbol);
+    printf(YELLOW_COLOR "Detected init on %d str %d idx\n" DEFAULT_COLOR, 
+        start_token_p->position.str, start_token_p->position.symbol);
 
     return createLangOpNode(VAR_INIT_CODE, var, expr);
 }
@@ -145,7 +151,8 @@ node_t* getIf(const char* const str, const token_t * * token_p_p){
          (*token_p_p)->node_p->full_value.node_type          == LANG_OP_NODE && 
          (*token_p_p)->node_p->full_value.value.lang_op_code == L_P_ROUND_CODE){
 
-        printf(RED_COLOR "SYNTAX ERROR: expected '(' in %d str %d idx\n" DEFAULT_COLOR, (*token_p_p)->position.str, (*token_p_p)->position.symbol);
+        printf(RED_COLOR "SYNTAX ERROR: expected '(' in %d str %d idx\n" DEFAULT_COLOR, 
+            (*token_p_p)->position.str, (*token_p_p)->position.symbol);
         printSyntaxError(str, (*token_p_p)->position);
         *token_p_p = start_token_p;
         return NULL;
@@ -157,7 +164,8 @@ node_t* getIf(const char* const str, const token_t * * token_p_p){
 
     if(expr == NULL){
 
-        printf(RED_COLOR "SYNTAX ERROR: expected expression - if(...) in %d str %d idx\n" DEFAULT_COLOR, (*token_p_p)->position.str, (*token_p_p)->position.symbol);
+        printf(RED_COLOR "SYNTAX ERROR: expected expression - if(...) in %d str %d idx\n" DEFAULT_COLOR, 
+            (*token_p_p)->position.str, (*token_p_p)->position.symbol);
         printSyntaxError(str, (*token_p_p)->position);
         *token_p_p = start_token_p;
         return NULL;
@@ -167,7 +175,8 @@ node_t* getIf(const char* const str, const token_t * * token_p_p){
          (*token_p_p)->node_p->full_value.node_type          == LANG_OP_NODE && 
          (*token_p_p)->node_p->full_value.value.lang_op_code == L_P_ROUND_CODE){
 
-        printf(RED_COLOR "SYNTAX ERROR: expected '(' in %d str %d idx\n" DEFAULT_COLOR, (*token_p_p)->position.str, (*token_p_p)->position.symbol);
+        printf(RED_COLOR "SYNTAX ERROR: expected '(' in %d str %d idx\n" DEFAULT_COLOR, 
+            (*token_p_p)->position.str, (*token_p_p)->position.symbol);
         printSyntaxError(str, (*token_p_p)->position);
         *token_p_p = start_token_p;
         return NULL;
@@ -179,7 +188,8 @@ node_t* getIf(const char* const str, const token_t * * token_p_p){
          (*token_p_p)->node_p->full_value.node_type          == LANG_OP_NODE && 
          (*token_p_p)->node_p->full_value.value.lang_op_code == L_P_CURLY_CODE){
 
-        printf(RED_COLOR "SYNTAX ERROR: expected '{' - begin of code after if in %d str %d idx\n" DEFAULT_COLOR, (*token_p_p)->position.str, (*token_p_p)->position.symbol);
+        printf(RED_COLOR "SYNTAX ERROR: expected '{' - begin of code after if in %d str %d idx\n" DEFAULT_COLOR, 
+            (*token_p_p)->position.str, (*token_p_p)->position.symbol);
         printSyntaxError(str, (*token_p_p)->position);
         *token_p_p = start_token_p;
         return NULL;
@@ -191,7 +201,8 @@ node_t* getIf(const char* const str, const token_t * * token_p_p){
 
     if(inside_code == NULL){
 
-        printf(RED_COLOR "SYNTAX ERROR: expected commands inside of if(){...} in %d str %d idx\n" DEFAULT_COLOR, (*token_p_p)->position.str, (*token_p_p)->position.symbol);
+        printf(RED_COLOR "SYNTAX ERROR: expected commands inside of if(){...} in %d str %d idx\n" DEFAULT_COLOR, 
+            (*token_p_p)->position.str, (*token_p_p)->position.symbol);
         printSyntaxError(str, (*token_p_p)->position);
         *token_p_p = start_token_p;
         return NULL;
@@ -201,7 +212,8 @@ node_t* getIf(const char* const str, const token_t * * token_p_p){
          (*token_p_p)->node_p->full_value.node_type          == LANG_OP_NODE && 
          (*token_p_p)->node_p->full_value.value.lang_op_code == R_P_CURLY_CODE){
 
-        printf(RED_COLOR "SYNTAX ERROR: expected '}' after code of if in %d str %d idx\n" DEFAULT_COLOR, (*token_p_p)->position.str, (*token_p_p)->position.symbol);
+        printf(RED_COLOR "SYNTAX ERROR: expected '}' after code of if in %d str %d idx\n" DEFAULT_COLOR, 
+            (*token_p_p)->position.str, (*token_p_p)->position.symbol);
         printSyntaxError(str, (*token_p_p)->position);
         *token_p_p = start_token_p;
         return NULL;
@@ -209,9 +221,58 @@ node_t* getIf(const char* const str, const token_t * * token_p_p){
 
     (*token_p_p) = (*token_p_p)->next_token_p;
 
-    printf(YELLOW_COLOR "Detected if on %d str %d idx\n" DEFAULT_COLOR, start_token_p->position.str, start_token_p->position.symbol);
+    printf(YELLOW_COLOR "Detected if on %d str %d idx\n" DEFAULT_COLOR, 
+        start_token_p->position.str, start_token_p->position.symbol);
 
     return createLangOpNode(IF_CODE, expr, inside_code);
+}
+
+node_t* getVarEqual(const char* const str, const token_t * * token_p_p){
+
+    assert(str);
+    assert(token_p_p);
+    assert(*token_p_p);
+
+    const token_t* start_token_p = *token_p_p;
+    
+    node_t* var = NULL;
+
+    if(! ((*token_p_p)->node_p->full_value.node_type == VARIABLE_NODE)){
+
+        return NULL;
+    }
+
+    var = (*token_p_p)->node_p;
+    (*token_p_p) = (*token_p_p)->next_token_p;
+
+    if(! ((*token_p_p) != NULL &&
+          (*token_p_p)->node_p->full_value.node_type          == LANG_OP_NODE && 
+          (*token_p_p)->node_p->full_value.value.lang_op_code == EQUAL_CODE)){
+
+        printf(RED_COLOR "SYNTAX ERROR: expected equal: %s before new value of var in %d str %d idx\n" DEFAULT_COLOR, 
+            LANG_OPS[EQUAL_CODE], (*token_p_p)->position.str, (*token_p_p)->position.symbol);
+
+        printSyntaxError(str, (*token_p_p)->position);
+        *token_p_p = start_token_p;
+        return NULL;
+    }
+
+    (*token_p_p) = (*token_p_p)->next_token_p;
+
+    node_t* expr = NULL;
+    if(! (expr = getExpression(str, token_p_p))){
+
+        printf(RED_COLOR "SYNTAX ERROR: expected expression - the value of variable in %d str %d idx\n" DEFAULT_COLOR, 
+            (*token_p_p)->position.str, (*token_p_p)->position.symbol);
+        printSyntaxError(str, (*token_p_p)->position);
+        *token_p_p = start_token_p;
+        return NULL;
+    }
+
+    printf(YELLOW_COLOR "Detected new val of var on %d str %d idx\n" DEFAULT_COLOR, 
+        start_token_p->position.str, start_token_p->position.symbol);
+
+    return createLangOpNode(NEW_VAR_VAL, var, expr);
 }
 
 node_t* getExpression(const char* const str, const token_t* * token_p_p){
@@ -234,7 +295,8 @@ node_t* getExpression(const char* const str, const token_t* * token_p_p){
 
     while(node_type == MATH_OP_NODE && (value.math_op_code == OP_ADD || value.math_op_code == OP_SUB)){
 
-        printf(YELLOW_COLOR "Detect AddSub in %d str %d idx\n" DEFAULT_COLOR, (*token_p_p)->position.str, (*token_p_p)->position.symbol);
+        printf(YELLOW_COLOR "Detect AddSub in %d str %d idx\n" DEFAULT_COLOR, 
+            (*token_p_p)->position.str, (*token_p_p)->position.symbol);
 
         (*token_p_p) = (*token_p_p)->next_token_p;
         RET_NULL_IF_END
@@ -284,7 +346,8 @@ node_t* getMulDiv(const char* const str, const token_t* * token_p_p){
 
     while(node_type == MATH_OP_NODE && (value.math_op_code == OP_MUL || value.math_op_code == OP_DIV)){
 
-        printf(YELLOW_COLOR "Detected MulDiv on %d str %d idx\n" DEFAULT_COLOR, (*token_p_p)->position.str, (*token_p_p)->position.symbol);
+        printf(YELLOW_COLOR "Detected MulDiv on %d str %d idx\n" DEFAULT_COLOR, 
+            (*token_p_p)->position.str, (*token_p_p)->position.symbol);
 
         (*token_p_p) = (*token_p_p)->next_token_p;
         RET_NULL_IF_END
@@ -325,7 +388,8 @@ node_t* getParenthesis(const char* const str, const token_t* * token_p_p){
 
     if(node_type == LANG_OP_NODE && value.lang_op_code == L_P_ROUND_CODE){
 
-        printf(YELLOW_COLOR "Detected ( in %d str %d idx\n" DEFAULT_COLOR, (*token_p_p)->position.str, (*token_p_p)->position.symbol);
+        printf(YELLOW_COLOR "Detected ( in %d str %d idx\n" DEFAULT_COLOR, 
+            (*token_p_p)->position.str, (*token_p_p)->position.symbol);
 
         (*token_p_p) = (*token_p_p)->next_token_p;
 
@@ -340,15 +404,16 @@ node_t* getParenthesis(const char* const str, const token_t* * token_p_p){
 
         if(node_type == LANG_OP_NODE && value.lang_op_code == R_P_ROUND_CODE){
 
-            printf(YELLOW_COLOR "Detected ) on %d str %d idx\n" DEFAULT_COLOR, (*token_p_p)->position.str, (*token_p_p)->position.symbol);
+            printf(YELLOW_COLOR "Detected ) on %d str %d idx\n" DEFAULT_COLOR, 
+                (*token_p_p)->position.str, (*token_p_p)->position.symbol);
             (*token_p_p) = (*token_p_p)->next_token_p;
 
         }else{
 
-            printf(RED_COLOR "SYNTAX ERROR: expected ')' in %d str %d symbol\n" DEFAULT_COLOR, (*token_p_p)->position.str, (*token_p_p)->position.symbol);
+            printf(RED_COLOR "SYNTAX ERROR: expected ')' in %d str %d symbol\n" DEFAULT_COLOR, 
+                (*token_p_p)->position.str, (*token_p_p)->position.symbol);
             printSyntaxError(str, (*token_p_p)->position);
 
-            deleteTree(val);
             return NULL;
         }
 
@@ -378,7 +443,8 @@ node_t* getNumberOrVar(const char* const str, const token_t* * token_p_p){
         return val;
     }
 
-    printf(RED_COLOR "SYNTAX ERROR: expected number or var in %d str %d idx\n" DEFAULT_COLOR, (*token_p_p)->position.str, (*token_p_p)->position.symbol);
+    printf(RED_COLOR "SYNTAX ERROR: expected number or var in %d str %d idx\n" DEFAULT_COLOR, 
+        (*token_p_p)->position.str, (*token_p_p)->position.symbol);
     printSyntaxError(str, (*token_p_p)->position);
 
     return NULL;
@@ -394,7 +460,8 @@ node_t* getNumber(const char* const str, const token_t* * token_p_p){
 
     if(node_type == CONST_NODE){
 
-        printf(YELLOW_COLOR "Detected const on %d str %d idx\n" DEFAULT_COLOR, (*token_p_p)->position.str, (*token_p_p)->position.symbol);
+        printf(YELLOW_COLOR "Detected const on %d str %d idx\n" DEFAULT_COLOR, 
+            (*token_p_p)->position.str, (*token_p_p)->position.symbol);
         node_t* new_node = (*token_p_p)->node_p;
         (*token_p_p) = (*token_p_p)->next_token_p;
         return new_node;
@@ -413,13 +480,37 @@ node_t* getVar(const char* const str, const token_t* * token_p_p){
 
     if(node_type == VARIABLE_NODE){
 
-        printf(YELLOW_COLOR "Detected var on %d str %d idx\n" DEFAULT_COLOR, (*token_p_p)->position.str, (*token_p_p)->position.symbol);
+        printf(YELLOW_COLOR "Detected var on %d str %d idx\n" DEFAULT_COLOR, 
+            (*token_p_p)->position.str, (*token_p_p)->position.symbol);
         node_t* new_node = (*token_p_p)->node_p;
         (*token_p_p) = (*token_p_p)->next_token_p;
         return new_node;
     }
 
     return NULL;
+}
+
+node_t* checkOnEOL(const char* const str, const token_t* * token_p_p, node_t* val){
+
+    assert(str);
+    assert(token_p_p);
+
+    
+    node_full_value_t full_value = (*token_p_p)->node_p->full_value;
+
+    if(! (full_value.node_type == LANG_OP_NODE && full_value.value.lang_op_code == EOL_CODE)){
+
+        printf(RED_COLOR "SYNTAX ERROR: expected end of command %s in %d str %d symbol\n" DEFAULT_COLOR, 
+            LANG_OPS[EOL_CODE], (*token_p_p)->position.str, (*token_p_p)->position.symbol);
+
+        printSyntaxError(str, (*token_p_p)->position);
+
+        return NULL;
+    }
+
+    (*token_p_p) = (*token_p_p)->next_token_p;
+
+    return val;
 }
 
 void printSyntaxError(const char* const str, position_t position){

@@ -20,7 +20,7 @@ token_t* createToken(node_t* node_p, position_t position){
 token_t* splitOnTokens(const char* const txt){
 
     int idx = 0;
-    position_t position = {.str = 1, .symbol = 0};
+    position_t position = {.str = 1, .symbol = 1};
 
     position_t poison_pos = {.str = -1, .symbol = -1};
     token_t* zero_token_p = createToken(NULL, poison_pos);
@@ -88,7 +88,7 @@ void skipSpaces(const char* const txt, int* const idx_p, position_t* position_p)
         if(txt[*idx_p] == '\n'){
 
             position_p->str++;
-            position_p->symbol = 0;
+            position_p->symbol = 1;
 
         }else{
 
@@ -117,7 +117,7 @@ void skipComment(const char* const txt, int* const idx_p, position_t* position_p
         
         (*idx_p)++;
         position_p->str++;
-        position_p->symbol = 0;
+        position_p->symbol = 1;
     }
 
     if(txt[*idx_p] == '/' && txt[(*idx_p) + 1] == '*'){
@@ -133,7 +133,7 @@ void skipComment(const char* const txt, int* const idx_p, position_t* position_p
             if(txt[*idx_p] == '\n'){
 
                 position_p->str++;
-                position_p->symbol = 0;
+                position_p->symbol = 1;
             }
         }
 
@@ -156,6 +156,7 @@ token_t* tryToParseLangOp(const char* const txt, int* const idx_p, position_t* p
 
     for(int i = 0; i < (int) (sizeof(LANG_OPS) / sizeof(LANG_OPS[0])); i++){
 
+        
         if(strncmp(txt + (*idx_p), LANG_OPS[i], strnlen(LANG_OPS[i], MAX_LEN_OF_OP_NAME)) == 0){
 
                 new_node_p  = createLangOpNode((lang_op_codes)i, NULL, NULL);
