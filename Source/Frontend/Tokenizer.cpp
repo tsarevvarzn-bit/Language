@@ -168,7 +168,7 @@ bool tryToParseLangOp(tokenization_context_t* const tok_context_p){
                 TOK_ARRAY[TOK_IDX].position   = POS;    
                 NODE_INIT
 
-                TXT_IDX    += (int) strnlen(LANG_OPS[i], MAX_LEN_OF_OP_NAME);
+                TXT_IDX    += (int) strnlen(LANG_OPS[i], MAX_LEN_OF_OP_NAME);   //TODO delete strnlen
                 POS.symbol += (int) strnlen(LANG_OPS[i], MAX_LEN_OF_OP_NAME);
                 
                 return true;

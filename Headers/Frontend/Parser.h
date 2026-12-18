@@ -7,24 +7,31 @@
 #include "..\Common\TreeOperations.h"
 #include "Tokenizer.h"
 
-node_t* getG                (const char* const str, const node_t* token_p);
+struct parsing_context_t{
 
-node_t* getCommands         (const char* const str, const node_t* * token_p_p);
-node_t* getCommand          (const char* const str, const node_t* * token_p_p);
-node_t* getInit             (const char* const str, const node_t* * token_p_p);
-node_t* getIf               (const char* const str, const node_t* * token_p_p);
-node_t* getVarEqual         (const char* const str, const node_t* * token_p_p);
-node_t* getOutput           (const char* const str, const node_t * * token_p_p);
+    tokens_array_t      tok_array;
+    int                 idx      ;
+    const char* const   txt      ;
+};
 
-node_t* getExpression       (const char* const str, const node_t* * token_p_p);
-node_t* getMulDiv           (const char* const str, const node_t* * token_p_p);
-node_t* getParenthesis      (const char* const str, const node_t* * token_p_p);
+node_t* getG                (tokens_array_t tok_array, const char* const txt);
 
-node_t* getNumberOrVarOrIn  (const char* const str, const node_t* * token_p_p);
-node_t* getNumber           (const char* const str, const node_t* * token_p_p);
-node_t* getVar              (const char* const str, const node_t* * token_p_p);
-node_t* getInput            (const char* const str, const node_t* * token_p_p);
+node_t* getCommands         (parsing_context_t* const parsing_context_p);
+node_t* getCommand          (parsing_context_t* const parsing_context_p);
+node_t* getInit             (parsing_context_t* const parsing_context_p);
+node_t* getIf               (parsing_context_t* const parsing_context_p);
+node_t* getVarEqual         (parsing_context_t* const parsing_context_p);
+node_t* getOutput           (parsing_context_t* const parsing_context_p);
 
-node_t* checkOnEOL          (const char* const str, const node_t* * token_p_p, node_t* val);
+node_t* getExpression       (parsing_context_t* const parsing_context_p);
+node_t* getMulDiv           (parsing_context_t* const parsing_context_p);
+node_t* getParenthesis      (parsing_context_t* const parsing_context_p);
+
+node_t* getNumberOrVarOrIn  (parsing_context_t* const parsing_context_p);
+node_t* getNumber           (parsing_context_t* const parsing_context_p);
+node_t* getVar              (parsing_context_t* const parsing_context_p);
+node_t* getInput            (parsing_context_t* const parsing_context_p);
+
+node_t* checkOnEOL          (parsing_context_t* const parsing_context_p, node_t* val);
 
 #endif

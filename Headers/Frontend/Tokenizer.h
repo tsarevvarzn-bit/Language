@@ -17,6 +17,13 @@ struct tokenization_context_t{
     position_t        position    ; 
 };
 
+struct tokens_array_t{
+    
+    node_t* first_token_p;
+    int     num_of_tokens;
+};
+
+
 tokens_array_t splitOnTokens    (const char* const txt);
 void skipCommentsAndSpaces      (tokenization_context_t* const tok_context_p);
 void skipSpaces                 (tokenization_context_t* const tok_context_p);

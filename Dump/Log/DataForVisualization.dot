@@ -17,322 +17,322 @@ digraph {
         style = filled
         fillcolor = "yellow"
     ]
-    "000002667BCE6FD0" [label= "{{
+    "0000027687AA6FD0" [label= "{{
                token_str = 1 |
                token_symbol = 1 |
                node type = LANG_OP|
                value = \<signal\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE6FD0"->"000002667BCE7000"
-    "000002667BCE7000" [label= "{{
+   "0000027687AA6FD0"->"0000027687AA7000"
+    "0000027687AA7000" [label= "{{
                token_str = 1 |
                token_symbol = 8 |
                node type = VARIABLE|
                value = \<x\>}}", fillcolor = "#4fb6b6"]
 
-   "000002667BCE7000"->"000002667BCE7030"
-    "000002667BCE7030" [label= "{{
+   "0000027687AA7000"->"0000027687AA7030"
+    "0000027687AA7030" [label= "{{
                token_str = 1 |
                token_symbol = 10 |
                node type = LANG_OP|
                value = \<=\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE7030"->"000002667BCE7060"
-    "000002667BCE7060" [label= "{{
+   "0000027687AA7030"->"0000027687AA7060"
+    "0000027687AA7060" [label= "{{
                token_str = 1 |
                token_symbol = 12 |
                node type = CONST|
                value = \<9\>}}", fillcolor = "#40b940"]
 
-   "000002667BCE7060"->"000002667BCE7090"
-    "000002667BCE7090" [label= "{{
+   "0000027687AA7060"->"0000027687AA7090"
+    "0000027687AA7090" [label= "{{
                token_str = 1 |
                token_symbol = 13 |
                node type = LANG_OP|
                value = \<;\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE7090"->"000002667BCE70C0"
-    "000002667BCE70C0" [label= "{{
+   "0000027687AA7090"->"0000027687AA70C0"
+    "0000027687AA70C0" [label= "{{
                token_str = 2 |
                token_symbol = 1 |
                node type = LANG_OP|
                value = \<signal\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE70C0"->"000002667BCE70F0"
-    "000002667BCE70F0" [label= "{{
+   "0000027687AA70C0"->"0000027687AA70F0"
+    "0000027687AA70F0" [label= "{{
                token_str = 2 |
                token_symbol = 8 |
                node type = VARIABLE|
                value = \<y\>}}", fillcolor = "#4fb6b6"]
 
-   "000002667BCE70F0"->"000002667BCE7120"
-    "000002667BCE7120" [label= "{{
+   "0000027687AA70F0"->"0000027687AA7120"
+    "0000027687AA7120" [label= "{{
                token_str = 2 |
                token_symbol = 10 |
                node type = LANG_OP|
                value = \<=\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE7120"->"000002667BCE7150"
-    "000002667BCE7150" [label= "{{
+   "0000027687AA7120"->"0000027687AA7150"
+    "0000027687AA7150" [label= "{{
                token_str = 2 |
                token_symbol = 12 |
                node type = CONST|
                value = \<0\>}}", fillcolor = "#40b940"]
 
-   "000002667BCE7150"->"000002667BCE7180"
-    "000002667BCE7180" [label= "{{
+   "0000027687AA7150"->"0000027687AA7180"
+    "0000027687AA7180" [label= "{{
                token_str = 2 |
                token_symbol = 13 |
                node type = LANG_OP|
                value = \<;\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE7180"->"000002667BCE71B0"
-    "000002667BCE71B0" [label= "{{
+   "0000027687AA7180"->"0000027687AA71B0"
+    "0000027687AA71B0" [label= "{{
                token_str = 3 |
                token_symbol = 1 |
                node type = LANG_OP|
                value = \<signal\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE71B0"->"000002667BCE71E0"
-    "000002667BCE71E0" [label= "{{
+   "0000027687AA71B0"->"0000027687AA71E0"
+    "0000027687AA71E0" [label= "{{
                token_str = 3 |
                token_symbol = 8 |
                node type = VARIABLE|
                value = \<y\>}}", fillcolor = "#4fb6b6"]
 
-   "000002667BCE71E0"->"000002667BCE7210"
-    "000002667BCE7210" [label= "{{
+   "0000027687AA71E0"->"0000027687AA7210"
+    "0000027687AA7210" [label= "{{
                token_str = 3 |
                token_symbol = 10 |
                node type = LANG_OP|
                value = \<=\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE7210"->"000002667BCE7240"
-    "000002667BCE7240" [label= "{{
+   "0000027687AA7210"->"0000027687AA7240"
+    "0000027687AA7240" [label= "{{
                token_str = 3 |
                token_symbol = 12 |
                node type = CONST|
                value = \<0\>}}", fillcolor = "#40b940"]
 
-   "000002667BCE7240"->"000002667BCE7270"
-    "000002667BCE7270" [label= "{{
+   "0000027687AA7240"->"0000027687AA7270"
+    "0000027687AA7270" [label= "{{
                token_str = 3 |
                token_symbol = 13 |
                node type = LANG_OP|
                value = \<;\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE7270"->"000002667BCE72A0"
-    "000002667BCE72A0" [label= "{{
+   "0000027687AA7270"->"0000027687AA72A0"
+    "0000027687AA72A0" [label= "{{
                token_str = 4 |
                token_symbol = 1 |
                node type = LANG_OP|
                value = \<signal\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE72A0"->"000002667BCE72D0"
-    "000002667BCE72D0" [label= "{{
+   "0000027687AA72A0"->"0000027687AA72D0"
+    "0000027687AA72D0" [label= "{{
                token_str = 4 |
                token_symbol = 8 |
                node type = VARIABLE|
                value = \<y\>}}", fillcolor = "#4fb6b6"]
 
-   "000002667BCE72D0"->"000002667BCE7300"
-    "000002667BCE7300" [label= "{{
+   "0000027687AA72D0"->"0000027687AA7300"
+    "0000027687AA7300" [label= "{{
                token_str = 4 |
                token_symbol = 10 |
                node type = LANG_OP|
                value = \<=\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE7300"->"000002667BCE7330"
-    "000002667BCE7330" [label= "{{
+   "0000027687AA7300"->"0000027687AA7330"
+    "0000027687AA7330" [label= "{{
                token_str = 4 |
                token_symbol = 12 |
                node type = CONST|
                value = \<0\>}}", fillcolor = "#40b940"]
 
-   "000002667BCE7330"->"000002667BCE7360"
-    "000002667BCE7360" [label= "{{
+   "0000027687AA7330"->"0000027687AA7360"
+    "0000027687AA7360" [label= "{{
                token_str = 4 |
                token_symbol = 13 |
                node type = LANG_OP|
                value = \<;\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE7360"->"000002667BCE7390"
-    "000002667BCE7390" [label= "{{
+   "0000027687AA7360"->"0000027687AA7390"
+    "0000027687AA7390" [label= "{{
                token_str = 5 |
                token_symbol = 1 |
                node type = LANG_OP|
                value = \<prozvonit\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE7390"->"000002667BCE73C0"
-    "000002667BCE73C0" [label= "{{
+   "0000027687AA7390"->"0000027687AA73C0"
+    "0000027687AA73C0" [label= "{{
                token_str = 5 |
                token_symbol = 10 |
                node type = LANG_OP|
                value = \<(\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE73C0"->"000002667BCE73F0"
-    "000002667BCE73F0" [label= "{{
+   "0000027687AA73C0"->"0000027687AA73F0"
+    "0000027687AA73F0" [label= "{{
                token_str = 5 |
                token_symbol = 11 |
                node type = VARIABLE|
                value = \<x\>}}", fillcolor = "#4fb6b6"]
 
-   "000002667BCE73F0"->"000002667BCE7420"
-    "000002667BCE7420" [label= "{{
+   "0000027687AA73F0"->"0000027687AA7420"
+    "0000027687AA7420" [label= "{{
                token_str = 5 |
                token_symbol = 12 |
                node type = MATH_OP|
                value = \<-\>}}", fillcolor = "yellow"]
 
-   "000002667BCE7420"->"000002667BCE7450"
-    "000002667BCE7450" [label= "{{
+   "0000027687AA7420"->"0000027687AA7450"
+    "0000027687AA7450" [label= "{{
                token_str = 5 |
                token_symbol = 13 |
                node type = CONST|
                value = \<1\>}}", fillcolor = "#40b940"]
 
-   "000002667BCE7450"->"000002667BCE7480"
-    "000002667BCE7480" [label= "{{
+   "0000027687AA7450"->"0000027687AA7480"
+    "0000027687AA7480" [label= "{{
                token_str = 5 |
                token_symbol = 14 |
                node type = LANG_OP|
                value = \<)\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE7480"->"000002667BCE74B0"
-    "000002667BCE74B0" [label= "{{
+   "0000027687AA7480"->"0000027687AA74B0"
+    "0000027687AA74B0" [label= "{{
                token_str = 5 |
                token_symbol = 15 |
                node type = LANG_OP|
                value = \<\{\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE74B0"->"000002667BCE74E0"
-    "000002667BCE74E0" [label= "{{
+   "0000027687AA74B0"->"0000027687AA74E0"
+    "0000027687AA74E0" [label= "{{
                token_str = 6 |
                token_symbol = 5 |
                node type = LANG_OP|
                value = \<signal\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE74E0"->"000002667BCE7510"
-    "000002667BCE7510" [label= "{{
+   "0000027687AA74E0"->"0000027687AA7510"
+    "0000027687AA7510" [label= "{{
                token_str = 6 |
                token_symbol = 12 |
                node type = VARIABLE|
                value = \<z\>}}", fillcolor = "#4fb6b6"]
 
-   "000002667BCE7510"->"000002667BCE7540"
-    "000002667BCE7540" [label= "{{
+   "0000027687AA7510"->"0000027687AA7540"
+    "0000027687AA7540" [label= "{{
                token_str = 6 |
                token_symbol = 14 |
                node type = LANG_OP|
                value = \<=\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE7540"->"000002667BCE7570"
-    "000002667BCE7570" [label= "{{
+   "0000027687AA7540"->"0000027687AA7570"
+    "0000027687AA7570" [label= "{{
                token_str = 6 |
                token_symbol = 16 |
                node type = CONST|
                value = \<0\>}}", fillcolor = "#40b940"]
 
-   "000002667BCE7570"->"000002667BCE75A0"
-    "000002667BCE75A0" [label= "{{
+   "0000027687AA7570"->"0000027687AA75A0"
+    "0000027687AA75A0" [label= "{{
                token_str = 6 |
                token_symbol = 17 |
                node type = LANG_OP|
                value = \<;\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE75A0"->"000002667BCE75D0"
-    "000002667BCE75D0" [label= "{{
+   "0000027687AA75A0"->"0000027687AA75D0"
+    "0000027687AA75D0" [label= "{{
                token_str = 7 |
                token_symbol = 5 |
                node type = VARIABLE|
                value = \<z\>}}", fillcolor = "#4fb6b6"]
 
-   "000002667BCE75D0"->"000002667BCE7600"
-    "000002667BCE7600" [label= "{{
+   "0000027687AA75D0"->"0000027687AA7600"
+    "0000027687AA7600" [label= "{{
                token_str = 7 |
                token_symbol = 7 |
                node type = LANG_OP|
                value = \<=\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE7600"->"000002667BCE7630"
-    "000002667BCE7630" [label= "{{
+   "0000027687AA7600"->"0000027687AA7630"
+    "0000027687AA7630" [label= "{{
                token_str = 7 |
                token_symbol = 9 |
                node type = CONST|
                value = \<3\>}}", fillcolor = "#40b940"]
 
-   "000002667BCE7630"->"000002667BCE7660"
-    "000002667BCE7660" [label= "{{
+   "0000027687AA7630"->"0000027687AA7660"
+    "0000027687AA7660" [label= "{{
                token_str = 7 |
                token_symbol = 10 |
                node type = LANG_OP|
                value = \<;\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE7660"->"000002667BCE7690"
-    "000002667BCE7690" [label= "{{
+   "0000027687AA7660"->"0000027687AA7690"
+    "0000027687AA7690" [label= "{{
                token_str = 8 |
                token_symbol = 5 |
                node type = VARIABLE|
                value = \<z\>}}", fillcolor = "#4fb6b6"]
 
-   "000002667BCE7690"->"000002667BCE76C0"
-    "000002667BCE76C0" [label= "{{
+   "0000027687AA7690"->"0000027687AA76C0"
+    "0000027687AA76C0" [label= "{{
                token_str = 8 |
                token_symbol = 7 |
                node type = LANG_OP|
                value = \<=\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE76C0"->"000002667BCE76F0"
-    "000002667BCE76F0" [label= "{{
+   "0000027687AA76C0"->"0000027687AA76F0"
+    "0000027687AA76F0" [label= "{{
                token_str = 8 |
                token_symbol = 9 |
                node type = LANG_OP|
                value = \<izmerit\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE76F0"->"000002667BCE7720"
-    "000002667BCE7720" [label= "{{
+   "0000027687AA76F0"->"0000027687AA7720"
+    "0000027687AA7720" [label= "{{
                token_str = 8 |
                token_symbol = 17 |
                node type = MATH_OP|
                value = \<+\>}}", fillcolor = "yellow"]
 
-   "000002667BCE7720"->"000002667BCE7750"
-    "000002667BCE7750" [label= "{{
+   "0000027687AA7720"->"0000027687AA7750"
+    "0000027687AA7750" [label= "{{
                token_str = 8 |
                token_symbol = 19 |
                node type = CONST|
                value = \<4\>}}", fillcolor = "#40b940"]
 
-   "000002667BCE7750"->"000002667BCE7780"
-    "000002667BCE7780" [label= "{{
+   "0000027687AA7750"->"0000027687AA7780"
+    "0000027687AA7780" [label= "{{
                token_str = 8 |
                token_symbol = 20 |
                node type = LANG_OP|
                value = \<;\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE7780"->"000002667BCE77B0"
-    "000002667BCE77B0" [label= "{{
+   "0000027687AA7780"->"0000027687AA77B0"
+    "0000027687AA77B0" [label= "{{
                token_str = 9 |
                token_symbol = 5 |
                node type = LANG_OP|
                value = \<vivesti_na_oscilograph\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE77B0"->"000002667BCE77E0"
-    "000002667BCE77E0" [label= "{{
+   "0000027687AA77B0"->"0000027687AA77E0"
+    "0000027687AA77E0" [label= "{{
                token_str = 9 |
                token_symbol = 28 |
                node type = VARIABLE|
                value = \<z\>}}", fillcolor = "#4fb6b6"]
 
-   "000002667BCE77E0"->"000002667BCE7810"
-    "000002667BCE7810" [label= "{{
+   "0000027687AA77E0"->"0000027687AA7810"
+    "0000027687AA7810" [label= "{{
                token_str = 9 |
                token_symbol = 29 |
                node type = LANG_OP|
                value = \<;\>}}", fillcolor = "#554dec"]
 
-   "000002667BCE7810"->"000002667BCE7840"
-    "000002667BCE7840" [label= "{{
+   "0000027687AA7810"->"0000027687AA7840"
+    "0000027687AA7840" [label= "{{
                token_str = 10 |
                token_symbol = 1 |
                node type = LANG_OP|

@@ -46,11 +46,7 @@ struct node_t{
     position_t        position  ;
 };
 
-struct tokens_array_t{
-    
-    node_t* first_token_p;
-    int     num_of_tokens;
-};
+
 
 // struct node_t{
     

@@ -19,11 +19,11 @@ int main(const int argc, const char* * argv){
 
     visListOfTokens(tokens_array);
 
-    // node_t* result = getG(txt, zero_token_p);
+    node_t* result = getG(tokens_array, txt);
 
-    // free(txt);
+    free(txt);
 
-    // visualizeTree(result);
+    visualizeTree(result);
 
     // printCommandsTreeInAsmFile(result, "TestAsm.txt");
 }
