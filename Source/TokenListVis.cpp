@@ -1,8 +1,6 @@
 #include "..\Headers\Tree\Vis.h"
 
-void visListOfTokens(const token_t* const root_p){
-
-    assert(root_p);
+void visListOfTokens(const tokens_array_t tok_array){
 
     FILE* out_dot_file_p = fopen(NAME_OF_DOT_DATA_FILE, "w");
 
@@ -40,52 +38,51 @@ void visListOfTokens(const token_t* const root_p){
 
     );
 
-    addListToVisualization(root_p, out_dot_file_p);
+    addListToVisualization(tok_array, out_dot_file_p);
     endAndCompileDotFile(out_dot_file_p, name_of_svg_file, num_of_vis);
 }
 
-void addListToVisualization(const token_t* const root_p, FILE* const out_file_p){
+void addListToVisualization(const tokens_array_t tok_array, FILE* const out_file_p){
 
-    assert(root_p);
-    assert(out_file_p);
+    for(int i = 0; i < tok_array.num_of_tokens; i++){
 
-    addTokenToVisualization(root_p, out_file_p);
+        addTokenToVisualization(tok_array.first_token_p[i], out_file_p);
 
-    if(root_p->next_token_p == NULL){
+        if(tok_array.num_of_tokens - i >= 1){
 
-        return;
+            fprintf(out_file_p, 
+                "   \"%p\"->\"%p\"\n"
+                , tok_array.first_token_p + i, tok_array.first_token_p + i + 1);
+        }
     }
-    addListToVisualization(root_p->next_token_p, out_file_p);
-    fprintf(out_file_p, "   \"%p\"->\"%p\"\n", root_p, root_p->next_token_p);
 }
 
-void addTokenToVisualization(const token_t* const root_p, FILE* const out_file_p){
+void addTokenToVisualization(const node_t node, FILE* const out_file_p){
 
-    assert(root_p);
     assert(out_file_p);
 
-    const char* node_color = getNodeColor(root_p->node_p);
+    const char* node_color = getNodeColor(&node);
 
     fprintf(out_file_p,
     "    \"%p\" [label= \"{{\n"
     "               token_str = %d |\n"
     "               token_symbol = %d |\n"
     "               node type = ",
-    root_p, root_p->position.str, root_p->position.symbol);
+    &node, node.position.str, node.position.symbol);
 
-    printNodeType(out_file_p, root_p->node_p->full_value);
+    printNodeType(out_file_p, node.full_value);
 
     fprintf(out_file_p,
     "|\n               value = \\<"
     );
 
-    if(root_p->node_p->full_value.node_type == LANG_OP_NODE && 
-      (root_p->node_p->full_value.value.lang_op_code == L_P_CURLY_CODE || root_p->node_p->full_value.value.lang_op_code == R_P_CURLY_CODE)){
+    if(node.full_value.node_type == LANG_OP_NODE && 
+      (node.full_value.value.lang_op_code == L_P_CURLY_CODE || node.full_value.value.lang_op_code == R_P_CURLY_CODE)){
 
         fprintf(out_file_p, "\\");
     }
 
-    printValueOfNode(out_file_p, root_p->node_p->full_value);
+    printValueOfNode(out_file_p, node.full_value);
 
     fprintf(out_file_p,
     "\\>}}\", fillcolor = \"%s\"]\n\n",

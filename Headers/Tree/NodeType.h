@@ -17,26 +17,18 @@ enum branch_codes{
     BRANCH_RIGHT = 1
 };
 
-union node_value_t{
+union node_value_union_t{
 
     double            const_value   ;
     math_op_codes     math_op_code  ;
-    char*             var_name      ;
+    const char*       var_name      ;
     lang_op_codes     lang_op_code  ;
 };
 
 struct node_full_value_t{
 
-    types_of_node node_type;
-    node_value_t  value    ;
-};
-
-struct node_t{
-
-    node_t*           parent_p  ;
-    node_t*           left_p    ;
-    node_t*           right_p   ;
-    node_full_value_t full_value;
+    types_of_node       node_type;
+    node_value_union_t  value    ;
 };
 
 struct position_t{
@@ -45,11 +37,25 @@ struct position_t{
     int symbol;
 };
 
-struct token_t{
-    
-    node_t*    node_p      ;
-    position_t position    ;
-    token_t*   next_token_p;
+struct node_t{
+
+    node_t*           parent_p  ;
+    node_t*           left_p    ;
+    node_t*           right_p   ;
+    node_full_value_t full_value;
+    position_t        position  ;
 };
+
+struct tokens_array_t{
+    
+    node_t* first_token_p;
+    int     num_of_tokens;
+};
+
+// struct node_t{
+    
+//     node_t*    node_p      ;
+//     position_t position    ;
+// };
 
 #endif

@@ -13,13 +13,17 @@ return_codes printCommandsTreeInAsmFile(node_t* root_p, const char* const name_o
         return RET_ERROR;
     }
 
+    printf("Start printing of asm code\n");
+
     var_t* vars = (var_t*) calloc(sizeof(var_t), MAX_NUM_OF_VARS);
 
+    printf("Start recoursing\n");
     printCommandsInFile(out_file, root_p, vars);
 
-    // ...
-
+    printf("End recoursing\n");
     fclose(out_file);
+
+    printf(GREEN_COLOR "Correct printing asm code in %s file\n" DEFAULT_COLOR, name_of_asm_file);
 
     return RET_CORRECT;
 }
@@ -29,7 +33,7 @@ return_codes printCommandsInFile(FILE* out_file, node_t* root_p, var_t* const va
     assert(out_file);
     
     if(root_p == NULL)
-        return;
+        return RET_CORRECT;
 
     if(root_p->full_value.node_type != LANG_OP_NODE){
 
@@ -64,7 +68,10 @@ return_codes printCommandsInFile(FILE* out_file, node_t* root_p, var_t* const va
 
             printNewVarVal(out_file, root_p, vars_p);
             break;
-
+        
+        default:
+            printf(RED_COLOR "ERROR: incorrect lang operation code on input of printCommandsInFile(): %d", 
+                root_p->full_value.value.lang_op_code);
     }
 }
 
@@ -94,7 +101,7 @@ return_codes printVarInitCode(FILE* out_file, node_t* root_p, var_t* const vars_
             strncpy(vars_p[i].name, root_p->left_p->full_value.value.var_name, MAX_LEN_OF_VAR_NAME);
             vars_p[i].idx = BEGIN_OF_FREE_RAM + i;
 
-            calculateExprInStack(root_p->right_p, vars_p);
+            calculateExprInStack(out_file, root_p->right_p, vars_p);
 
             fprintf(out_file, 
                 "PUSH [%d]\n"
@@ -122,7 +129,7 @@ return_codes printIf(FILE* out_file, node_t* root_p, var_t* const vars_p){
         return RET_ERROR;
     }
 
-    calculateExprInStack(root_p->left_p, vars_p);
+    calculateExprInStack(out_file, root_p->left_p, vars_p);
 
     fprintf(out_file,
         "// If, проверяем является ли выражение нулем:\n"
@@ -159,7 +166,7 @@ return_codes printOutput(FILE* out_file, node_t* root_p, var_t* const vars_p){
         return RET_ERROR;
     }
 
-    calculateExprInStack(root_p->left_p, vars_p);
+    calculateExprInStack(out_file, root_p->left_p, vars_p);
 
     fprintf(out_file,
         "OUT\n"
@@ -220,7 +227,7 @@ return_codes calculateExprInStack(FILE* out_file, node_t* node_p, var_t* const v
             fprintf(out_file,
                 "PUSH %lg\n",
             node_p->full_value.value.const_value);
-            
+
             break;
 
         case MATH_OP_NODE:

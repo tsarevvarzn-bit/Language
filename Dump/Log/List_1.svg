@@ -8,9 +8,9 @@
  viewBox="0.00 0.00 9319.00 107.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 103)">
 <polygon fill="#312d4b" stroke="none" points="-4,4 -4,-103 9314.75,-103 9314.75,4 -4,4"/>
-<!-- 000001A2657C1BF0 -->
+<!-- 000002CE9793F2B0 -->
 <g id="node1" class="node">
-<title>000001A2657C1BF0</title>
+<title>000002CE9793F2B0</title>
 <path fill="#554dec" stroke="black" d="M12,-0.5C12,-0.5 134.5,-0.5 134.5,-0.5 140.5,-0.5 146.5,-6.5 146.5,-12.5 146.5,-12.5 146.5,-86.5 146.5,-86.5 146.5,-92.5 140.5,-98.5 134.5,-98.5 134.5,-98.5 12,-98.5 12,-98.5 6,-98.5 0,-92.5 0,-86.5 0,-86.5 0,-12.5 0,-12.5 0,-6.5 6,-0.5 12,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="73.25" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 1</text>
 <polyline fill="none" stroke="black" points="0,-74 146.5,-74"/>
@@ -20,9 +20,9 @@
 <polyline fill="none" stroke="black" points="0,-25 146.5,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="73.25" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;signal&gt;</text>
 </g>
-<!-- 000001A2657C1C10 -->
+<!-- 000002CE9793F270 -->
 <g id="node2" class="node">
-<title>000001A2657C1C10</title>
+<title>000002CE9793F270</title>
 <path fill="#4fb6b6" stroke="black" d="M216.5,-0.5C216.5,-0.5 343.5,-0.5 343.5,-0.5 349.5,-0.5 355.5,-6.5 355.5,-12.5 355.5,-12.5 355.5,-86.5 355.5,-86.5 355.5,-92.5 349.5,-98.5 343.5,-98.5 343.5,-98.5 216.5,-98.5 216.5,-98.5 210.5,-98.5 204.5,-92.5 204.5,-86.5 204.5,-86.5 204.5,-12.5 204.5,-12.5 204.5,-6.5 210.5,-0.5 216.5,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="280" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 1</text>
 <polyline fill="none" stroke="black" points="204.5,-74 355.5,-74"/>
@@ -32,15 +32,15 @@
 <polyline fill="none" stroke="black" points="204.5,-25 355.5,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="280" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;x&gt;</text>
 </g>
-<!-- 000001A2657C1BF0&#45;&gt;000001A2657C1C10 -->
+<!-- 000002CE9793F2B0&#45;&gt;000002CE9793F270 -->
 <g id="edge45" class="edge">
-<title>000001A2657C1BF0&#45;&gt;000001A2657C1C10</title>
+<title>000002CE9793F2B0&#45;&gt;000002CE9793F270</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M146.73,-49.5C160.12,-49.5 174.26,-49.5 188.12,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="187.96,-53.88 197.96,-49.5 187.96,-45.13 187.96,-53.88"/>
 </g>
-<!-- 000001A2657C19D0 -->
+<!-- 000002CE9793F290 -->
 <g id="node3" class="node">
-<title>000001A2657C19D0</title>
+<title>000002CE9793F290</title>
 <path fill="#554dec" stroke="black" d="M425.5,-0.5C425.5,-0.5 548,-0.5 548,-0.5 554,-0.5 560,-6.5 560,-12.5 560,-12.5 560,-86.5 560,-86.5 560,-92.5 554,-98.5 548,-98.5 548,-98.5 425.5,-98.5 425.5,-98.5 419.5,-98.5 413.5,-92.5 413.5,-86.5 413.5,-86.5 413.5,-12.5 413.5,-12.5 413.5,-6.5 419.5,-0.5 425.5,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="486.75" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 1</text>
 <polyline fill="none" stroke="black" points="413.5,-74 560,-74"/>
@@ -50,15 +50,15 @@
 <polyline fill="none" stroke="black" points="413.5,-25 560,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="486.75" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;=&gt;</text>
 </g>
-<!-- 000001A2657C1C10&#45;&gt;000001A2657C19D0 -->
+<!-- 000002CE9793F270&#45;&gt;000002CE9793F290 -->
 <g id="edge44" class="edge">
-<title>000001A2657C1C10&#45;&gt;000001A2657C19D0</title>
+<title>000002CE9793F270&#45;&gt;000002CE9793F290</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M355.79,-49.5C369.25,-49.5 383.41,-49.5 397.22,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="396.98,-53.88 406.98,-49.5 396.98,-45.13 396.98,-53.88"/>
 </g>
-<!-- 000001A2657C1B30 -->
+<!-- 000002CE9793F310 -->
 <g id="node4" class="node">
-<title>000001A2657C1B30</title>
+<title>000002CE9793F310</title>
 <path fill="#40b940" stroke="black" d="M630,-0.5C630,-0.5 735.25,-0.5 735.25,-0.5 741.25,-0.5 747.25,-6.5 747.25,-12.5 747.25,-12.5 747.25,-86.5 747.25,-86.5 747.25,-92.5 741.25,-98.5 735.25,-98.5 735.25,-98.5 630,-98.5 630,-98.5 624,-98.5 618,-92.5 618,-86.5 618,-86.5 618,-12.5 618,-12.5 618,-6.5 624,-0.5 630,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="682.62" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 1</text>
 <polyline fill="none" stroke="black" points="618,-74 747.25,-74"/>
@@ -68,15 +68,15 @@
 <polyline fill="none" stroke="black" points="618,-25 747.25,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="682.62" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;9&gt;</text>
 </g>
-<!-- 000001A2657C19D0&#45;&gt;000001A2657C1B30 -->
+<!-- 000002CE9793F290&#45;&gt;000002CE9793F310 -->
 <g id="edge43" class="edge">
-<title>000001A2657C19D0&#45;&gt;000001A2657C1B30</title>
+<title>000002CE9793F290&#45;&gt;000002CE9793F310</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M560.49,-49.5C574.01,-49.5 588.19,-49.5 601.9,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="601.47,-53.88 611.47,-49.5 601.47,-45.13 601.47,-53.88"/>
 </g>
-<!-- 000001A2657C1B50 -->
+<!-- 000002CE9793F330 -->
 <g id="node5" class="node">
-<title>000001A2657C1B50</title>
+<title>000002CE9793F330</title>
 <path fill="#554dec" stroke="black" d="M817.25,-0.5C817.25,-0.5 939.75,-0.5 939.75,-0.5 945.75,-0.5 951.75,-6.5 951.75,-12.5 951.75,-12.5 951.75,-86.5 951.75,-86.5 951.75,-92.5 945.75,-98.5 939.75,-98.5 939.75,-98.5 817.25,-98.5 817.25,-98.5 811.25,-98.5 805.25,-92.5 805.25,-86.5 805.25,-86.5 805.25,-12.5 805.25,-12.5 805.25,-6.5 811.25,-0.5 817.25,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="878.5" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 1</text>
 <polyline fill="none" stroke="black" points="805.25,-74 951.75,-74"/>
@@ -86,15 +86,15 @@
 <polyline fill="none" stroke="black" points="805.25,-25 951.75,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="878.5" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;;&gt;</text>
 </g>
-<!-- 000001A2657C1B30&#45;&gt;000001A2657C1B50 -->
+<!-- 000002CE9793F310&#45;&gt;000002CE9793F330 -->
 <g id="edge42" class="edge">
-<title>000001A2657C1B30&#45;&gt;000001A2657C1B50</title>
+<title>000002CE9793F310&#45;&gt;000002CE9793F330</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M747.64,-49.5C760.8,-49.5 774.88,-49.5 788.74,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="788.59,-53.88 798.59,-49.5 788.59,-45.13 788.59,-53.88"/>
 </g>
-<!-- 000001A2657C1CB0 -->
+<!-- 000002CE9793F350 -->
 <g id="node6" class="node">
-<title>000001A2657C1CB0</title>
+<title>000002CE9793F350</title>
 <path fill="#554dec" stroke="black" d="M1021.75,-0.5C1021.75,-0.5 1144.25,-0.5 1144.25,-0.5 1150.25,-0.5 1156.25,-6.5 1156.25,-12.5 1156.25,-12.5 1156.25,-86.5 1156.25,-86.5 1156.25,-92.5 1150.25,-98.5 1144.25,-98.5 1144.25,-98.5 1021.75,-98.5 1021.75,-98.5 1015.75,-98.5 1009.75,-92.5 1009.75,-86.5 1009.75,-86.5 1009.75,-12.5 1009.75,-12.5 1009.75,-6.5 1015.75,-0.5 1021.75,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="1083" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 2</text>
 <polyline fill="none" stroke="black" points="1009.75,-74 1156.25,-74"/>
@@ -104,15 +104,15 @@
 <polyline fill="none" stroke="black" points="1009.75,-25 1156.25,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="1083" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;signal&gt;</text>
 </g>
-<!-- 000001A2657C1B50&#45;&gt;000001A2657C1CB0 -->
+<!-- 000002CE9793F330&#45;&gt;000002CE9793F350 -->
 <g id="edge41" class="edge">
-<title>000001A2657C1B50&#45;&gt;000001A2657C1CB0</title>
+<title>000002CE9793F330&#45;&gt;000002CE9793F350</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M952.04,-49.5C965.41,-49.5 979.52,-49.5 993.31,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="993.05,-53.88 1003.05,-49.5 993.05,-45.13 993.05,-53.88"/>
 </g>
-<!-- 000001A2657C1BB0 -->
+<!-- 000002CE9793F3D0 -->
 <g id="node7" class="node">
-<title>000001A2657C1BB0</title>
+<title>000002CE9793F3D0</title>
 <path fill="#4fb6b6" stroke="black" d="M1226.25,-0.5C1226.25,-0.5 1353.25,-0.5 1353.25,-0.5 1359.25,-0.5 1365.25,-6.5 1365.25,-12.5 1365.25,-12.5 1365.25,-86.5 1365.25,-86.5 1365.25,-92.5 1359.25,-98.5 1353.25,-98.5 1353.25,-98.5 1226.25,-98.5 1226.25,-98.5 1220.25,-98.5 1214.25,-92.5 1214.25,-86.5 1214.25,-86.5 1214.25,-12.5 1214.25,-12.5 1214.25,-6.5 1220.25,-0.5 1226.25,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="1289.75" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 2</text>
 <polyline fill="none" stroke="black" points="1214.25,-74 1365.25,-74"/>
@@ -122,15 +122,15 @@
 <polyline fill="none" stroke="black" points="1214.25,-25 1365.25,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="1289.75" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;y&gt;</text>
 </g>
-<!-- 000001A2657C1CB0&#45;&gt;000001A2657C1BB0 -->
+<!-- 000002CE9793F350&#45;&gt;000002CE9793F3D0 -->
 <g id="edge40" class="edge">
-<title>000001A2657C1CB0&#45;&gt;000001A2657C1BB0</title>
+<title>000002CE9793F350&#45;&gt;000002CE9793F3D0</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M1156.48,-49.5C1169.87,-49.5 1184.01,-49.5 1197.87,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="1197.71,-53.88 1207.71,-49.5 1197.71,-45.13 1197.71,-53.88"/>
 </g>
-<!-- 000001A2657C1C30 -->
+<!-- 000002CE9793F410 -->
 <g id="node8" class="node">
-<title>000001A2657C1C30</title>
+<title>000002CE9793F410</title>
 <path fill="#554dec" stroke="black" d="M1435.25,-0.5C1435.25,-0.5 1557.75,-0.5 1557.75,-0.5 1563.75,-0.5 1569.75,-6.5 1569.75,-12.5 1569.75,-12.5 1569.75,-86.5 1569.75,-86.5 1569.75,-92.5 1563.75,-98.5 1557.75,-98.5 1557.75,-98.5 1435.25,-98.5 1435.25,-98.5 1429.25,-98.5 1423.25,-92.5 1423.25,-86.5 1423.25,-86.5 1423.25,-12.5 1423.25,-12.5 1423.25,-6.5 1429.25,-0.5 1435.25,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="1496.5" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 2</text>
 <polyline fill="none" stroke="black" points="1423.25,-74 1569.75,-74"/>
@@ -140,15 +140,15 @@
 <polyline fill="none" stroke="black" points="1423.25,-25 1569.75,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="1496.5" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;=&gt;</text>
 </g>
-<!-- 000001A2657C1BB0&#45;&gt;000001A2657C1C30 -->
+<!-- 000002CE9793F3D0&#45;&gt;000002CE9793F410 -->
 <g id="edge39" class="edge">
-<title>000001A2657C1BB0&#45;&gt;000001A2657C1C30</title>
+<title>000002CE9793F3D0&#45;&gt;000002CE9793F410</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M1365.54,-49.5C1379,-49.5 1393.16,-49.5 1406.97,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="1406.73,-53.88 1416.73,-49.5 1406.73,-45.13 1406.73,-53.88"/>
 </g>
-<!-- 000001A2657C1C90 -->
+<!-- 000002CE9793F430 -->
 <g id="node9" class="node">
-<title>000001A2657C1C90</title>
+<title>000002CE9793F430</title>
 <path fill="#40b940" stroke="black" d="M1639.75,-0.5C1639.75,-0.5 1745,-0.5 1745,-0.5 1751,-0.5 1757,-6.5 1757,-12.5 1757,-12.5 1757,-86.5 1757,-86.5 1757,-92.5 1751,-98.5 1745,-98.5 1745,-98.5 1639.75,-98.5 1639.75,-98.5 1633.75,-98.5 1627.75,-92.5 1627.75,-86.5 1627.75,-86.5 1627.75,-12.5 1627.75,-12.5 1627.75,-6.5 1633.75,-0.5 1639.75,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="1692.38" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 2</text>
 <polyline fill="none" stroke="black" points="1627.75,-74 1757,-74"/>
@@ -158,15 +158,15 @@
 <polyline fill="none" stroke="black" points="1627.75,-25 1757,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="1692.38" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;0&gt;</text>
 </g>
-<!-- 000001A2657C1C30&#45;&gt;000001A2657C1C90 -->
+<!-- 000002CE9793F410&#45;&gt;000002CE9793F430 -->
 <g id="edge38" class="edge">
-<title>000001A2657C1C30&#45;&gt;000001A2657C1C90</title>
+<title>000002CE9793F410&#45;&gt;000002CE9793F430</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M1570.24,-49.5C1583.76,-49.5 1597.94,-49.5 1611.65,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="1611.22,-53.88 1621.22,-49.5 1611.22,-45.13 1611.22,-53.88"/>
 </g>
-<!-- 000001A2657C1CD0 -->
+<!-- 000002CE9793F450 -->
 <g id="node10" class="node">
-<title>000001A2657C1CD0</title>
+<title>000002CE9793F450</title>
 <path fill="#554dec" stroke="black" d="M1827,-0.5C1827,-0.5 1949.5,-0.5 1949.5,-0.5 1955.5,-0.5 1961.5,-6.5 1961.5,-12.5 1961.5,-12.5 1961.5,-86.5 1961.5,-86.5 1961.5,-92.5 1955.5,-98.5 1949.5,-98.5 1949.5,-98.5 1827,-98.5 1827,-98.5 1821,-98.5 1815,-92.5 1815,-86.5 1815,-86.5 1815,-12.5 1815,-12.5 1815,-6.5 1821,-0.5 1827,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="1888.25" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 2</text>
 <polyline fill="none" stroke="black" points="1815,-74 1961.5,-74"/>
@@ -176,15 +176,15 @@
 <polyline fill="none" stroke="black" points="1815,-25 1961.5,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="1888.25" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;;&gt;</text>
 </g>
-<!-- 000001A2657C1C90&#45;&gt;000001A2657C1CD0 -->
+<!-- 000002CE9793F430&#45;&gt;000002CE9793F450 -->
 <g id="edge37" class="edge">
-<title>000001A2657C1C90&#45;&gt;000001A2657C1CD0</title>
+<title>000002CE9793F430&#45;&gt;000002CE9793F450</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M1757.39,-49.5C1770.55,-49.5 1784.63,-49.5 1798.49,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="1798.34,-53.88 1808.34,-49.5 1798.34,-45.13 1798.34,-53.88"/>
 </g>
-<!-- 000001A2657C1D30 -->
+<!-- 000002CE9793F470 -->
 <g id="node11" class="node">
-<title>000001A2657C1D30</title>
+<title>000002CE9793F470</title>
 <path fill="#554dec" stroke="black" d="M2031.5,-0.5C2031.5,-0.5 2154,-0.5 2154,-0.5 2160,-0.5 2166,-6.5 2166,-12.5 2166,-12.5 2166,-86.5 2166,-86.5 2166,-92.5 2160,-98.5 2154,-98.5 2154,-98.5 2031.5,-98.5 2031.5,-98.5 2025.5,-98.5 2019.5,-92.5 2019.5,-86.5 2019.5,-86.5 2019.5,-12.5 2019.5,-12.5 2019.5,-6.5 2025.5,-0.5 2031.5,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="2092.75" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 3</text>
 <polyline fill="none" stroke="black" points="2019.5,-74 2166,-74"/>
@@ -194,15 +194,15 @@
 <polyline fill="none" stroke="black" points="2019.5,-25 2166,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="2092.75" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;signal&gt;</text>
 </g>
-<!-- 000001A2657C1CD0&#45;&gt;000001A2657C1D30 -->
+<!-- 000002CE9793F450&#45;&gt;000002CE9793F470 -->
 <g id="edge36" class="edge">
-<title>000001A2657C1CD0&#45;&gt;000001A2657C1D30</title>
+<title>000002CE9793F450&#45;&gt;000002CE9793F470</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M1961.79,-49.5C1975.16,-49.5 1989.27,-49.5 2003.06,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="2002.8,-53.88 2012.8,-49.5 2002.8,-45.13 2002.8,-53.88"/>
 </g>
-<!-- 000001A2657C7680 -->
+<!-- 000002CE97944EC0 -->
 <g id="node12" class="node">
-<title>000001A2657C7680</title>
+<title>000002CE97944EC0</title>
 <path fill="#4fb6b6" stroke="black" d="M2236,-0.5C2236,-0.5 2363,-0.5 2363,-0.5 2369,-0.5 2375,-6.5 2375,-12.5 2375,-12.5 2375,-86.5 2375,-86.5 2375,-92.5 2369,-98.5 2363,-98.5 2363,-98.5 2236,-98.5 2236,-98.5 2230,-98.5 2224,-92.5 2224,-86.5 2224,-86.5 2224,-12.5 2224,-12.5 2224,-6.5 2230,-0.5 2236,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="2299.5" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 3</text>
 <polyline fill="none" stroke="black" points="2224,-74 2375,-74"/>
@@ -212,15 +212,15 @@
 <polyline fill="none" stroke="black" points="2224,-25 2375,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="2299.5" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;y&gt;</text>
 </g>
-<!-- 000001A2657C1D30&#45;&gt;000001A2657C7680 -->
+<!-- 000002CE9793F470&#45;&gt;000002CE97944EC0 -->
 <g id="edge35" class="edge">
-<title>000001A2657C1D30&#45;&gt;000001A2657C7680</title>
+<title>000002CE9793F470&#45;&gt;000002CE97944EC0</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M2166.23,-49.5C2179.62,-49.5 2193.76,-49.5 2207.62,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="2207.46,-53.88 2217.46,-49.5 2207.46,-45.13 2207.46,-53.88"/>
 </g>
-<!-- 000001A2657C7700 -->
+<!-- 000002CE97945340 -->
 <g id="node13" class="node">
-<title>000001A2657C7700</title>
+<title>000002CE97945340</title>
 <path fill="#554dec" stroke="black" d="M2445,-0.5C2445,-0.5 2567.5,-0.5 2567.5,-0.5 2573.5,-0.5 2579.5,-6.5 2579.5,-12.5 2579.5,-12.5 2579.5,-86.5 2579.5,-86.5 2579.5,-92.5 2573.5,-98.5 2567.5,-98.5 2567.5,-98.5 2445,-98.5 2445,-98.5 2439,-98.5 2433,-92.5 2433,-86.5 2433,-86.5 2433,-12.5 2433,-12.5 2433,-6.5 2439,-0.5 2445,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="2506.25" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 3</text>
 <polyline fill="none" stroke="black" points="2433,-74 2579.5,-74"/>
@@ -230,15 +230,15 @@
 <polyline fill="none" stroke="black" points="2433,-25 2579.5,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="2506.25" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;=&gt;</text>
 </g>
-<!-- 000001A2657C7680&#45;&gt;000001A2657C7700 -->
+<!-- 000002CE97944EC0&#45;&gt;000002CE97945340 -->
 <g id="edge34" class="edge">
-<title>000001A2657C7680&#45;&gt;000001A2657C7700</title>
+<title>000002CE97944EC0&#45;&gt;000002CE97945340</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M2375.29,-49.5C2388.75,-49.5 2402.91,-49.5 2416.72,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="2416.48,-53.88 2426.48,-49.5 2416.48,-45.13 2416.48,-53.88"/>
 </g>
-<!-- 000001A2657C7460 -->
+<!-- 000002CE97945040 -->
 <g id="node14" class="node">
-<title>000001A2657C7460</title>
+<title>000002CE97945040</title>
 <path fill="#40b940" stroke="black" d="M2649.5,-0.5C2649.5,-0.5 2754.75,-0.5 2754.75,-0.5 2760.75,-0.5 2766.75,-6.5 2766.75,-12.5 2766.75,-12.5 2766.75,-86.5 2766.75,-86.5 2766.75,-92.5 2760.75,-98.5 2754.75,-98.5 2754.75,-98.5 2649.5,-98.5 2649.5,-98.5 2643.5,-98.5 2637.5,-92.5 2637.5,-86.5 2637.5,-86.5 2637.5,-12.5 2637.5,-12.5 2637.5,-6.5 2643.5,-0.5 2649.5,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="2702.12" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 3</text>
 <polyline fill="none" stroke="black" points="2637.5,-74 2766.75,-74"/>
@@ -248,15 +248,15 @@
 <polyline fill="none" stroke="black" points="2637.5,-25 2766.75,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="2702.12" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;0&gt;</text>
 </g>
-<!-- 000001A2657C7700&#45;&gt;000001A2657C7460 -->
+<!-- 000002CE97945340&#45;&gt;000002CE97945040 -->
 <g id="edge33" class="edge">
-<title>000001A2657C7700&#45;&gt;000001A2657C7460</title>
+<title>000002CE97945340&#45;&gt;000002CE97945040</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M2579.99,-49.5C2593.51,-49.5 2607.69,-49.5 2621.4,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="2620.97,-53.88 2630.97,-49.5 2620.97,-45.13 2620.97,-53.88"/>
 </g>
-<!-- 000001A2657C7600 -->
+<!-- 000002CE97944DA0 -->
 <g id="node15" class="node">
-<title>000001A2657C7600</title>
+<title>000002CE97944DA0</title>
 <path fill="#554dec" stroke="black" d="M2836.75,-0.5C2836.75,-0.5 2959.25,-0.5 2959.25,-0.5 2965.25,-0.5 2971.25,-6.5 2971.25,-12.5 2971.25,-12.5 2971.25,-86.5 2971.25,-86.5 2971.25,-92.5 2965.25,-98.5 2959.25,-98.5 2959.25,-98.5 2836.75,-98.5 2836.75,-98.5 2830.75,-98.5 2824.75,-92.5 2824.75,-86.5 2824.75,-86.5 2824.75,-12.5 2824.75,-12.5 2824.75,-6.5 2830.75,-0.5 2836.75,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="2898" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 3</text>
 <polyline fill="none" stroke="black" points="2824.75,-74 2971.25,-74"/>
@@ -266,15 +266,15 @@
 <polyline fill="none" stroke="black" points="2824.75,-25 2971.25,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="2898" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;;&gt;</text>
 </g>
-<!-- 000001A2657C7460&#45;&gt;000001A2657C7600 -->
+<!-- 000002CE97945040&#45;&gt;000002CE97944DA0 -->
 <g id="edge32" class="edge">
-<title>000001A2657C7460&#45;&gt;000001A2657C7600</title>
+<title>000002CE97945040&#45;&gt;000002CE97944DA0</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M2767.14,-49.5C2780.3,-49.5 2794.38,-49.5 2808.24,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="2808.09,-53.88 2818.09,-49.5 2808.09,-45.13 2808.09,-53.88"/>
 </g>
-<!-- 000001A2657C71C0 -->
+<!-- 000002CE97944E40 -->
 <g id="node16" class="node">
-<title>000001A2657C71C0</title>
+<title>000002CE97944E40</title>
 <path fill="#554dec" stroke="black" d="M3041.25,-0.5C3041.25,-0.5 3163.75,-0.5 3163.75,-0.5 3169.75,-0.5 3175.75,-6.5 3175.75,-12.5 3175.75,-12.5 3175.75,-86.5 3175.75,-86.5 3175.75,-92.5 3169.75,-98.5 3163.75,-98.5 3163.75,-98.5 3041.25,-98.5 3041.25,-98.5 3035.25,-98.5 3029.25,-92.5 3029.25,-86.5 3029.25,-86.5 3029.25,-12.5 3029.25,-12.5 3029.25,-6.5 3035.25,-0.5 3041.25,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="3102.5" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 4</text>
 <polyline fill="none" stroke="black" points="3029.25,-74 3175.75,-74"/>
@@ -284,15 +284,15 @@
 <polyline fill="none" stroke="black" points="3029.25,-25 3175.75,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="3102.5" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;signal&gt;</text>
 </g>
-<!-- 000001A2657C7600&#45;&gt;000001A2657C71C0 -->
+<!-- 000002CE97944DA0&#45;&gt;000002CE97944E40 -->
 <g id="edge31" class="edge">
-<title>000001A2657C7600&#45;&gt;000001A2657C71C0</title>
+<title>000002CE97944DA0&#45;&gt;000002CE97944E40</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M2971.54,-49.5C2984.91,-49.5 2999.02,-49.5 3012.81,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="3012.55,-53.88 3022.55,-49.5 3012.55,-45.13 3012.55,-53.88"/>
 </g>
-<!-- 000001A2657C73C0 -->
+<!-- 000002CE97944E60 -->
 <g id="node17" class="node">
-<title>000001A2657C73C0</title>
+<title>000002CE97944E60</title>
 <path fill="#4fb6b6" stroke="black" d="M3245.75,-0.5C3245.75,-0.5 3372.75,-0.5 3372.75,-0.5 3378.75,-0.5 3384.75,-6.5 3384.75,-12.5 3384.75,-12.5 3384.75,-86.5 3384.75,-86.5 3384.75,-92.5 3378.75,-98.5 3372.75,-98.5 3372.75,-98.5 3245.75,-98.5 3245.75,-98.5 3239.75,-98.5 3233.75,-92.5 3233.75,-86.5 3233.75,-86.5 3233.75,-12.5 3233.75,-12.5 3233.75,-6.5 3239.75,-0.5 3245.75,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="3309.25" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 4</text>
 <polyline fill="none" stroke="black" points="3233.75,-74 3384.75,-74"/>
@@ -302,15 +302,15 @@
 <polyline fill="none" stroke="black" points="3233.75,-25 3384.75,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="3309.25" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;y&gt;</text>
 </g>
-<!-- 000001A2657C71C0&#45;&gt;000001A2657C73C0 -->
+<!-- 000002CE97944E40&#45;&gt;000002CE97944E60 -->
 <g id="edge30" class="edge">
-<title>000001A2657C71C0&#45;&gt;000001A2657C73C0</title>
+<title>000002CE97944E40&#45;&gt;000002CE97944E60</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M3175.98,-49.5C3189.37,-49.5 3203.51,-49.5 3217.37,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="3217.21,-53.88 3227.21,-49.5 3217.21,-45.13 3217.21,-53.88"/>
 </g>
-<!-- 000001A2657C7480 -->
+<!-- 000002CE97944DC0 -->
 <g id="node18" class="node">
-<title>000001A2657C7480</title>
+<title>000002CE97944DC0</title>
 <path fill="#554dec" stroke="black" d="M3454.75,-0.5C3454.75,-0.5 3577.25,-0.5 3577.25,-0.5 3583.25,-0.5 3589.25,-6.5 3589.25,-12.5 3589.25,-12.5 3589.25,-86.5 3589.25,-86.5 3589.25,-92.5 3583.25,-98.5 3577.25,-98.5 3577.25,-98.5 3454.75,-98.5 3454.75,-98.5 3448.75,-98.5 3442.75,-92.5 3442.75,-86.5 3442.75,-86.5 3442.75,-12.5 3442.75,-12.5 3442.75,-6.5 3448.75,-0.5 3454.75,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="3516" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 4</text>
 <polyline fill="none" stroke="black" points="3442.75,-74 3589.25,-74"/>
@@ -320,15 +320,15 @@
 <polyline fill="none" stroke="black" points="3442.75,-25 3589.25,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="3516" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;=&gt;</text>
 </g>
-<!-- 000001A2657C73C0&#45;&gt;000001A2657C7480 -->
+<!-- 000002CE97944E60&#45;&gt;000002CE97944DC0 -->
 <g id="edge29" class="edge">
-<title>000001A2657C73C0&#45;&gt;000001A2657C7480</title>
+<title>000002CE97944E60&#45;&gt;000002CE97944DC0</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M3385.04,-49.5C3398.5,-49.5 3412.66,-49.5 3426.47,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="3426.23,-53.88 3436.23,-49.5 3426.23,-45.13 3426.23,-53.88"/>
 </g>
-<!-- 000001A2657C7520 -->
+<!-- 000002CE97944DE0 -->
 <g id="node19" class="node">
-<title>000001A2657C7520</title>
+<title>000002CE97944DE0</title>
 <path fill="#40b940" stroke="black" d="M3659.25,-0.5C3659.25,-0.5 3764.5,-0.5 3764.5,-0.5 3770.5,-0.5 3776.5,-6.5 3776.5,-12.5 3776.5,-12.5 3776.5,-86.5 3776.5,-86.5 3776.5,-92.5 3770.5,-98.5 3764.5,-98.5 3764.5,-98.5 3659.25,-98.5 3659.25,-98.5 3653.25,-98.5 3647.25,-92.5 3647.25,-86.5 3647.25,-86.5 3647.25,-12.5 3647.25,-12.5 3647.25,-6.5 3653.25,-0.5 3659.25,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="3711.88" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 4</text>
 <polyline fill="none" stroke="black" points="3647.25,-74 3776.5,-74"/>
@@ -338,15 +338,15 @@
 <polyline fill="none" stroke="black" points="3647.25,-25 3776.5,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="3711.88" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;0&gt;</text>
 </g>
-<!-- 000001A2657C7480&#45;&gt;000001A2657C7520 -->
+<!-- 000002CE97944DC0&#45;&gt;000002CE97944DE0 -->
 <g id="edge28" class="edge">
-<title>000001A2657C7480&#45;&gt;000001A2657C7520</title>
+<title>000002CE97944DC0&#45;&gt;000002CE97944DE0</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M3589.74,-49.5C3603.26,-49.5 3617.44,-49.5 3631.15,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="3630.72,-53.88 3640.72,-49.5 3630.72,-45.13 3630.72,-53.88"/>
 </g>
-<!-- 000001A2657C7200 -->
+<!-- 000002CE979452A0 -->
 <g id="node20" class="node">
-<title>000001A2657C7200</title>
+<title>000002CE979452A0</title>
 <path fill="#554dec" stroke="black" d="M3846.5,-0.5C3846.5,-0.5 3969,-0.5 3969,-0.5 3975,-0.5 3981,-6.5 3981,-12.5 3981,-12.5 3981,-86.5 3981,-86.5 3981,-92.5 3975,-98.5 3969,-98.5 3969,-98.5 3846.5,-98.5 3846.5,-98.5 3840.5,-98.5 3834.5,-92.5 3834.5,-86.5 3834.5,-86.5 3834.5,-12.5 3834.5,-12.5 3834.5,-6.5 3840.5,-0.5 3846.5,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="3907.75" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 4</text>
 <polyline fill="none" stroke="black" points="3834.5,-74 3981,-74"/>
@@ -356,15 +356,15 @@
 <polyline fill="none" stroke="black" points="3834.5,-25 3981,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="3907.75" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;;&gt;</text>
 </g>
-<!-- 000001A2657C7520&#45;&gt;000001A2657C7200 -->
+<!-- 000002CE97944DE0&#45;&gt;000002CE979452A0 -->
 <g id="edge27" class="edge">
-<title>000001A2657C7520&#45;&gt;000001A2657C7200</title>
+<title>000002CE97944DE0&#45;&gt;000002CE979452A0</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M3776.89,-49.5C3790.05,-49.5 3804.13,-49.5 3817.99,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="3817.84,-53.88 3827.84,-49.5 3817.84,-45.13 3817.84,-53.88"/>
 </g>
-<!-- 000001A2657C76E0 -->
+<!-- 000002CE979453E0 -->
 <g id="node21" class="node">
-<title>000001A2657C76E0</title>
+<title>000002CE979453E0</title>
 <path fill="#554dec" stroke="black" d="M4051,-0.5C4051,-0.5 4173.5,-0.5 4173.5,-0.5 4179.5,-0.5 4185.5,-6.5 4185.5,-12.5 4185.5,-12.5 4185.5,-86.5 4185.5,-86.5 4185.5,-92.5 4179.5,-98.5 4173.5,-98.5 4173.5,-98.5 4051,-98.5 4051,-98.5 4045,-98.5 4039,-92.5 4039,-86.5 4039,-86.5 4039,-12.5 4039,-12.5 4039,-6.5 4045,-0.5 4051,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="4112.25" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 5</text>
 <polyline fill="none" stroke="black" points="4039,-74 4185.5,-74"/>
@@ -374,15 +374,15 @@
 <polyline fill="none" stroke="black" points="4039,-25 4185.5,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="4112.25" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;prozvonit&gt;</text>
 </g>
-<!-- 000001A2657C7200&#45;&gt;000001A2657C76E0 -->
+<!-- 000002CE979452A0&#45;&gt;000002CE979453E0 -->
 <g id="edge26" class="edge">
-<title>000001A2657C7200&#45;&gt;000001A2657C76E0</title>
+<title>000002CE979452A0&#45;&gt;000002CE979453E0</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M3981.29,-49.5C3994.66,-49.5 4008.77,-49.5 4022.56,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="4022.3,-53.88 4032.3,-49.5 4022.3,-45.13 4022.3,-53.88"/>
 </g>
-<!-- 000001A2657C7780 -->
+<!-- 000002CE97945440 -->
 <g id="node22" class="node">
-<title>000001A2657C7780</title>
+<title>000002CE97945440</title>
 <path fill="#554dec" stroke="black" d="M4255.5,-0.5C4255.5,-0.5 4378,-0.5 4378,-0.5 4384,-0.5 4390,-6.5 4390,-12.5 4390,-12.5 4390,-86.5 4390,-86.5 4390,-92.5 4384,-98.5 4378,-98.5 4378,-98.5 4255.5,-98.5 4255.5,-98.5 4249.5,-98.5 4243.5,-92.5 4243.5,-86.5 4243.5,-86.5 4243.5,-12.5 4243.5,-12.5 4243.5,-6.5 4249.5,-0.5 4255.5,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="4316.75" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 5</text>
 <polyline fill="none" stroke="black" points="4243.5,-74 4390,-74"/>
@@ -392,15 +392,15 @@
 <polyline fill="none" stroke="black" points="4243.5,-25 4390,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="4316.75" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;(&gt;</text>
 </g>
-<!-- 000001A2657C76E0&#45;&gt;000001A2657C7780 -->
+<!-- 000002CE979453E0&#45;&gt;000002CE97945440 -->
 <g id="edge25" class="edge">
-<title>000001A2657C76E0&#45;&gt;000001A2657C7780</title>
+<title>000002CE979453E0&#45;&gt;000002CE97945440</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M4185.79,-49.5C4199.16,-49.5 4213.27,-49.5 4227.06,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="4226.8,-53.88 4236.8,-49.5 4226.8,-45.13 4226.8,-53.88"/>
 </g>
-<!-- 000001A2657C7120 -->
+<!-- 000002CE97944EA0 -->
 <g id="node23" class="node">
-<title>000001A2657C7120</title>
+<title>000002CE97944EA0</title>
 <path fill="#4fb6b6" stroke="black" d="M4460,-0.5C4460,-0.5 4587,-0.5 4587,-0.5 4593,-0.5 4599,-6.5 4599,-12.5 4599,-12.5 4599,-86.5 4599,-86.5 4599,-92.5 4593,-98.5 4587,-98.5 4587,-98.5 4460,-98.5 4460,-98.5 4454,-98.5 4448,-92.5 4448,-86.5 4448,-86.5 4448,-12.5 4448,-12.5 4448,-6.5 4454,-0.5 4460,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="4523.5" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 5</text>
 <polyline fill="none" stroke="black" points="4448,-74 4599,-74"/>
@@ -410,15 +410,15 @@
 <polyline fill="none" stroke="black" points="4448,-25 4599,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="4523.5" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;x&gt;</text>
 </g>
-<!-- 000001A2657C7780&#45;&gt;000001A2657C7120 -->
+<!-- 000002CE97945440&#45;&gt;000002CE97944EA0 -->
 <g id="edge24" class="edge">
-<title>000001A2657C7780&#45;&gt;000001A2657C7120</title>
+<title>000002CE97945440&#45;&gt;000002CE97944EA0</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M4390.23,-49.5C4403.62,-49.5 4417.76,-49.5 4431.62,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="4431.46,-53.88 4441.46,-49.5 4431.46,-45.13 4431.46,-53.88"/>
 </g>
-<!-- 000001A2657C75C0 -->
+<!-- 000002CE97945080 -->
 <g id="node24" class="node">
-<title>000001A2657C75C0</title>
+<title>000002CE97945080</title>
 <path fill="yellow" stroke="black" d="M4669,-0.5C4669,-0.5 4793,-0.5 4793,-0.5 4799,-0.5 4805,-6.5 4805,-12.5 4805,-12.5 4805,-86.5 4805,-86.5 4805,-92.5 4799,-98.5 4793,-98.5 4793,-98.5 4669,-98.5 4669,-98.5 4663,-98.5 4657,-92.5 4657,-86.5 4657,-86.5 4657,-12.5 4657,-12.5 4657,-6.5 4663,-0.5 4669,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="4731" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 5</text>
 <polyline fill="none" stroke="black" points="4657,-74 4805,-74"/>
@@ -428,15 +428,15 @@
 <polyline fill="none" stroke="black" points="4657,-25 4805,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="4731" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;&#45;&gt;</text>
 </g>
-<!-- 000001A2657C7120&#45;&gt;000001A2657C75C0 -->
+<!-- 000002CE97944EA0&#45;&gt;000002CE97945080 -->
 <g id="edge23" class="edge">
-<title>000001A2657C7120&#45;&gt;000001A2657C75C0</title>
+<title>000002CE97944EA0&#45;&gt;000002CE97945080</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M4599.27,-49.5C4612.72,-49.5 4626.85,-49.5 4640.66,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="4640.42,-53.88 4650.42,-49.5 4640.42,-45.13 4640.42,-53.88"/>
 </g>
-<!-- 000001A2657C74E0 -->
+<!-- 000002CE97945300 -->
 <g id="node25" class="node">
-<title>000001A2657C74E0</title>
+<title>000002CE97945300</title>
 <path fill="#40b940" stroke="black" d="M4875,-0.5C4875,-0.5 4980.25,-0.5 4980.25,-0.5 4986.25,-0.5 4992.25,-6.5 4992.25,-12.5 4992.25,-12.5 4992.25,-86.5 4992.25,-86.5 4992.25,-92.5 4986.25,-98.5 4980.25,-98.5 4980.25,-98.5 4875,-98.5 4875,-98.5 4869,-98.5 4863,-92.5 4863,-86.5 4863,-86.5 4863,-12.5 4863,-12.5 4863,-6.5 4869,-0.5 4875,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="4927.62" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 5</text>
 <polyline fill="none" stroke="black" points="4863,-74 4992.25,-74"/>
@@ -446,15 +446,15 @@
 <polyline fill="none" stroke="black" points="4863,-25 4992.25,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="4927.62" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;1&gt;</text>
 </g>
-<!-- 000001A2657C75C0&#45;&gt;000001A2657C74E0 -->
+<!-- 000002CE97945080&#45;&gt;000002CE97945300 -->
 <g id="edge22" class="edge">
-<title>000001A2657C75C0&#45;&gt;000001A2657C74E0</title>
+<title>000002CE97945080&#45;&gt;000002CE97945300</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M4805.3,-49.5C4818.86,-49.5 4833.07,-49.5 4846.81,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="4846.4,-53.88 4856.4,-49.5 4846.4,-45.13 4846.4,-53.88"/>
 </g>
-<!-- 000001A2657C71A0 -->
+<!-- 000002CE97945460 -->
 <g id="node26" class="node">
-<title>000001A2657C71A0</title>
+<title>000002CE97945460</title>
 <path fill="#554dec" stroke="black" d="M5062.25,-0.5C5062.25,-0.5 5184.75,-0.5 5184.75,-0.5 5190.75,-0.5 5196.75,-6.5 5196.75,-12.5 5196.75,-12.5 5196.75,-86.5 5196.75,-86.5 5196.75,-92.5 5190.75,-98.5 5184.75,-98.5 5184.75,-98.5 5062.25,-98.5 5062.25,-98.5 5056.25,-98.5 5050.25,-92.5 5050.25,-86.5 5050.25,-86.5 5050.25,-12.5 5050.25,-12.5 5050.25,-6.5 5056.25,-0.5 5062.25,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="5123.5" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 5</text>
 <polyline fill="none" stroke="black" points="5050.25,-74 5196.75,-74"/>
@@ -464,15 +464,15 @@
 <polyline fill="none" stroke="black" points="5050.25,-25 5196.75,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="5123.5" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;)&gt;</text>
 </g>
-<!-- 000001A2657C74E0&#45;&gt;000001A2657C71A0 -->
+<!-- 000002CE97945300&#45;&gt;000002CE97945460 -->
 <g id="edge21" class="edge">
-<title>000001A2657C74E0&#45;&gt;000001A2657C71A0</title>
+<title>000002CE97945300&#45;&gt;000002CE97945460</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M4992.64,-49.5C5005.8,-49.5 5019.88,-49.5 5033.74,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="5033.59,-53.88 5043.59,-49.5 5033.59,-45.13 5033.59,-53.88"/>
 </g>
-<!-- 000001A2657C74A0 -->
+<!-- 000002CE979451C0 -->
 <g id="node27" class="node">
-<title>000001A2657C74A0</title>
+<title>000002CE979451C0</title>
 <path fill="#554dec" stroke="black" d="M5266.75,-0.5C5266.75,-0.5 5389.25,-0.5 5389.25,-0.5 5395.25,-0.5 5401.25,-6.5 5401.25,-12.5 5401.25,-12.5 5401.25,-86.5 5401.25,-86.5 5401.25,-92.5 5395.25,-98.5 5389.25,-98.5 5389.25,-98.5 5266.75,-98.5 5266.75,-98.5 5260.75,-98.5 5254.75,-92.5 5254.75,-86.5 5254.75,-86.5 5254.75,-12.5 5254.75,-12.5 5254.75,-6.5 5260.75,-0.5 5266.75,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="5328" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 5</text>
 <polyline fill="none" stroke="black" points="5254.75,-74 5401.25,-74"/>
@@ -482,15 +482,15 @@
 <polyline fill="none" stroke="black" points="5254.75,-25 5401.25,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="5328" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;{&gt;</text>
 </g>
-<!-- 000001A2657C71A0&#45;&gt;000001A2657C74A0 -->
+<!-- 000002CE97945460&#45;&gt;000002CE979451C0 -->
 <g id="edge20" class="edge">
-<title>000001A2657C71A0&#45;&gt;000001A2657C74A0</title>
+<title>000002CE97945460&#45;&gt;000002CE979451C0</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M5197.04,-49.5C5210.41,-49.5 5224.52,-49.5 5238.31,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="5238.05,-53.88 5248.05,-49.5 5238.05,-45.13 5238.05,-53.88"/>
 </g>
-<!-- 000001A2657C70A0 -->
+<!-- 000002CE97945480 -->
 <g id="node28" class="node">
-<title>000001A2657C70A0</title>
+<title>000002CE97945480</title>
 <path fill="#554dec" stroke="black" d="M5471.25,-0.5C5471.25,-0.5 5593.75,-0.5 5593.75,-0.5 5599.75,-0.5 5605.75,-6.5 5605.75,-12.5 5605.75,-12.5 5605.75,-86.5 5605.75,-86.5 5605.75,-92.5 5599.75,-98.5 5593.75,-98.5 5593.75,-98.5 5471.25,-98.5 5471.25,-98.5 5465.25,-98.5 5459.25,-92.5 5459.25,-86.5 5459.25,-86.5 5459.25,-12.5 5459.25,-12.5 5459.25,-6.5 5465.25,-0.5 5471.25,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="5532.5" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 6</text>
 <polyline fill="none" stroke="black" points="5459.25,-74 5605.75,-74"/>
@@ -500,15 +500,15 @@
 <polyline fill="none" stroke="black" points="5459.25,-25 5605.75,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="5532.5" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;signal&gt;</text>
 </g>
-<!-- 000001A2657C74A0&#45;&gt;000001A2657C70A0 -->
+<!-- 000002CE979451C0&#45;&gt;000002CE97945480 -->
 <g id="edge19" class="edge">
-<title>000001A2657C74A0&#45;&gt;000001A2657C70A0</title>
+<title>000002CE979451C0&#45;&gt;000002CE97945480</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M5401.54,-49.5C5414.91,-49.5 5429.02,-49.5 5442.81,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="5442.55,-53.88 5452.55,-49.5 5442.55,-45.13 5442.55,-53.88"/>
 </g>
-<!-- 000001A2657C71E0 -->
+<!-- 000002CE97945380 -->
 <g id="node29" class="node">
-<title>000001A2657C71E0</title>
+<title>000002CE97945380</title>
 <path fill="#4fb6b6" stroke="black" d="M5675.75,-0.5C5675.75,-0.5 5802.75,-0.5 5802.75,-0.5 5808.75,-0.5 5814.75,-6.5 5814.75,-12.5 5814.75,-12.5 5814.75,-86.5 5814.75,-86.5 5814.75,-92.5 5808.75,-98.5 5802.75,-98.5 5802.75,-98.5 5675.75,-98.5 5675.75,-98.5 5669.75,-98.5 5663.75,-92.5 5663.75,-86.5 5663.75,-86.5 5663.75,-12.5 5663.75,-12.5 5663.75,-6.5 5669.75,-0.5 5675.75,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="5739.25" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 6</text>
 <polyline fill="none" stroke="black" points="5663.75,-74 5814.75,-74"/>
@@ -518,15 +518,15 @@
 <polyline fill="none" stroke="black" points="5663.75,-25 5814.75,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="5739.25" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;z&gt;</text>
 </g>
-<!-- 000001A2657C70A0&#45;&gt;000001A2657C71E0 -->
+<!-- 000002CE97945480&#45;&gt;000002CE97945380 -->
 <g id="edge18" class="edge">
-<title>000001A2657C70A0&#45;&gt;000001A2657C71E0</title>
+<title>000002CE97945480&#45;&gt;000002CE97945380</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M5605.98,-49.5C5619.37,-49.5 5633.51,-49.5 5647.37,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="5647.21,-53.88 5657.21,-49.5 5647.21,-45.13 5647.21,-53.88"/>
 </g>
-<!-- 000001A2657C7080 -->
+<!-- 000002CE97944D40 -->
 <g id="node30" class="node">
-<title>000001A2657C7080</title>
+<title>000002CE97944D40</title>
 <path fill="#554dec" stroke="black" d="M5884.75,-0.5C5884.75,-0.5 6007.25,-0.5 6007.25,-0.5 6013.25,-0.5 6019.25,-6.5 6019.25,-12.5 6019.25,-12.5 6019.25,-86.5 6019.25,-86.5 6019.25,-92.5 6013.25,-98.5 6007.25,-98.5 6007.25,-98.5 5884.75,-98.5 5884.75,-98.5 5878.75,-98.5 5872.75,-92.5 5872.75,-86.5 5872.75,-86.5 5872.75,-12.5 5872.75,-12.5 5872.75,-6.5 5878.75,-0.5 5884.75,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="5946" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 6</text>
 <polyline fill="none" stroke="black" points="5872.75,-74 6019.25,-74"/>
@@ -536,15 +536,15 @@
 <polyline fill="none" stroke="black" points="5872.75,-25 6019.25,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="5946" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;=&gt;</text>
 </g>
-<!-- 000001A2657C71E0&#45;&gt;000001A2657C7080 -->
+<!-- 000002CE97945380&#45;&gt;000002CE97944D40 -->
 <g id="edge17" class="edge">
-<title>000001A2657C71E0&#45;&gt;000001A2657C7080</title>
+<title>000002CE97945380&#45;&gt;000002CE97944D40</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M5815.04,-49.5C5828.5,-49.5 5842.66,-49.5 5856.47,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="5856.23,-53.88 5866.23,-49.5 5856.23,-45.13 5856.23,-53.88"/>
 </g>
-<!-- 000001A2657C74C0 -->
+<!-- 000002CE97944F00 -->
 <g id="node31" class="node">
-<title>000001A2657C74C0</title>
+<title>000002CE97944F00</title>
 <path fill="#40b940" stroke="black" d="M6089.25,-0.5C6089.25,-0.5 6194.5,-0.5 6194.5,-0.5 6200.5,-0.5 6206.5,-6.5 6206.5,-12.5 6206.5,-12.5 6206.5,-86.5 6206.5,-86.5 6206.5,-92.5 6200.5,-98.5 6194.5,-98.5 6194.5,-98.5 6089.25,-98.5 6089.25,-98.5 6083.25,-98.5 6077.25,-92.5 6077.25,-86.5 6077.25,-86.5 6077.25,-12.5 6077.25,-12.5 6077.25,-6.5 6083.25,-0.5 6089.25,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="6141.88" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 6</text>
 <polyline fill="none" stroke="black" points="6077.25,-74 6206.5,-74"/>
@@ -554,15 +554,15 @@
 <polyline fill="none" stroke="black" points="6077.25,-25 6206.5,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="6141.88" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;0&gt;</text>
 </g>
-<!-- 000001A2657C7080&#45;&gt;000001A2657C74C0 -->
+<!-- 000002CE97944D40&#45;&gt;000002CE97944F00 -->
 <g id="edge16" class="edge">
-<title>000001A2657C7080&#45;&gt;000001A2657C74C0</title>
+<title>000002CE97944D40&#45;&gt;000002CE97944F00</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M6019.74,-49.5C6033.26,-49.5 6047.44,-49.5 6061.15,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="6060.72,-53.88 6070.72,-49.5 6060.72,-45.13 6060.72,-53.88"/>
 </g>
-<!-- 000001A2657C73E0 -->
+<!-- 000002CE97944F20 -->
 <g id="node32" class="node">
-<title>000001A2657C73E0</title>
+<title>000002CE97944F20</title>
 <path fill="#554dec" stroke="black" d="M6276.5,-0.5C6276.5,-0.5 6399,-0.5 6399,-0.5 6405,-0.5 6411,-6.5 6411,-12.5 6411,-12.5 6411,-86.5 6411,-86.5 6411,-92.5 6405,-98.5 6399,-98.5 6399,-98.5 6276.5,-98.5 6276.5,-98.5 6270.5,-98.5 6264.5,-92.5 6264.5,-86.5 6264.5,-86.5 6264.5,-12.5 6264.5,-12.5 6264.5,-6.5 6270.5,-0.5 6276.5,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="6337.75" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 6</text>
 <polyline fill="none" stroke="black" points="6264.5,-74 6411,-74"/>
@@ -572,15 +572,15 @@
 <polyline fill="none" stroke="black" points="6264.5,-25 6411,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="6337.75" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;;&gt;</text>
 </g>
-<!-- 000001A2657C74C0&#45;&gt;000001A2657C73E0 -->
+<!-- 000002CE97944F00&#45;&gt;000002CE97944F20 -->
 <g id="edge15" class="edge">
-<title>000001A2657C74C0&#45;&gt;000001A2657C73E0</title>
+<title>000002CE97944F00&#45;&gt;000002CE97944F20</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M6206.89,-49.5C6220.05,-49.5 6234.13,-49.5 6247.99,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="6247.84,-53.88 6257.84,-49.5 6247.84,-45.13 6247.84,-53.88"/>
 </g>
-<!-- 000001A2657C72E0 -->
+<!-- 000002CE97945160 -->
 <g id="node33" class="node">
-<title>000001A2657C72E0</title>
+<title>000002CE97945160</title>
 <path fill="#4fb6b6" stroke="black" d="M6481,-0.5C6481,-0.5 6608,-0.5 6608,-0.5 6614,-0.5 6620,-6.5 6620,-12.5 6620,-12.5 6620,-86.5 6620,-86.5 6620,-92.5 6614,-98.5 6608,-98.5 6608,-98.5 6481,-98.5 6481,-98.5 6475,-98.5 6469,-92.5 6469,-86.5 6469,-86.5 6469,-12.5 6469,-12.5 6469,-6.5 6475,-0.5 6481,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="6544.5" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 7</text>
 <polyline fill="none" stroke="black" points="6469,-74 6620,-74"/>
@@ -590,15 +590,15 @@
 <polyline fill="none" stroke="black" points="6469,-25 6620,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="6544.5" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;z&gt;</text>
 </g>
-<!-- 000001A2657C73E0&#45;&gt;000001A2657C72E0 -->
+<!-- 000002CE97944F20&#45;&gt;000002CE97945160 -->
 <g id="edge14" class="edge">
-<title>000001A2657C73E0&#45;&gt;000001A2657C72E0</title>
+<title>000002CE97944F20&#45;&gt;000002CE97945160</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M6411.23,-49.5C6424.62,-49.5 6438.76,-49.5 6452.62,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="6452.46,-53.88 6462.46,-49.5 6452.46,-45.13 6452.46,-53.88"/>
 </g>
-<!-- 000001A2657C7720 -->
+<!-- 000002CE97945060 -->
 <g id="node34" class="node">
-<title>000001A2657C7720</title>
+<title>000002CE97945060</title>
 <path fill="#554dec" stroke="black" d="M6690,-0.5C6690,-0.5 6812.5,-0.5 6812.5,-0.5 6818.5,-0.5 6824.5,-6.5 6824.5,-12.5 6824.5,-12.5 6824.5,-86.5 6824.5,-86.5 6824.5,-92.5 6818.5,-98.5 6812.5,-98.5 6812.5,-98.5 6690,-98.5 6690,-98.5 6684,-98.5 6678,-92.5 6678,-86.5 6678,-86.5 6678,-12.5 6678,-12.5 6678,-6.5 6684,-0.5 6690,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="6751.25" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 7</text>
 <polyline fill="none" stroke="black" points="6678,-74 6824.5,-74"/>
@@ -608,15 +608,15 @@
 <polyline fill="none" stroke="black" points="6678,-25 6824.5,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="6751.25" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;=&gt;</text>
 </g>
-<!-- 000001A2657C72E0&#45;&gt;000001A2657C7720 -->
+<!-- 000002CE97945160&#45;&gt;000002CE97945060 -->
 <g id="edge13" class="edge">
-<title>000001A2657C72E0&#45;&gt;000001A2657C7720</title>
+<title>000002CE97945160&#45;&gt;000002CE97945060</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M6620.29,-49.5C6633.75,-49.5 6647.91,-49.5 6661.72,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="6661.48,-53.88 6671.48,-49.5 6661.48,-45.13 6661.48,-53.88"/>
 </g>
-<!-- 000001A2657C7360 -->
+<!-- 000002CE97945400 -->
 <g id="node35" class="node">
-<title>000001A2657C7360</title>
+<title>000002CE97945400</title>
 <path fill="#40b940" stroke="black" d="M6894.5,-0.5C6894.5,-0.5 6999.75,-0.5 6999.75,-0.5 7005.75,-0.5 7011.75,-6.5 7011.75,-12.5 7011.75,-12.5 7011.75,-86.5 7011.75,-86.5 7011.75,-92.5 7005.75,-98.5 6999.75,-98.5 6999.75,-98.5 6894.5,-98.5 6894.5,-98.5 6888.5,-98.5 6882.5,-92.5 6882.5,-86.5 6882.5,-86.5 6882.5,-12.5 6882.5,-12.5 6882.5,-6.5 6888.5,-0.5 6894.5,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="6947.12" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 7</text>
 <polyline fill="none" stroke="black" points="6882.5,-74 7011.75,-74"/>
@@ -626,15 +626,15 @@
 <polyline fill="none" stroke="black" points="6882.5,-25 7011.75,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="6947.12" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;3&gt;</text>
 </g>
-<!-- 000001A2657C7720&#45;&gt;000001A2657C7360 -->
+<!-- 000002CE97945060&#45;&gt;000002CE97945400 -->
 <g id="edge12" class="edge">
-<title>000001A2657C7720&#45;&gt;000001A2657C7360</title>
+<title>000002CE97945060&#45;&gt;000002CE97945400</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M6824.99,-49.5C6838.51,-49.5 6852.69,-49.5 6866.4,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="6865.97,-53.88 6875.97,-49.5 6865.97,-45.13 6865.97,-53.88"/>
 </g>
-<!-- 000001A2657C70C0 -->
+<!-- 000002CE97944E80 -->
 <g id="node36" class="node">
-<title>000001A2657C70C0</title>
+<title>000002CE97944E80</title>
 <path fill="#554dec" stroke="black" d="M7081.75,-0.5C7081.75,-0.5 7204.25,-0.5 7204.25,-0.5 7210.25,-0.5 7216.25,-6.5 7216.25,-12.5 7216.25,-12.5 7216.25,-86.5 7216.25,-86.5 7216.25,-92.5 7210.25,-98.5 7204.25,-98.5 7204.25,-98.5 7081.75,-98.5 7081.75,-98.5 7075.75,-98.5 7069.75,-92.5 7069.75,-86.5 7069.75,-86.5 7069.75,-12.5 7069.75,-12.5 7069.75,-6.5 7075.75,-0.5 7081.75,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="7143" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 7</text>
 <polyline fill="none" stroke="black" points="7069.75,-74 7216.25,-74"/>
@@ -644,15 +644,15 @@
 <polyline fill="none" stroke="black" points="7069.75,-25 7216.25,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="7143" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;;&gt;</text>
 </g>
-<!-- 000001A2657C7360&#45;&gt;000001A2657C70C0 -->
+<!-- 000002CE97945400&#45;&gt;000002CE97944E80 -->
 <g id="edge11" class="edge">
-<title>000001A2657C7360&#45;&gt;000001A2657C70C0</title>
+<title>000002CE97945400&#45;&gt;000002CE97944E80</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M7012.14,-49.5C7025.3,-49.5 7039.38,-49.5 7053.24,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="7053.09,-53.88 7063.09,-49.5 7053.09,-45.13 7053.09,-53.88"/>
 </g>
-<!-- 000001A2657C7540 -->
+<!-- 000002CE97945320 -->
 <g id="node37" class="node">
-<title>000001A2657C7540</title>
+<title>000002CE97945320</title>
 <path fill="#4fb6b6" stroke="black" d="M7286.25,-0.5C7286.25,-0.5 7413.25,-0.5 7413.25,-0.5 7419.25,-0.5 7425.25,-6.5 7425.25,-12.5 7425.25,-12.5 7425.25,-86.5 7425.25,-86.5 7425.25,-92.5 7419.25,-98.5 7413.25,-98.5 7413.25,-98.5 7286.25,-98.5 7286.25,-98.5 7280.25,-98.5 7274.25,-92.5 7274.25,-86.5 7274.25,-86.5 7274.25,-12.5 7274.25,-12.5 7274.25,-6.5 7280.25,-0.5 7286.25,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="7349.75" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 8</text>
 <polyline fill="none" stroke="black" points="7274.25,-74 7425.25,-74"/>
@@ -662,15 +662,15 @@
 <polyline fill="none" stroke="black" points="7274.25,-25 7425.25,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="7349.75" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;z&gt;</text>
 </g>
-<!-- 000001A2657C70C0&#45;&gt;000001A2657C7540 -->
+<!-- 000002CE97944E80&#45;&gt;000002CE97945320 -->
 <g id="edge10" class="edge">
-<title>000001A2657C70C0&#45;&gt;000001A2657C7540</title>
+<title>000002CE97944E80&#45;&gt;000002CE97945320</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M7216.48,-49.5C7229.87,-49.5 7244.01,-49.5 7257.87,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="7257.71,-53.88 7267.71,-49.5 7257.71,-45.13 7257.71,-53.88"/>
 </g>
-<!-- 000001A2657C7500 -->
+<!-- 000002CE97945140 -->
 <g id="node38" class="node">
-<title>000001A2657C7500</title>
+<title>000002CE97945140</title>
 <path fill="#554dec" stroke="black" d="M7495.25,-0.5C7495.25,-0.5 7617.75,-0.5 7617.75,-0.5 7623.75,-0.5 7629.75,-6.5 7629.75,-12.5 7629.75,-12.5 7629.75,-86.5 7629.75,-86.5 7629.75,-92.5 7623.75,-98.5 7617.75,-98.5 7617.75,-98.5 7495.25,-98.5 7495.25,-98.5 7489.25,-98.5 7483.25,-92.5 7483.25,-86.5 7483.25,-86.5 7483.25,-12.5 7483.25,-12.5 7483.25,-6.5 7489.25,-0.5 7495.25,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="7556.5" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 8</text>
 <polyline fill="none" stroke="black" points="7483.25,-74 7629.75,-74"/>
@@ -680,15 +680,15 @@
 <polyline fill="none" stroke="black" points="7483.25,-25 7629.75,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="7556.5" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;=&gt;</text>
 </g>
-<!-- 000001A2657C7540&#45;&gt;000001A2657C7500 -->
+<!-- 000002CE97945320&#45;&gt;000002CE97945140 -->
 <g id="edge9" class="edge">
-<title>000001A2657C7540&#45;&gt;000001A2657C7500</title>
+<title>000002CE97945320&#45;&gt;000002CE97945140</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M7425.54,-49.5C7439,-49.5 7453.16,-49.5 7466.97,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="7466.73,-53.88 7476.73,-49.5 7466.73,-45.13 7466.73,-53.88"/>
 </g>
-<!-- 000001A2657C7560 -->
+<!-- 000002CE97944F40 -->
 <g id="node39" class="node">
-<title>000001A2657C7560</title>
+<title>000002CE97944F40</title>
 <path fill="#554dec" stroke="black" d="M7699.75,-0.5C7699.75,-0.5 7822.25,-0.5 7822.25,-0.5 7828.25,-0.5 7834.25,-6.5 7834.25,-12.5 7834.25,-12.5 7834.25,-86.5 7834.25,-86.5 7834.25,-92.5 7828.25,-98.5 7822.25,-98.5 7822.25,-98.5 7699.75,-98.5 7699.75,-98.5 7693.75,-98.5 7687.75,-92.5 7687.75,-86.5 7687.75,-86.5 7687.75,-12.5 7687.75,-12.5 7687.75,-6.5 7693.75,-0.5 7699.75,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="7761" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 8</text>
 <polyline fill="none" stroke="black" points="7687.75,-74 7834.25,-74"/>
@@ -698,15 +698,15 @@
 <polyline fill="none" stroke="black" points="7687.75,-25 7834.25,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="7761" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;izmerit&gt;</text>
 </g>
-<!-- 000001A2657C7500&#45;&gt;000001A2657C7560 -->
+<!-- 000002CE97945140&#45;&gt;000002CE97944F40 -->
 <g id="edge8" class="edge">
-<title>000001A2657C7500&#45;&gt;000001A2657C7560</title>
+<title>000002CE97945140&#45;&gt;000002CE97944F40</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M7630.04,-49.5C7643.41,-49.5 7657.52,-49.5 7671.31,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="7671.05,-53.88 7681.05,-49.5 7671.05,-45.13 7671.05,-53.88"/>
 </g>
-<!-- 000001A2657C7400 -->
+<!-- 000002CE97945020 -->
 <g id="node40" class="node">
-<title>000001A2657C7400</title>
+<title>000002CE97945020</title>
 <path fill="yellow" stroke="black" d="M7904.25,-0.5C7904.25,-0.5 8028.25,-0.5 8028.25,-0.5 8034.25,-0.5 8040.25,-6.5 8040.25,-12.5 8040.25,-12.5 8040.25,-86.5 8040.25,-86.5 8040.25,-92.5 8034.25,-98.5 8028.25,-98.5 8028.25,-98.5 7904.25,-98.5 7904.25,-98.5 7898.25,-98.5 7892.25,-92.5 7892.25,-86.5 7892.25,-86.5 7892.25,-12.5 7892.25,-12.5 7892.25,-6.5 7898.25,-0.5 7904.25,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="7966.25" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 8</text>
 <polyline fill="none" stroke="black" points="7892.25,-74 8040.25,-74"/>
@@ -716,15 +716,15 @@
 <polyline fill="none" stroke="black" points="7892.25,-25 8040.25,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="7966.25" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;+&gt;</text>
 </g>
-<!-- 000001A2657C7560&#45;&gt;000001A2657C7400 -->
+<!-- 000002CE97944F40&#45;&gt;000002CE97945020 -->
 <g id="edge7" class="edge">
-<title>000001A2657C7560&#45;&gt;000001A2657C7400</title>
+<title>000002CE97944F40&#45;&gt;000002CE97945020</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M7834.52,-49.5C7847.96,-49.5 7862.14,-49.5 7876,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="7875.84,-53.88 7885.84,-49.5 7875.84,-45.13 7875.84,-53.88"/>
 </g>
-<!-- 000001A2657C70E0 -->
+<!-- 000002CE97945200 -->
 <g id="node41" class="node">
-<title>000001A2657C70E0</title>
+<title>000002CE97945200</title>
 <path fill="#40b940" stroke="black" d="M8110.25,-0.5C8110.25,-0.5 8215.5,-0.5 8215.5,-0.5 8221.5,-0.5 8227.5,-6.5 8227.5,-12.5 8227.5,-12.5 8227.5,-86.5 8227.5,-86.5 8227.5,-92.5 8221.5,-98.5 8215.5,-98.5 8215.5,-98.5 8110.25,-98.5 8110.25,-98.5 8104.25,-98.5 8098.25,-92.5 8098.25,-86.5 8098.25,-86.5 8098.25,-12.5 8098.25,-12.5 8098.25,-6.5 8104.25,-0.5 8110.25,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="8162.88" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 8</text>
 <polyline fill="none" stroke="black" points="8098.25,-74 8227.5,-74"/>
@@ -734,15 +734,15 @@
 <polyline fill="none" stroke="black" points="8098.25,-25 8227.5,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="8162.88" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;4&gt;</text>
 </g>
-<!-- 000001A2657C7400&#45;&gt;000001A2657C70E0 -->
+<!-- 000002CE97945020&#45;&gt;000002CE97945200 -->
 <g id="edge6" class="edge">
-<title>000001A2657C7400&#45;&gt;000001A2657C70E0</title>
+<title>000002CE97945020&#45;&gt;000002CE97945200</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M8040.55,-49.5C8054.11,-49.5 8068.32,-49.5 8082.06,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="8081.65,-53.88 8091.65,-49.5 8081.65,-45.13 8081.65,-53.88"/>
 </g>
-<!-- 000001A2657C7380 -->
+<!-- 000002CE979450A0 -->
 <g id="node42" class="node">
-<title>000001A2657C7380</title>
+<title>000002CE979450A0</title>
 <path fill="#554dec" stroke="black" d="M8297.5,-0.5C8297.5,-0.5 8420,-0.5 8420,-0.5 8426,-0.5 8432,-6.5 8432,-12.5 8432,-12.5 8432,-86.5 8432,-86.5 8432,-92.5 8426,-98.5 8420,-98.5 8420,-98.5 8297.5,-98.5 8297.5,-98.5 8291.5,-98.5 8285.5,-92.5 8285.5,-86.5 8285.5,-86.5 8285.5,-12.5 8285.5,-12.5 8285.5,-6.5 8291.5,-0.5 8297.5,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="8358.75" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 8</text>
 <polyline fill="none" stroke="black" points="8285.5,-74 8432,-74"/>
@@ -752,15 +752,15 @@
 <polyline fill="none" stroke="black" points="8285.5,-25 8432,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="8358.75" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;;&gt;</text>
 </g>
-<!-- 000001A2657C70E0&#45;&gt;000001A2657C7380 -->
+<!-- 000002CE97945200&#45;&gt;000002CE979450A0 -->
 <g id="edge5" class="edge">
-<title>000001A2657C70E0&#45;&gt;000001A2657C7380</title>
+<title>000002CE97945200&#45;&gt;000002CE979450A0</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M8227.89,-49.5C8241.05,-49.5 8255.13,-49.5 8268.99,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="8268.84,-53.88 8278.84,-49.5 8268.84,-45.13 8268.84,-53.88"/>
 </g>
-<!-- 000001A2657C7620 -->
+<!-- 000002CE97945360 -->
 <g id="node43" class="node">
-<title>000001A2657C7620</title>
+<title>000002CE97945360</title>
 <path fill="#554dec" stroke="black" d="M8502,-0.5C8502,-0.5 8680.75,-0.5 8680.75,-0.5 8686.75,-0.5 8692.75,-6.5 8692.75,-12.5 8692.75,-12.5 8692.75,-86.5 8692.75,-86.5 8692.75,-92.5 8686.75,-98.5 8680.75,-98.5 8680.75,-98.5 8502,-98.5 8502,-98.5 8496,-98.5 8490,-92.5 8490,-86.5 8490,-86.5 8490,-12.5 8490,-12.5 8490,-6.5 8496,-0.5 8502,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="8591.38" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 9</text>
 <polyline fill="none" stroke="black" points="8490,-74 8692.75,-74"/>
@@ -770,15 +770,15 @@
 <polyline fill="none" stroke="black" points="8490,-25 8692.75,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="8591.38" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;vivesti_na_oscilograph&gt;</text>
 </g>
-<!-- 000001A2657C7380&#45;&gt;000001A2657C7620 -->
+<!-- 000002CE979450A0&#45;&gt;000002CE97945360 -->
 <g id="edge4" class="edge">
-<title>000001A2657C7380&#45;&gt;000001A2657C7620</title>
+<title>000002CE979450A0&#45;&gt;000002CE97945360</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M8432.4,-49.5C8445.64,-49.5 8459.75,-49.5 8473.89,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="8473.58,-53.88 8483.58,-49.5 8473.58,-45.13 8473.58,-53.88"/>
 </g>
-<!-- 000001A2657C7640 -->
+<!-- 000002CE979453A0 -->
 <g id="node44" class="node">
-<title>000001A2657C7640</title>
+<title>000002CE979453A0</title>
 <path fill="#4fb6b6" stroke="black" d="M8762.75,-0.5C8762.75,-0.5 8889.75,-0.5 8889.75,-0.5 8895.75,-0.5 8901.75,-6.5 8901.75,-12.5 8901.75,-12.5 8901.75,-86.5 8901.75,-86.5 8901.75,-92.5 8895.75,-98.5 8889.75,-98.5 8889.75,-98.5 8762.75,-98.5 8762.75,-98.5 8756.75,-98.5 8750.75,-92.5 8750.75,-86.5 8750.75,-86.5 8750.75,-12.5 8750.75,-12.5 8750.75,-6.5 8756.75,-0.5 8762.75,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="8826.25" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 9</text>
 <polyline fill="none" stroke="black" points="8750.75,-74 8901.75,-74"/>
@@ -788,15 +788,15 @@
 <polyline fill="none" stroke="black" points="8750.75,-25 8901.75,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="8826.25" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;z&gt;</text>
 </g>
-<!-- 000001A2657C7620&#45;&gt;000001A2657C7640 -->
+<!-- 000002CE97945360&#45;&gt;000002CE979453A0 -->
 <g id="edge3" class="edge">
-<title>000001A2657C7620&#45;&gt;000001A2657C7640</title>
+<title>000002CE97945360&#45;&gt;000002CE979453A0</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M8693.16,-49.5C8706.8,-49.5 8720.72,-49.5 8734.17,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="8734.05,-53.88 8744.05,-49.5 8734.05,-45.13 8734.05,-53.88"/>
 </g>
-<!-- 000001A2657C77A0 -->
+<!-- 000002CE97944D00 -->
 <g id="node45" class="node">
-<title>000001A2657C77A0</title>
+<title>000002CE97944D00</title>
 <path fill="#554dec" stroke="black" d="M8971.75,-0.5C8971.75,-0.5 9094.25,-0.5 9094.25,-0.5 9100.25,-0.5 9106.25,-6.5 9106.25,-12.5 9106.25,-12.5 9106.25,-86.5 9106.25,-86.5 9106.25,-92.5 9100.25,-98.5 9094.25,-98.5 9094.25,-98.5 8971.75,-98.5 8971.75,-98.5 8965.75,-98.5 8959.75,-92.5 8959.75,-86.5 8959.75,-86.5 8959.75,-12.5 8959.75,-12.5 8959.75,-6.5 8965.75,-0.5 8971.75,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="9033" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 9</text>
 <polyline fill="none" stroke="black" points="8959.75,-74 9106.25,-74"/>
@@ -806,15 +806,15 @@
 <polyline fill="none" stroke="black" points="8959.75,-25 9106.25,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="9033" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;;&gt;</text>
 </g>
-<!-- 000001A2657C7640&#45;&gt;000001A2657C77A0 -->
+<!-- 000002CE979453A0&#45;&gt;000002CE97944D00 -->
 <g id="edge2" class="edge">
-<title>000001A2657C7640&#45;&gt;000001A2657C77A0</title>
+<title>000002CE979453A0&#45;&gt;000002CE97944D00</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M8902.04,-49.5C8915.5,-49.5 8929.66,-49.5 8943.47,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="8943.23,-53.88 8953.23,-49.5 8943.23,-45.13 8943.23,-53.88"/>
 </g>
-<!-- 000001A2657C7100 -->
+<!-- 000002CE97944EE0 -->
 <g id="node46" class="node">
-<title>000001A2657C7100</title>
+<title>000002CE97944EE0</title>
 <path fill="#554dec" stroke="black" d="M9176.25,-0.5C9176.25,-0.5 9298.75,-0.5 9298.75,-0.5 9304.75,-0.5 9310.75,-6.5 9310.75,-12.5 9310.75,-12.5 9310.75,-86.5 9310.75,-86.5 9310.75,-92.5 9304.75,-98.5 9298.75,-98.5 9298.75,-98.5 9176.25,-98.5 9176.25,-98.5 9170.25,-98.5 9164.25,-92.5 9164.25,-86.5 9164.25,-86.5 9164.25,-12.5 9164.25,-12.5 9164.25,-6.5 9170.25,-0.5 9176.25,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="9237.5" y="-81.2" font-family="Times New Roman,serif" font-size="14.00">token_str = 10</text>
 <polyline fill="none" stroke="black" points="9164.25,-74 9310.75,-74"/>
@@ -824,9 +824,9 @@
 <polyline fill="none" stroke="black" points="9164.25,-25 9310.75,-25"/>
 <text xml:space="preserve" text-anchor="middle" x="9237.5" y="-7.7" font-family="Times New Roman,serif" font-size="14.00">value = &lt;}&gt;</text>
 </g>
-<!-- 000001A2657C77A0&#45;&gt;000001A2657C7100 -->
+<!-- 000002CE97944D00&#45;&gt;000002CE97944EE0 -->
 <g id="edge1" class="edge">
-<title>000001A2657C77A0&#45;&gt;000001A2657C7100</title>
+<title>000002CE97944D00&#45;&gt;000002CE97944EE0</title>
 <path fill="none" stroke="#0e6fbe" stroke-width="5" d="M9106.54,-49.5C9119.91,-49.5 9134.02,-49.5 9147.81,-49.5"/>
 <polygon fill="#0e6fbe" stroke="#0e6fbe" stroke-width="5" points="9147.55,-53.88 9157.55,-49.5 9147.55,-45.13 9147.55,-53.88"/>
 </g>

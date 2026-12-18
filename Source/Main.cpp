@@ -13,15 +13,22 @@ int main(const int argc, const char* * argv){
 
     char* txt = getTxtFromFile(argv[1]);
 
-    token_t* zero_token_p = splitOnTokens(txt);
+    tokens_array_t tokens_array = splitOnTokens(txt);
 
-    visListOfTokens(zero_token_p);
+    if(tokens_array.num_of_tokens <= 0){
 
-    node_t* result = getG(txt, zero_token_p);
+        return errno;
+    }
 
-    free(txt);
+    visListOfTokens(tokens_array);
 
-    visualizeTree(result);
+    // node_t* result = getG(txt, zero_token_p);
+
+    // free(txt);
+
+    // visualizeTree(result);
+
+    // printCommandsTreeInAsmFile(result, "TestAsm.txt");
 }
 
 char* getTxtFromFile(const char* const name_of_file){

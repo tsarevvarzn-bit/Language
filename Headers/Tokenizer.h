@@ -7,17 +7,27 @@
 #include "Operations.h"
 #include ".\Tree\Simplifier.h"
 
+const int MAX_NUM_OF_TOKENS = 100;
 
-token_t* createToken            (node_t* node_p, position_t position);
-token_t* splitOnTokens          (const char* const txt);
-void skipCommentsAndSpaces      (const char* const txt, int* const idx_p, position_t* position_p);
-void skipSpaces                 (const char* const txt, int* const idx_p, position_t* position_p);
-void skipComment                (const char* const txt, int* const idx_p, position_t* position_p);
-token_t* tryToParseLangOp       (const char* const txt, int* const idx_p, position_t* position_p);
-token_t* tryToParseMathOp       (const char* const txt, int* const idx_p, position_t* position_p);
-token_t* tryToParseVar          (const char* const txt, int* const idx_p, position_t* position_p);
-token_t* tryToParseNum          (const char* const txt, int* const idx_p, position_t* position_p);
+struct tokenization_context_t{
 
-void printSyntaxError           (const char* const str, const position_t position);
+    const char* const txt         ;
+    int               txt_idx     ;
+    node_t*           tokens_array;
+    int               token_idx   ;
+    position_t        position    ; 
+};
+
+// node_t* createToken            (node_t* node_p, position_t position);
+tokens_array_t splitOnTokens           (const char* const txt);
+void skipCommentsAndSpaces      (tokenization_context_t* const tok_context_p);
+void skipSpaces                 (tokenization_context_t* const tok_context_p);
+void skipComment                (tokenization_context_t* const tok_context_p);
+bool tryToParseLangOp           (tokenization_context_t* const tok_context_p);
+bool tryToParseMathOp           (tokenization_context_t* const tok_context_p);
+bool tryToParseVar              (tokenization_context_t* const tok_context_p);
+bool tryToParseNum              (tokenization_context_t* const tok_context_p);
+
+void printSyntaxError           (const char* const txt, const position_t position);
 
 #endif

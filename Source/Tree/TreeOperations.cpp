@@ -2,7 +2,7 @@
 
 
 
-node_t* createNode(node_full_value_t full_value, node_t* left_p, node_t* right_p){
+node_t* createNode(node_full_value_t full_value,  position_t pos, node_t* left_p, node_t* right_p){
 
     node_t* new_node_p = (node_t*) calloc(sizeof(node_t), 1);
 
@@ -16,6 +16,7 @@ node_t* createNode(node_full_value_t full_value, node_t* left_p, node_t* right_p
     new_node_p->left_p     = left_p    ;
     new_node_p->right_p    = right_p   ;
     new_node_p->full_value = full_value;
+    new_node_p->position   = pos       ;
 
     if(left_p != NULL){
 
@@ -30,41 +31,41 @@ node_t* createNode(node_full_value_t full_value, node_t* left_p, node_t* right_p
     return new_node_p;
 }
 
-node_t* createConstNode(double value, node_t* left_p, node_t* right_p){
+node_t* createConstNode(double value,  position_t pos, node_t* left_p, node_t* right_p){
 
     node_full_value_t full_node_value = {.node_type = CONST_NODE, .value = { .const_value = value}};
 
-    return createNode(full_node_value, left_p, right_p);
+    return createNode(full_node_value, pos, left_p, right_p);
 }
 
-node_t* createVarNode(const char* const value, node_t* left_p, node_t* right_p){
+node_t* createVarNode(const char* const value,  position_t pos, node_t* left_p, node_t* right_p){
 
     node_full_value_t full_node_value = {.node_type = VARIABLE_NODE, .value = { .var_name  = strdup(value)}};
 
-    return createNode(full_node_value, left_p, right_p);
+    return createNode(full_node_value, pos, left_p, right_p);
 }
 
-node_t* createMathOpNode(math_op_codes value, node_t* left_p, node_t* right_p){
+node_t* createMathOpNode(math_op_codes value,  position_t pos, node_t* left_p, node_t* right_p){
 
     node_full_value_t full_node_value = {.node_type = MATH_OP_NODE, .value = { .math_op_code = value}};
 
-    return createNode(full_node_value, left_p, right_p);
+    return createNode(full_node_value, pos, left_p, right_p);
 }
 
-node_t* createLangOpNode(lang_op_codes value, node_t* left_p, node_t* right_p){
+node_t* createLangOpNode(lang_op_codes value,  position_t pos, node_t* left_p, node_t* right_p){
 
     node_full_value_t full_node_value = {.node_type = LANG_OP_NODE, .value = { .lang_op_code = value}};
 
-    return createNode(full_node_value, left_p, right_p);
+    return createNode(full_node_value, pos, left_p, right_p);
 }
 
-node_t* createSheet(node_t* const parent_p, branch_codes branch_code, node_full_value_t full_value){
+node_t* createSheet(node_t* const parent_p, branch_codes branch_code, node_full_value_t full_value,  position_t pos){
 
     assert(parent_p);
 
     node_t** new_node_p_p = getBranchPointer(parent_p, branch_code);
 
-    (*new_node_p_p) = createNode(full_value, NULL, NULL);
+    (*new_node_p_p) = createNode(full_value, pos, NULL, NULL);
 
     (*new_node_p_p)->parent_p = parent_p;
 
@@ -167,7 +168,7 @@ node_t* createCopy(const node_t* const root_p){
         return NULL;
     }
 
-    return createNode(root_p->full_value, createCopy(root_p->left_p), createCopy(root_p->right_p));
+    return createNode(root_p->full_value, root_p->position, (root_p->left_p), createCopy(root_p->right_p));
 }
 
 void replaceRootWithSubtree(node_t* const root_p, const branch_codes branch_code){

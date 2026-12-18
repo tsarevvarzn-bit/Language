@@ -21,11 +21,10 @@ void addTreeToVisualization    (const node_t* const root_p, FILE* const out_file
 void addNodeToVisualization    (const node_t* const root_p, FILE* const out_file_p);
 void endAndCompileDotFile      (FILE* out_dot_file_p, const char* const name_of_svg_file, int num_of_vis);
 
-void visListOfTokens(const token_t* const root_p);
-void addListToVisualization(const token_t* const root_p, FILE* const out_file_p);
-void addTokenToVisualization(const token_t* const root_p, FILE* const out_file_p);
+void visListOfTokens        (const tokens_array_t tok_array);
+void addListToVisualization (const tokens_array_t tok_array, FILE* const out_file_p);
+void addTokenToVisualization(const node_t node, FILE* const out_file_p);
 
 const char* getNodeColor(const node_t* const root_p);
-
 
 #endif

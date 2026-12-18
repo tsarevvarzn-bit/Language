@@ -15,4 +15,14 @@ struct var_t{
     int     idx;
 };
 
+return_codes printCommandsTreeInAsmFile (node_t* root_p, const char* const name_of_asm_file);
+
+return_codes printCommandsInFile        (FILE* out_file, node_t* root_p, var_t* const vars_p);
+return_codes printVarInitCode           (FILE* out_file, node_t* root_p, var_t* const vars_p);
+return_codes printIf                    (FILE* out_file, node_t* root_p, var_t* const vars_p);
+return_codes printOutput                (FILE* out_file, node_t* root_p, var_t* const vars_p);
+return_codes printNewVarVal             (FILE* out_file, node_t* root_p, var_t* const vars_p);
+return_codes calculateExprInStack       (FILE* out_file, node_t* node_p, var_t* const vars_p);
+return_codes putVarInStack              (FILE* out_file, node_t* node_p, var_t* const vars_p);
+
 #endif

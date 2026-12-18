@@ -6,7 +6,7 @@
             return NULL;                                                            \
     }
 
-node_t* getG(const char* const str, const token_t* token_p){
+node_t* getG(const char* const str, const node_t* token_p){
 
     assert(str);
     assert(token_p);
@@ -24,7 +24,7 @@ node_t* getG(const char* const str, const token_t* token_p){
     return val;
 }
 
-node_t* getCommands(const char* const str, const token_t* * token_p_p){
+node_t* getCommands(const char* const str, const node_t* * token_p_p){
 
     assert(str);
     assert(token_p_p);
@@ -45,7 +45,7 @@ node_t* getCommands(const char* const str, const token_t* * token_p_p){
     return first_p;
 }
 
-node_t* getCommand(const char* const str, const token_t* * token_p_p){
+node_t* getCommand(const char* const str, const node_t* * token_p_p){
 
     assert(str);
     assert(token_p_p);
@@ -73,13 +73,13 @@ node_t* getCommand(const char* const str, const token_t* * token_p_p){
     return NULL;
 }
 
-node_t* getInit(const char* const str, const token_t * * token_p_p){
+node_t* getInit(const char* const str, const node_t * * token_p_p){
 
     assert(str);
     assert(token_p_p);
     assert(*token_p_p);
 
-    const token_t* start_token_p = *token_p_p;
+    const node_t* start_token_p = *token_p_p;
 
     if(! ((*token_p_p)->node_p->full_value.node_type          == LANG_OP_NODE && 
           (*token_p_p)->node_p->full_value.value.lang_op_code == VAR_INIT_CODE)){
@@ -134,13 +134,13 @@ node_t* getInit(const char* const str, const token_t * * token_p_p){
     return createLangOpNode(VAR_INIT_CODE, var, expr);
 }
 
-node_t* getIf(const char* const str, const token_t * * token_p_p){
+node_t* getIf(const char* const str, const node_t * * token_p_p){
 
     assert(str);
     assert(token_p_p);
     assert(*token_p_p);
 
-    const token_t* start_token_p = *token_p_p;
+    const node_t* start_token_p = *token_p_p;
 
     if(! ((*token_p_p)->node_p->full_value.node_type          == LANG_OP_NODE && 
           (*token_p_p)->node_p->full_value.value.lang_op_code == IF_CODE)){
@@ -231,13 +231,13 @@ node_t* getIf(const char* const str, const token_t * * token_p_p){
     return createLangOpNode(IF_CODE, expr, inside_code);
 }
 
-node_t* getVarEqual(const char* const str, const token_t * * token_p_p){
+node_t* getVarEqual(const char* const str, const node_t * * token_p_p){
 
     assert(str);
     assert(token_p_p);
     assert(*token_p_p);
 
-    const token_t* start_token_p = *token_p_p;
+    const node_t* start_token_p = *token_p_p;
     
     node_t* var = NULL;
 
@@ -279,13 +279,13 @@ node_t* getVarEqual(const char* const str, const token_t * * token_p_p){
     return createLangOpNode(NEW_VAR_VAL, var, expr);
 }
 
-node_t* getOutput(const char* const str, const token_t * * token_p_p){
+node_t* getOutput(const char* const str, const node_t * * token_p_p){
 
     assert(str);
     assert(token_p_p);
     assert(*token_p_p);
 
-    const token_t* start_token_p = *token_p_p;
+    const node_t* start_token_p = *token_p_p;
 
     if(! ((*token_p_p)->node_p->full_value.node_type          == LANG_OP_NODE && 
           (*token_p_p)->node_p->full_value.value.lang_op_code == OUTPUT_CODE)){
@@ -311,7 +311,7 @@ node_t* getOutput(const char* const str, const token_t * * token_p_p){
     return createLangOpNode(OUTPUT_CODE, expr, NULL);
 }
 
-node_t* getExpression(const char* const str, const token_t* * token_p_p){
+node_t* getExpression(const char* const str, const node_t* * token_p_p){
 
     assert(str);
     assert(token_p_p);
@@ -326,8 +326,8 @@ node_t* getExpression(const char* const str, const token_t* * token_p_p){
 
     node_t* right_part = NULL;
 
-    types_of_node node_type = (*token_p_p)->node_p->full_value.node_type;
-    node_value_t  value     = (*token_p_p)->node_p->full_value.value    ;
+    types_of_node       node_type = (*token_p_p)->node_p->full_value.node_type;
+    node_value_union_t  value     = (*token_p_p)->node_p->full_value.value    ;
 
     while(node_type == MATH_OP_NODE && (value.math_op_code == OP_ADD || value.math_op_code == OP_SUB)){
 
@@ -360,7 +360,7 @@ node_t* getExpression(const char* const str, const token_t* * token_p_p){
     return left_part;
 }
 
-node_t* getMulDiv(const char* const str, const token_t* * token_p_p){
+node_t* getMulDiv(const char* const str, const node_t* * token_p_p){
 
     assert(str);
     assert(token_p_p);
@@ -376,7 +376,7 @@ node_t* getMulDiv(const char* const str, const token_t* * token_p_p){
     node_t* right_part = NULL;
 
     types_of_node node_type = (*token_p_p)->node_p->full_value.node_type;
-    node_value_t  value     = (*token_p_p)->node_p->full_value.value    ;
+    node_value_union_t  value     = (*token_p_p)->node_p->full_value.value    ;
 
     printf("Try to detect MulDiv in %d str %d symbol\n", (*token_p_p)->position.str, (*token_p_p)->position.symbol);
 
@@ -411,7 +411,7 @@ node_t* getMulDiv(const char* const str, const token_t* * token_p_p){
     return left_part;
 }
 
-node_t* getParenthesis(const char* const str, const token_t* * token_p_p){
+node_t* getParenthesis(const char* const str, const node_t* * token_p_p){
 
     assert(str);
     assert(token_p_p);
@@ -420,7 +420,7 @@ node_t* getParenthesis(const char* const str, const token_t* * token_p_p){
     node_t* val  = NULL;
 
     types_of_node node_type = (*token_p_p)->node_p->full_value.node_type;
-    node_value_t  value     = (*token_p_p)->node_p->full_value.value    ;
+    node_value_union_t  value     = (*token_p_p)->node_p->full_value.value    ;
 
     if(node_type == LANG_OP_NODE && value.lang_op_code == L_P_ROUND_CODE){
 
@@ -461,7 +461,7 @@ node_t* getParenthesis(const char* const str, const token_t* * token_p_p){
     return val;
 }
 
-node_t* getNumberOrVarOrIn(const char* const str, const token_t* * token_p_p){
+node_t* getNumberOrVarOrIn(const char* const str, const node_t* * token_p_p){
 
     assert(str);
     assert(token_p_p);
@@ -491,7 +491,7 @@ node_t* getNumberOrVarOrIn(const char* const str, const token_t* * token_p_p){
     return NULL;
 }
 
-node_t* getNumber(const char* const str, const token_t* * token_p_p){
+node_t* getNumber(const char* const str, const node_t* * token_p_p){
 
     assert(str);
     assert(token_p_p);
@@ -511,7 +511,7 @@ node_t* getNumber(const char* const str, const token_t* * token_p_p){
     return NULL;
 }
 
-node_t* getVar(const char* const str, const token_t* * token_p_p){
+node_t* getVar(const char* const str, const node_t* * token_p_p){
 
     assert(str);
     assert(token_p_p);
@@ -531,7 +531,7 @@ node_t* getVar(const char* const str, const token_t* * token_p_p){
     return NULL;
 }
 
-node_t* getInput(const char* const str, const token_t* * token_p_p){
+node_t* getInput(const char* const str, const node_t* * token_p_p){
 
     assert(str);
     assert(token_p_p);
@@ -552,7 +552,7 @@ node_t* getInput(const char* const str, const token_t* * token_p_p){
 }
 
 
-node_t* checkOnEOL(const char* const str, const token_t* * token_p_p, node_t* val){
+node_t* checkOnEOL(const char* const str, const node_t* * token_p_p, node_t* val){
 
     assert(str);
     assert(token_p_p);
@@ -573,48 +573,4 @@ node_t* checkOnEOL(const char* const str, const token_t* * token_p_p, node_t* va
     (*token_p_p) = (*token_p_p)->next_token_p;
 
     return val;
-}
-
-void printSyntaxError(const char* const str, position_t position){
-
-    assert(str);
-    
-    int idx = 0;
-    int num_of_str = 1;
-
-    // printf("%d\n%s", position.str, str);
-
-    while(str[idx] != '\0' && num_of_str < position.str){
-
-        if(str[idx] == '\n'){
-
-            num_of_str++;
-            idx ++;
-
-            // printf("<%s>, %d, %d\n", str + idx, idx, num_of_str);
-
-        }else{
-
-            idx++;
-        }
-    }
-
-    putchar('\n');
-
-    // printf("%d, %s\n", idx, str + idx);
-
-    while(str[idx] != '\r' && str[idx] != '\0'){
-
-        printf("%c",(str[idx]));
-        idx++;
-    }
-
-    putchar('\n');
-
-    for(int i = 0; i < position.symbol - 1; i++){
-
-        putchar('_');
-    }
-
-    printf(RED_COLOR "^\n\n" DEFAULT_COLOR);
 }
