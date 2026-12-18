@@ -1,11 +1,10 @@
 #ifndef TOKENIZER_H
 #define TOKENIZER_H
 
-#include "Common.h"
-#include ".\Tree\NodeType.h"
-#include ".\Tree\TreeOperations.h"
-#include "Operations.h"
-#include ".\Tree\Simplifier.h"
+#include "..\Common\Common.h"
+#include "..\Common\NodeType.h"
+#include "..\Common\TreeOperations.h"
+#include "..\Common\Operations.h"
 
 const int MAX_NUM_OF_TOKENS = 100;
 
@@ -18,8 +17,7 @@ struct tokenization_context_t{
     position_t        position    ; 
 };
 
-// node_t* createToken            (node_t* node_p, position_t position);
-tokens_array_t splitOnTokens           (const char* const txt);
+tokens_array_t splitOnTokens    (const char* const txt);
 void skipCommentsAndSpaces      (tokenization_context_t* const tok_context_p);
 void skipSpaces                 (tokenization_context_t* const tok_context_p);
 void skipComment                (tokenization_context_t* const tok_context_p);

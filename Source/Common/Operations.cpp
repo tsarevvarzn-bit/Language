@@ -1,4 +1,4 @@
-#include "..\Headers\Operations.h"
+#include "..\..\Headers\Common\Operations.h"
 
 
 #define CREATE_NEW_BIN_CALC_FUNC(name_of_func, operator)    \

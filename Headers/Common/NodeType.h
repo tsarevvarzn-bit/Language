@@ -1,7 +1,7 @@
 #ifndef NODE_TYPE
 #define NODE_TYPE
 
-#include "..\Operations.h"
+#include "Operations.h"
 
 enum types_of_node{
 

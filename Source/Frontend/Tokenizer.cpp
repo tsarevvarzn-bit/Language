@@ -1,4 +1,4 @@
-#include "..\Headers\Tokenizer.h"
+#include "..\..\Headers\Frontend\Tokenizer.h"
 
 // node_t* createToken(node_t* node_p, position_t position){
 
@@ -269,7 +269,8 @@ bool tryToParseNum(tokenization_context_t* const tok_context_p){
 
     if(sscanf(TXT + TXT_IDX, "%lg", &num_value) == 1){
 
-        TOK_ARRAY[TOK_IDX].full_value = {.node_type = CONST_NODE, .value.const_value = num_value};
+        node_value_union_t value = {.const_value = num_value}; //TODO strdup??
+        TOK_ARRAY[TOK_IDX].full_value = {.node_type = CONST_NODE, .value = value};
         TOK_ARRAY[TOK_IDX].position   = POS; 
         NODE_INIT
 

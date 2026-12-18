@@ -1,9 +1,10 @@
 #ifndef PARSER_H
 #define PARSER_H
 
-#include "Common.h"
-#include ".\Tree\NodeType.h"
-#include ".\Tree\TreeOperations.h"
+#include "..\Common\Common.h"
+#include "..\Common\NodeType.h"
+#include "..\Common\NodeType.h"
+#include "..\Common\TreeOperations.h"
 #include "Tokenizer.h"
 
 node_t* getG                (const char* const str, const node_t* token_p);

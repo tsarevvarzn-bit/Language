@@ -8,7 +8,7 @@
 #include <ctype.h>
 
 
-#include "..\Common.h"
+#include "Common.h"
 #include "TreeOperations.h"
 
 return_codes printTreeInFile      (const node_t* const root_p, const char* const name_of_out_file);

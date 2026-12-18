@@ -1,7 +1,7 @@
 #ifndef TREE_H
 #define TREE_H
 
-#include "..\Common.h"
+#include "Common.h"
 #include "NodeType.h"
 #include "TreeTextFormat.h"
 

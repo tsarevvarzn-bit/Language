@@ -1,9 +1,6 @@
-#include "..\Headers\Main.h"
+#include "..\..\Headers\Frontend\MainFrontend.h"
 
 int main(const int argc, const char* * argv){
-
-    // const char* const str1 = "(10+valueOfNode)*  24.27 *5+3.79   +    99-     10-7 * 4 / (3.32)";
-    // const char* const str2 = "double x = 10; double y_speed = 34.2-x;";
 
     if(argc != 2){
 

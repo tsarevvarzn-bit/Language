@@ -1,10 +1,10 @@
 #ifndef TREE_VIS_H
 #define TREE_VIS_H
 
-#include "..\Common.h"
+#include "Common.h"
 #include "TreeOperations.h"
 #include "TreeTextFormat.h"
-#include "..\Tokenizer.h"
+#include "..\Frontend\Tokenizer.h"
 
 const int         LEN_OF_STR_FOR_SYS_CALL = 250;
 
