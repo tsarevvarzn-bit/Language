@@ -23,7 +23,7 @@ void endAndCompileDotFile      (FILE* out_dot_file_p, const char* const name_of_
 
 void visListOfTokens        (const tokens_array_t tok_array);
 void addListToVisualization (const tokens_array_t tok_array, FILE* const out_file_p);
-void addTokenToVisualization(const node_t node, FILE* const out_file_p);
+void addTokenToVisualization(      node_t* const node_p, FILE* const out_file_p);
 
 const char* getNodeColor(const node_t* const root_p);
 

@@ -1,22 +1,5 @@
 #include "..\..\Headers\Frontend\Tokenizer.h"
 
-// node_t* createToken(node_t* node_p, position_t position){
-
-//     node_t* token_p = (node_t*) calloc(sizeof(node_t), 1);
-
-//     if(token_p == NULL){
-
-//         printError("ERROR: can't allocate memory to create new token\n");
-//         return NULL;
-//     }
-
-//     token_p->node_p        = node_p  ;
-//     token_p->position      = position;
-//     token_p->next_token_p  = NULL    ;
-
-//     return token_p;
-// }
-
 //Таблица имен на этапе парсера
 
 #define TXT       (tok_context_p->txt)
@@ -185,7 +168,7 @@ bool tryToParseLangOp(tokenization_context_t* const tok_context_p){
                 TOK_ARRAY[TOK_IDX].position   = POS;    
                 NODE_INIT
 
-                TXT_IDX += (int) strnlen(LANG_OPS[i], MAX_LEN_OF_OP_NAME);
+                TXT_IDX    += (int) strnlen(LANG_OPS[i], MAX_LEN_OF_OP_NAME);
                 POS.symbol += (int) strnlen(LANG_OPS[i], MAX_LEN_OF_OP_NAME);
                 
                 return true;

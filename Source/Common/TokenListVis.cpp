@@ -46,9 +46,9 @@ void addListToVisualization(const tokens_array_t tok_array, FILE* const out_file
 
     for(int i = 0; i < tok_array.num_of_tokens; i++){
 
-        addTokenToVisualization(tok_array.first_token_p[i], out_file_p);
+        addTokenToVisualization(&tok_array.first_token_p[i], out_file_p);
 
-        if(tok_array.num_of_tokens - i >= 1){
+        if(tok_array.num_of_tokens - i > 1){
 
             fprintf(out_file_p, 
                 "   \"%p\"->\"%p\"\n"
@@ -57,32 +57,32 @@ void addListToVisualization(const tokens_array_t tok_array, FILE* const out_file
     }
 }
 
-void addTokenToVisualization(const node_t node, FILE* const out_file_p){
+void addTokenToVisualization(node_t* const node_p, FILE* const out_file_p){
 
     assert(out_file_p);
 
-    const char* node_color = getNodeColor(&node);
+    const char* node_color = getNodeColor(node_p);
 
     fprintf(out_file_p,
     "    \"%p\" [label= \"{{\n"
     "               token_str = %d |\n"
     "               token_symbol = %d |\n"
     "               node type = ",
-    &node, node.position.str, node.position.symbol);
+    node_p, node_p->position.str, node_p->position.symbol);
 
-    printNodeType(out_file_p, node.full_value);
+    printNodeType(out_file_p, node_p->full_value);
 
     fprintf(out_file_p,
     "|\n               value = \\<"
     );
 
-    if(node.full_value.node_type == LANG_OP_NODE && 
-      (node.full_value.value.lang_op_code == L_P_CURLY_CODE || node.full_value.value.lang_op_code == R_P_CURLY_CODE)){
+    if(node_p->full_value.node_type == LANG_OP_NODE && 
+      (node_p->full_value.value.lang_op_code == L_P_CURLY_CODE || node_p->full_value.value.lang_op_code == R_P_CURLY_CODE)){
 
         fprintf(out_file_p, "\\");
     }
 
-    printValueOfNode(out_file_p, node.full_value);
+    printValueOfNode(out_file_p, node_p->full_value);
 
     fprintf(out_file_p,
     "\\>}}\", fillcolor = \"%s\"]\n\n",

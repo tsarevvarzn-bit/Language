@@ -1,4 +1,4 @@
-#include "..\..\Headers\Tree\Vis.h"
+#include "..\..\Headers\Common\Vis.h"
 
 void visualizeTree(const node_t* const root_p){
 
