@@ -1,7 +1,7 @@
 signal x = 9;
 signal y = 0;
-signal y = 0;
-signal y = 0;
+signal var_3 = 0;
+signal var_lab = 0;
 prozvonit(x-1){
     signal z = 0;
     z = 3;

@@ -113,6 +113,14 @@ void skipComment(tokenization_context_t* const tok_context_p){
 
     assert(tok_context_p);
 
+    skipShortComment(tok_context_p);
+    skipLongComment (tok_context_p);
+}
+
+void skipShortComment(tokenization_context_t* const tok_context_p){
+
+    assert(tok_context_p);
+
     if(TXT[TXT_IDX] == '/' && TXT[TXT_IDX + 1] == '/'){
         
         TXT_IDX += 2;
@@ -128,6 +136,11 @@ void skipComment(tokenization_context_t* const tok_context_p){
         POS.str++;
         POS.symbol = 1;
     }
+}
+
+void skipLongComment(tokenization_context_t* const tok_context_p){
+
+    assert(tok_context_p);
 
     if(TXT[TXT_IDX] == '/' && TXT[TXT_IDX + 1] == '*'){
         

@@ -26,6 +26,8 @@ struct tokens_array_t{
 
 tokens_array_t splitOnTokens    (const char* const txt);
 void skipCommentsAndSpaces      (tokenization_context_t* const tok_context_p);
+void skipShortComment           (tokenization_context_t* const tok_context_p);
+void skipLongComment            (tokenization_context_t* const tok_context_p);
 void skipSpaces                 (tokenization_context_t* const tok_context_p);
 void skipComment                (tokenization_context_t* const tok_context_p);
 bool tryToParseLangOp           (tokenization_context_t* const tok_context_p);

@@ -12,6 +12,7 @@ struct parsing_context_t{
     tokens_array_t      tok_array;
     int                 idx      ;
     const char* const   txt      ;
+          char* const   var_names;
 };
 
 node_t* getG                (tokens_array_t tok_array, const char* const txt);
@@ -33,5 +34,8 @@ node_t* getVar              (parsing_context_t* const parsing_context_p);
 node_t* getInput            (parsing_context_t* const parsing_context_p);
 
 node_t* checkOnEOL          (parsing_context_t* const parsing_context_p, node_t* val);
+
+bool isVarInTable           (const char* const name, const char* const vars_array);
+bool addVarInTable          (const char* const name,       char* const vars_array);
 
 #endif
