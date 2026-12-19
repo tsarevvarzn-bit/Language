@@ -6,5 +6,5 @@ prozvonit(x-1){
     signal z = 0;
     z = 3;
     z = izmerit + 4;
-    vivesti_na_oscilograph z;
+    vivesti z;
 }

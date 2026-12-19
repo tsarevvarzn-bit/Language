@@ -5,51 +5,53 @@ if(func == RET_ERROR){      \
                             \
     return RET_ERROR;       \
 }
+
+#define TYPE        (root_p->full_value.node_type)
+#define LANG_CODE   (root_p->full_value.value.lang_op_code)
+#define MATH_CODE   (root_p->full_value.value.math_op_code)
     
-return_codes printCommandsTreeInAsmFile(node_t* root_p, const char* const name_of_asm_file){
+return_codes printCommandsTreeInAsmFile(node_t* root_p, const char* const name_of_asm_file, const char* const vars_array){
 
     assert(root_p);
     assert(name_of_asm_file);
 
-    FILE* out_file = fopen(name_of_asm_file, "w");
+    backend_context_t back_context = {
 
-    if(out_file == NULL){
+        .out_file = fopen(name_of_asm_file, "w"),
+        .vars_table = createVarsTable(vars_array)
+    };
+
+    if(back_context.out_file == NULL){
 
         printf(RED_COLOR "ERROR: can't open file for asm out with name: <%s>\n" DEFAULT_COLOR, name_of_asm_file);
         return RET_ERROR;
     }
 
-    printf("Start printing of asm code\n");
-
-    var_t* vars = (var_t*) calloc(sizeof(var_t), MAX_NUM_OF_VARS);
-
     printf("Start recoursing\n");
 
-    printCommandsInFile(out_file, root_p, vars);
+    printCommandsInFile(back_context);
 
     printf("End recoursing\n");
     
-    fclose(out_file);
+    fclose(back_context.out_file);
 
     printf(GREEN_COLOR "Correct printing asm code in %s file\n" DEFAULT_COLOR, name_of_asm_file);
 
     return RET_CORRECT;
 }
 
-return_codes printCommandsInFile(FILE* out_file, node_t* root_p, var_t* const vars_p){
-
-    assert(out_file);
+return_codes printCommandsInFile(const backend_context_t back_context, const node_t* const root_p){
     
     if(root_p == NULL)
         return RET_CORRECT;
 
-    if(root_p->full_value.node_type != LANG_OP_NODE){
+    if(TYPE != LANG_OP_NODE){
 
         printf(RED_COLOR "ERROR: not lang operation on input of printCommandsInFile()\n" DEFAULT_COLOR);
         printValueOfNode(stdout, root_p->full_value);
     }
 
-    switch(root_p->full_value.value.lang_op_code){
+    switch(LANG_CODE){
 
         case OP_CONNECT_CODE:
 
@@ -71,11 +73,8 @@ return_codes printCommandsInFile(FILE* out_file, node_t* root_p, var_t* const va
     }
 }
 
-return_codes printVarInitCode(FILE* out_file, node_t* root_p, var_t* const vars_p){
+return_codes printVarInitCode(const backend_context_t back_context, const node_t* const root_p){
     
-    assert(out_file);
-    assert(root_p);
-    assert(vars_p);
     assert(root_p->full_value.value.lang_op_code == VAR_INIT_CODE);
 
     if(root_p->left_p == NULL || root_p->left_p->full_value.node_type != VARIABLE_NODE){
@@ -94,7 +93,7 @@ return_codes printVarInitCode(FILE* out_file, node_t* root_p, var_t* const vars_
 
         if(vars_p[i].name != ""){
 
-            strncpy(vars_p[i].name, root_p->left_p->full_value.value.var_name, MAX_LEN_OF_VAR_NAME);
+            strncpy(vars_p[i].name, root_p->left_p->full_value.value.name, MAX_LEN_OF_VAR_NAME);
             vars_p[i].idx = BEGIN_OF_FREE_RAM + i;
 
             calculateExprInStack(out_file, root_p->right_p, vars_p);
@@ -109,7 +108,7 @@ return_codes printVarInitCode(FILE* out_file, node_t* root_p, var_t* const vars_
     }
 }
 
-return_codes printIf(FILE* out_file, node_t* root_p, var_t* const vars_p){
+return_codes printIf(const backend_context_t back_context, const node_t* const root_p){
 
     assert(out_file);
     assert(root_p);
@@ -147,7 +146,7 @@ return_codes printIf(FILE* out_file, node_t* root_p, var_t* const vars_p){
     return RET_CORRECT;
 }
 
-return_codes printOutput(FILE* out_file, node_t* root_p, var_t* const vars_p){
+return_codes printOutput(const backend_context_t back_context, const node_t* const root_p){
 
     assert(out_file);
     assert(root_p);
@@ -171,7 +170,7 @@ return_codes printOutput(FILE* out_file, node_t* root_p, var_t* const vars_p){
     return RET_CORRECT;
 }
 
-return_codes printNewVarVal(FILE* out_file, node_t* root_p, var_t* const vars_p){
+return_codes printNewVarVal(const backend_context_t back_context, const node_t* const root_p){
 
     assert(out_file);
     assert(root_p);
@@ -192,7 +191,7 @@ return_codes printNewVarVal(FILE* out_file, node_t* root_p, var_t* const vars_p)
 
     for(int i = 0; i < MAX_NUM_OF_VARS; i++){
 
-        if(strncmp(vars_p[i].name, root_p->left_p->full_value.value.var_name , MAX_LEN_OF_VAR_NAME) == 0){
+        if(strncmp(vars_p[i].name, root_p->left_p->full_value.value.name , MAX_LEN_OF_VAR_NAME) == 0){
 
             calculateExprInStack(out_file, root_p, vars_p);
 
@@ -208,7 +207,7 @@ return_codes printNewVarVal(FILE* out_file, node_t* root_p, var_t* const vars_p)
     return RET_ERROR;
 }
 
-return_codes calculateExprInStack(FILE* out_file, node_t* node_p, var_t* const vars_p){
+return_codes calculateExprInStack(const backend_context_t back_context, const node_t* const root_p){
 
     assert(out_file);
     assert(node_p);
@@ -236,7 +235,7 @@ return_codes calculateExprInStack(FILE* out_file, node_t* node_p, var_t* const v
 
             fprintf(out_file,
                 "%s\n",
-            LANG_OPS[node_p->full_value.value.math_op_code]);
+            OPERATORS[node_p->full_value.value.math_op_code]);
 
             break;
         
@@ -260,7 +259,7 @@ return_codes calculateExprInStack(FILE* out_file, node_t* node_p, var_t* const v
     return RET_CORRECT;
 }
 
-return_codes putVarInStack(FILE* out_file, node_t* node_p, var_t* const vars_p){
+return_codes putVarValueInStack(const backend_context_t back_context, const node_t* const root_p){
 
     assert(out_file);
     assert(node_p);
@@ -268,7 +267,7 @@ return_codes putVarInStack(FILE* out_file, node_t* node_p, var_t* const vars_p){
 
     for(int i = 0; i < MAX_NUM_OF_VARS; i++){
 
-        if(strncmp(vars_p[i].name, node_p->left_p->full_value.value.var_name, MAX_LEN_OF_VAR_NAME) == 0){
+        if(strncmp(vars_p[i].name, node_p->left_p->full_value.value.name, MAX_LEN_OF_VAR_NAME) == 0){
 
             fprintf(out_file,
                 "POP [%d]\n",
@@ -278,4 +277,24 @@ return_codes putVarInStack(FILE* out_file, node_t* node_p, var_t* const vars_p){
             return RET_CORRECT;
         }
     }
+}
+
+var_info_t* createVarsTable(const char* const vars){
+
+    assert(vars);
+
+    var_info_t* vars_info = (var_info_t*) calloc(MAX_NUM_OF_VARS, sizeof(var_info_t));
+
+    if(vars_info == NULL){
+
+        printf(RED_COLOR "ERROR: can't allocate memory for vars table for backend\n" DEFAULT_COLOR);
+    }
+
+    for(int i = 0; i < MAX_NUM_OF_VARS; i++){
+
+        strncpy(vars_info[i].name, vars + i * MAX_LEN_OF_VAR_NAME, MAX_LEN_OF_VAR_NAME);
+        vars_info[i].memory_idx = BEGIN_OF_FREE_RAM + i;
+    }
+
+    return vars_info;
 }

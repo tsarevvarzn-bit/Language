@@ -124,13 +124,13 @@ double calculateConstSubtree(const node_t* const func_root_p){
 
     }else if(func_root_p->full_value.node_type == MATH_OP_NODE){
 
-        if(MATH_OPS[func_root_p->full_value.value.math_op_code].num_of_args == 1){
+        if(OPERATORS[func_root_p->full_value.value.math_op_code].num_of_args == 1){
 
             value_of_left_subtree = calculateConstSubtree(func_root_p->left_p);
 
             if(!isnan(value_of_left_subtree)){
 
-                value_of_tree = (MATH_OPS[func_root_p->full_value.value.math_op_code].calc_func_p)(value_of_left_subtree, NAN);
+                value_of_tree = (OPERATORS[func_root_p->full_value.value.math_op_code].calc_func_p)(value_of_left_subtree, NAN);
             }
 
         }else{
@@ -140,7 +140,7 @@ double calculateConstSubtree(const node_t* const func_root_p){
 
             if(!isnan(value_of_left_subtree) && !isnan(value_of_right_subtree)){
 
-                value_of_tree = (MATH_OPS[func_root_p->full_value.value.math_op_code].calc_func_p)(value_of_left_subtree, value_of_right_subtree);
+                value_of_tree = (OPERATORS[func_root_p->full_value.value.math_op_code].calc_func_p)(value_of_left_subtree, value_of_right_subtree);
 
             }
         }

@@ -8,8 +8,7 @@
 
 #define POS         (TOKENS[IDX].position)
 #define TYPE        (TOKENS[IDX].full_value.node_type)
-#define LANG_CODE   (TOKENS[IDX].full_value.value.lang_op_code)
-#define MATH_CODE   (TOKENS[IDX].full_value.value.math_op_code)
+#define OP_CODE     (TOKENS[IDX].full_value.value.operator_code)
 #define START_POS   (TOKENS[start_idx].position)
 
 #define RET_NULL_IF_END                                                             \
@@ -29,7 +28,7 @@
     }                                                           
 
 #define ASSERT_LANG_TOKEN(check_value, comment)                                                 \
-    ASSERT_SYNTAX(IDX != TOK_NUM && TYPE == LANG_OP_NODE && LANG_CODE == check_value, comment)  
+    ASSERT_SYNTAX(IDX != TOK_NUM && TYPE == OPERATOR_NODE && OP_CODE == check_value, comment)  
 
 
 node_t* getG(tokens_array_t tok_array, const char* const txt){
@@ -63,6 +62,7 @@ node_t* getG(tokens_array_t tok_array, const char* const txt){
         return NULL;
     }
 
+    printNamesTable(VARS, stdout);
     return val;
 }
 
@@ -71,7 +71,7 @@ node_t* getCommands(parsing_context_t* const parsing_context_p){
     assert(parsing_context_p);
     RET_NULL_IF_END
 
-    node_t* left_part  = createLangOpNode(OP_CONNECT_CODE, POS, getCommand(parsing_context_p), NULL);
+    node_t* left_part  = createOpNode(OP_CONNECT_CODE, POS, getCommand(parsing_context_p), NULL);
 
     if(left_part->left_p == NULL)
         return left_part;
@@ -81,7 +81,7 @@ node_t* getCommands(parsing_context_t* const parsing_context_p){
 
     while(right_part != NULL){
 
-        left_part->right_p = createLangOpNode(OP_CONNECT_CODE, POS, right_part, NULL);
+        left_part->right_p = createOpNode(OP_CONNECT_CODE, POS, right_part, NULL);
         left_part = left_part->right_p;
         right_part = getCommand(parsing_context_p);
 
@@ -124,7 +124,7 @@ node_t* getInit(parsing_context_t* const parsing_context_p){
 
     int start_idx = IDX;
     
-    if(! (TYPE  == LANG_OP_NODE && LANG_CODE == VAR_INIT_CODE)){
+    if(! (TYPE  == OPERATOR_NODE && OP_CODE == VAR_INIT_CODE)){
 
         return NULL;
     }
@@ -135,7 +135,7 @@ node_t* getInit(parsing_context_t* const parsing_context_p){
     if(IDX != TOK_NUM && TYPE == VARIABLE_NODE){
 
         var = &(TOKENS[IDX]);
-        ASSERT_SYNTAX(! isVarInTable(var->full_value.value.var_name, VARS), "re-initialization of the variable")
+        ASSERT_SYNTAX(! isVarInTable(var->full_value.value.name, VARS), "re-initialization of the variable")
         IDX++;
 
     }else{
@@ -160,12 +160,12 @@ node_t* getInit(parsing_context_t* const parsing_context_p){
         return NULL;
     }
 
-    addVarInTable(var->full_value.value.var_name, VARS);
+    addVarInTable(var->full_value.value.name, VARS);
 
     printf(YELLOW_COLOR "Detected init on %d str %d idx\n" DEFAULT_COLOR, 
         START_POS.str, START_POS.symbol);
 
-    return createLangOpNode(VAR_INIT_CODE, START_POS, var, expr);
+    return createOpNode(VAR_INIT_CODE, START_POS, var, expr);
 }
 
 node_t* getIf(parsing_context_t* const parsing_context_p){
@@ -174,7 +174,7 @@ node_t* getIf(parsing_context_t* const parsing_context_p){
 
     int start_idx = IDX;
 
-    if(! (TYPE == LANG_OP_NODE && LANG_CODE == IF_CODE))
+    if(! (TYPE == OPERATOR_NODE && OP_CODE == IF_CODE))
         return NULL;
     IDX++;
 
@@ -213,7 +213,7 @@ node_t* getIf(parsing_context_t* const parsing_context_p){
     printf(YELLOW_COLOR "Detected if on %d str %d idx\n" DEFAULT_COLOR, 
         START_POS.str, START_POS.symbol);
 
-    return createLangOpNode(IF_CODE, START_POS, expr, inside_code);
+    return createOpNode(IF_CODE, START_POS, expr, inside_code);
 }
 
 node_t* getVarEqual(parsing_context_t* const parsing_context_p){
@@ -229,7 +229,7 @@ node_t* getVarEqual(parsing_context_t* const parsing_context_p){
 
     node_t* var = &TOKENS[IDX];
 
-    ASSERT_SYNTAX(isVarInTable(var->full_value.value.var_name, VARS), "expected initialization of var before usage")
+    ASSERT_SYNTAX(isVarInTable(var->full_value.value.name, VARS), "expected initialization of var before usage")
     IDX++;
 
     ASSERT_LANG_TOKEN(EQUAL_CODE, "expected = before new value of var")
@@ -242,7 +242,7 @@ node_t* getVarEqual(parsing_context_t* const parsing_context_p){
     printf(YELLOW_COLOR "Detected new val of var on %d str %d idx\n" DEFAULT_COLOR, 
         START_POS.str, START_POS.symbol);
 
-    return createLangOpNode(NEW_VAR_VAL, START_POS, var, expr);
+    return createOpNode(EQUAL_CODE, START_POS, var, expr);
 }
 
 node_t* getOutput(parsing_context_t* const parsing_context_p){
@@ -251,7 +251,7 @@ node_t* getOutput(parsing_context_t* const parsing_context_p){
 
     int start_idx = IDX;
 
-    if(! (TYPE == LANG_OP_NODE && LANG_CODE == OUTPUT_CODE)){
+    if(! (TYPE == OPERATOR_NODE && OP_CODE == OUTPUT_CODE)){
 
         return NULL;
     }
@@ -265,7 +265,7 @@ node_t* getOutput(parsing_context_t* const parsing_context_p){
     printf(YELLOW_COLOR "Detected output on %d str %d idx\n" DEFAULT_COLOR, 
         START_POS.str, START_POS.symbol);
 
-    return createLangOpNode(OUTPUT_CODE, START_POS, expr, NULL);
+    return createOpNode(OUTPUT_CODE, START_POS, expr, NULL);
 }
 
 node_t* getExpression(parsing_context_t* const parsing_context_p){
@@ -282,7 +282,7 @@ node_t* getExpression(parsing_context_t* const parsing_context_p){
 
     node_t* right_part = NULL;
 
-    while(TYPE == MATH_OP_NODE && (MATH_CODE == OP_ADD || MATH_CODE == OP_SUB) && IDX != TOK_NUM){
+    while(TYPE == OPERATOR_NODE && (OP_CODE == ADD_CODE || OP_CODE == SUB_CODE) && IDX != TOK_NUM){
 
         printf(YELLOW_COLOR "Detect AddSub in %d str %d idx\n" DEFAULT_COLOR, POS.str, POS.symbol);
 
@@ -298,13 +298,13 @@ node_t* getExpression(parsing_context_t* const parsing_context_p){
 
         right_part = getMulDiv(parsing_context_p);
 
-        if(MATH_CODE == OP_ADD){
+        if(OP_CODE == ADD_CODE){
 
-            left_part  = createMathOpNode(OP_ADD, POS, left_part, right_part);
+            left_part  = createOpNode(ADD_CODE, POS, left_part, right_part);
 
         }else{
             
-            left_part  = createMathOpNode(OP_SUB, POS, left_part, right_part);
+            left_part  = createOpNode(SUB_CODE, POS, left_part, right_part);
         }
     }
 
@@ -327,7 +327,7 @@ node_t* getMulDiv(parsing_context_t* const parsing_context_p){
 
     printf("Try to detect MulDiv in %d str %d symbol\n", POS.str, POS.symbol);
 
-    while(TYPE == MATH_OP_NODE && (MATH_CODE == OP_MUL || MATH_CODE == OP_DIV) && IDX != TOK_NUM){
+    while(TYPE == OPERATOR_NODE && (OP_CODE == MUL_CODE || OP_CODE == DIV_CODE) && IDX != TOK_NUM){
 
         printf(YELLOW_COLOR "Detected MulDiv on %d str %d idx\n" DEFAULT_COLOR, 
             POS.str, POS.symbol);
@@ -344,13 +344,13 @@ node_t* getMulDiv(parsing_context_t* const parsing_context_p){
 
         right_part = getParenthesis(parsing_context_p);
 
-        if(MATH_CODE == OP_MUL){
+        if(OP_CODE == MUL_CODE){
             
-            left_part = createMathOpNode(OP_MUL, POS, left_part, right_part);
+            left_part = createOpNode(MUL_CODE, POS, left_part, right_part);
 
         }else{
 
-            left_part = createMathOpNode(OP_DIV, POS, left_part, right_part);
+            left_part = createOpNode(DIV_CODE, POS, left_part, right_part);
         }
     }
 
@@ -366,7 +366,7 @@ node_t* getParenthesis(parsing_context_t* const parsing_context_p){
 
     int start_idx = IDX;
 
-    if(TYPE == LANG_OP_NODE && LANG_CODE == L_P_ROUND_CODE){
+    if(TYPE == OPERATOR_NODE && OP_CODE == L_P_ROUND_CODE){
 
         printf(YELLOW_COLOR "Detected ( in %d str %d idx\n" DEFAULT_COLOR, 
             POS.str, POS.symbol);
@@ -451,7 +451,7 @@ node_t* getVar(parsing_context_t* const parsing_context_p){
 
     if(TYPE == VARIABLE_NODE){
 
-        const char* const name = TOKENS[IDX].full_value.value.var_name;
+        const char* const name = TOKENS[IDX].full_value.value.name;
         ASSERT_SYNTAX(isVarInTable(name, VARS), "expected initialization of var before usage")
 
         printf(YELLOW_COLOR "Detected var on %d str %d idx\n" DEFAULT_COLOR, 
@@ -469,7 +469,7 @@ node_t* getInput(parsing_context_t* const parsing_context_p){
     assert(parsing_context_p);
     RET_NULL_IF_END
 
-    if((TYPE== LANG_OP_NODE) && (LANG_CODE = INPUT_CODE)){
+    if((TYPE== OPERATOR_NODE) && (OP_CODE = INPUT_CODE)){
 
         printf(YELLOW_COLOR "Detected input on %d str %d idx\n" DEFAULT_COLOR, 
             POS.str, POS.symbol);
@@ -485,10 +485,10 @@ node_t* checkOnEOL(parsing_context_t* const parsing_context_p, node_t* val){
 
     assert(parsing_context_p);
 
-    if(! (TYPE == LANG_OP_NODE && LANG_CODE == EOL_CODE)){
+    if(! (TYPE == OPERATOR_NODE && OP_CODE == EOL_CODE)){
 
         printf(RED_COLOR "SYNTAX ERROR: expected end of command %s in %d str %d symbol\n" DEFAULT_COLOR, 
-            LANG_OPS[EOL_CODE], POS.str, POS.symbol);
+            OPERATORS[EOL_CODE].txt_form, POS.str, POS.symbol);
 
         printSyntaxError(TXT, POS);
 
@@ -533,12 +533,33 @@ bool addVarInTable(const char* const name, char* const vars_array){
     return false;
 }
 
+void printNamesTable(const char* const names_array, FILE* const out_file){
+
+    assert(names_array);
+    assert(out_file);
+
+    fprintf(out_file, "Table of var names:\n");
+
+    for(int i = 0; i < MAX_NUM_OF_VARS; i++){
+
+        if(names_array[i * MAX_LEN_OF_VAR_NAME] == '\0'){
+
+            fprintf(out_file, "------------------------\n");
+            return;
+            
+        }else{
+
+            fprintf(out_file, "%d | %s\n", i, names_array + i * MAX_LEN_OF_VAR_NAME);
+        }
+    }
+}
+
 #undef TOKENS
 #undef TOK_NUM
 #undef IDX
 
 #undef POS
 #undef TYPE
-#undef LANG_CODE
+#undef OP_CODE
 #undef MATH_CODE
 #undef START_POS

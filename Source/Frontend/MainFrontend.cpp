@@ -12,12 +12,17 @@ int main(const int argc, const char* * argv){
 
     tokens_array_t tokens_array = splitOnTokens(txt);
 
-    if(tokens_array.num_of_tokens <= 0){
+    if(tokens_array.num_of_tokens <= 0 || tokens_array.first_token_p == NULL){
 
+        printf("Incorrect tokenization\n");
         return errno;
     }
 
+    printf("1\n");
+
     visListOfTokens(tokens_array);
+
+    printf("2\n");
 
     node_t* result = getG(tokens_array, txt);
 

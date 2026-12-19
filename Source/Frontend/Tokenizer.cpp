@@ -41,28 +41,26 @@ tokens_array_t splitOnTokens(const char* const txt){
         
         skipCommentsAndSpaces(tok_context_p);
 
-        ON_DEBUG_CONSOLE(printf("Tokenization str: %d, idx: %d now txt: <%s>\n", POS.str, POS.symbol, TXT + TXT_IDX);)
+        ON_DEBUG_CONSOLE(printf("Tokenization str: %d, idx: %d now txt: \n<%s>\n", POS.str, POS.symbol, TXT + TXT_IDX);)
 
-        if      (tryToParseLangOp     (tok_context_p) == RET_CORRECT){
-            ON_DEBUG_CONSOLE(printf("Parse lang operator in %d str %d symbol\n", POS.str, POS.symbol);)
-
-        }else if(tryToParseMathOp     (tok_context_p) == RET_CORRECT){
-            ON_DEBUG_CONSOLE(printf("Parse math operator in %d str %d symbol\n", POS.str, POS.symbol);)
+        if      (tryToParseOperator   (tok_context_p) == RET_CORRECT){
+            ON_DEBUG_CONSOLE(printf("Tokenization operator in %d str %d symbol\n", POS.str, POS.symbol);)
 
         }else if(tryToParseNum        (tok_context_p) == RET_CORRECT){
-            ON_DEBUG_CONSOLE(printf("Parse number in %d str %d symbol\n", POS.str, POS.symbol);)
+            ON_DEBUG_CONSOLE(printf("Tokenization number in %d str %d symbol\n", POS.str, POS.symbol);)
 
         }else if(tryToParseVar        (tok_context_p) == RET_CORRECT){
-            ON_DEBUG_CONSOLE(printf("Parse variable in %d str %d symbol\n", POS.str, POS.symbol);)
+            ON_DEBUG_CONSOLE(printf("Tokenization variable in %d str %d symbol\n", POS.str, POS.symbol);)
 
         }else if(TXT[TXT_IDX] == '\0'){
-            ON_DEBUG_CONSOLE(printf("Parse end of file in %d str, %d symbol, end of parsing\n", POS.str, POS.symbol);)
+            ON_DEBUG_CONSOLE(printf(YELLOW_COLOR "Tokenization end of file in %d str, %d symbol, end of tokenization\n" DEFAULT_COLOR, 
+                POS.str, POS.symbol);)
             tokens_array_t tok_array = {.first_token_p = TOK_ARRAY, .num_of_tokens = TOK_IDX};
             return tok_array;
 
         }else{
 
-            printf(RED_COLOR "SYNTAX ERROR: expected end of file in %d str in %d symbol\n" DEFAULT_COLOR, POS.str, POS.symbol);
+            printf(RED_COLOR "SYNTAX ERROR: can't create correct token in %d str in %d symbol\n" DEFAULT_COLOR, POS.str, POS.symbol);
             printSyntaxError(TXT, POS);
             free(tokens_array);
             tokens_array_t tok_array = {.first_token_p = NULL, .num_of_tokens = 0};
@@ -168,44 +166,23 @@ void skipLongComment(tokenization_context_t* const tok_context_p){
     }
 }
 
-bool tryToParseLangOp(tokenization_context_t* const tok_context_p){
+bool tryToParseOperator(tokenization_context_t* const tok_context_p){
 
     assert(tok_context_p);
 
-    for(int i = 0; i < (int) (sizeof(LANG_OPS) / sizeof(LANG_OPS[0])); i++){
+    for(int i = 0; i < (int) (sizeof(OPERATORS) / sizeof(OPERATORS[0])); i++){
 
-        if(strncmp(TXT + (TXT_IDX), LANG_OPS[i], strnlen(LANG_OPS[i], MAX_LEN_OF_OP_NAME)) == 0){
+        if(OPERATORS[i].is_need_to_parse && (strncmp(TXT + TXT_IDX, OPERATORS[i].txt_form, OPERATORS[i].len - 1) == 0)){
 
-                node_value_union_t value = {.lang_op_code = (lang_op_codes) i};
-                TOK_ARRAY[TOK_IDX].full_value = {.node_type = LANG_OP_NODE, .value = value};
-                TOK_ARRAY[TOK_IDX].position   = POS;    
-                NODE_INIT
-
-                TXT_IDX    += (int) strnlen(LANG_OPS[i], MAX_LEN_OF_OP_NAME);   //TODO delete strnlen
-                POS.symbol += (int) strnlen(LANG_OPS[i], MAX_LEN_OF_OP_NAME);
-                
-                return true;
-        }
-    }
-
-    return false;
-}
-
-bool tryToParseMathOp(tokenization_context_t* const tok_context_p){
-
-    assert(tok_context_p);
-
-    for(int i = 0; i < (int) (sizeof(MATH_OPS) / sizeof(MATH_OPS[0])); i++){
-
-        if(strncmp(TXT + TXT_IDX, MATH_OPS[i].txt_form, strnlen(MATH_OPS[i].txt_form, MAX_LEN_OF_OP_NAME)) == 0){
-
-                node_value_union_t value = {.math_op_code = (math_op_codes) i};
-                TOK_ARRAY[TOK_IDX].full_value = {.node_type = MATH_OP_NODE, .value = value};
+                node_value_union_t value = {.operator_code = (operator_codes) OPERATORS[i].code};
+                TOK_ARRAY[TOK_IDX].full_value = {.node_type = OPERATOR_NODE, .value = value};
                 TOK_ARRAY[TOK_IDX].position   = POS;  
                 NODE_INIT
 
-                TXT_IDX += (int) strnlen(LANG_OPS[i], MAX_LEN_OF_OP_NAME);
-                POS.symbol += (int) strnlen(LANG_OPS[i], MAX_LEN_OF_OP_NAME);
+                TXT_IDX    += (OPERATORS[i].len - 1);
+                POS.symbol += (OPERATORS[i].len - 1);
+
+                printf(YELLOW_COLOR "Parse %s, len: %d \n" DEFAULT_COLOR, OPERATORS[i].txt_form, OPERATORS[i].len);
                 
                 return true;
         }
@@ -248,7 +225,7 @@ bool tryToParseVar(tokenization_context_t* const tok_context_p){
 
     name_of_var[i] = '\0';
 
-    node_value_union_t value = {.var_name = strdup(name_of_var)}; //TODO strdup??
+    node_value_union_t value = {.name = strdup(name_of_var)};
     TOK_ARRAY[TOK_IDX].full_value = {.node_type = VARIABLE_NODE, .value = value};
     TOK_ARRAY[TOK_IDX].position   = start_pos;  
     NODE_INIT
@@ -265,7 +242,7 @@ bool tryToParseNum(tokenization_context_t* const tok_context_p){
 
     if(sscanf(TXT + TXT_IDX, "%lg", &num_value) == 1){
 
-        node_value_union_t value = {.const_value = num_value}; //TODO strdup??
+        node_value_union_t value      = {.const_value = num_value};
         TOK_ARRAY[TOK_IDX].full_value = {.node_type = CONST_NODE, .value = value};
         TOK_ARRAY[TOK_IDX].position   = POS; 
         NODE_INIT
@@ -296,16 +273,12 @@ void printSyntaxError(const char* const str, position_t position){
     int idx = 0;
     int num_of_str = 1;
 
-    // printf("%d\n%s", position.str, str);
-
     while(str[idx] != '\0' && num_of_str < position.str){
 
         if(str[idx] == '\n'){
 
             num_of_str++;
             idx ++;
-
-            // printf("<%s>, %d, %d\n", str + idx, idx, num_of_str);
 
         }else{
 
@@ -314,8 +287,6 @@ void printSyntaxError(const char* const str, position_t position){
     }
 
     putchar('\n');
-
-    // printf("%d, %s\n", idx, str + idx);
 
     while(str[idx] != '\r' && str[idx] != '\0'){
 

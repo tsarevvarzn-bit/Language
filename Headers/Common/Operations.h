@@ -5,46 +5,37 @@
 
 #include "Common.h"
 
-// const double EXP_CONST = 2.718;
 const int MAX_LEN_OF_OP_NAME = 100;
 
-enum math_op_codes{
+enum operator_codes{
 
-    OP_ADD    ,
-    OP_SUB    ,
-    OP_MUL    ,
-    OP_DIV    ,
-
-    // SIN    ,
-    // COS    ,
-    // TG     ,
-    // CTG    ,
-
-    // ARC_SIN,
-    // ARC_COS,
-    // ARC_TG ,
-    // ARC_CTG,
-
-    // SINH   ,
-    // COSH   ,
-    // TANH   ,
-    // CTANH  ,
-
-    // POW    ,
-    // LN     ,
-    // LOGTHM ,
-    // EXP
+    ADD_CODE         = 0,
+    SUB_CODE         = 1,
+    MUL_CODE         = 2,
+    DIV_CODE         = 3,
+    VAR_INIT_CODE    = 5,
+    IF_CODE          = 6,
+    L_P_CURLY_CODE   = 7,
+    R_P_CURLY_CODE   = 8,
+    INPUT_CODE       = 9,
+    OUTPUT_CODE      = 10,
+    L_P_ROUND_CODE   = 11,
+    R_P_ROUND_CODE   = 12,
+    EQUAL_CODE       = 13,
+    EOL_CODE         = 14,
+    OP_CONNECT_CODE  = 15,
 };
 
 typedef double (*function_t)(double, double);
 
-struct math_op_t{
+struct operator_t{
 
-    const char*       txt_form     ;
-    unsigned char     num_of_args  ;
-    function_t        calc_func_p  ;
-    const char*       asm_txt_code ;
-
+    const char*       txt_form        ;
+    const int         len             ;
+    int               code            ;
+    bool              is_need_to_parse;
+    bool              is_math         ;
+    function_t        calc_func_p     ;
 };
 
 double calcAdd(double left_arg, double right_arg);
@@ -52,87 +43,27 @@ double calcSub(double left_arg, double right_arg);
 double calcMul(double left_arg, double right_arg);
 double calcDiv(double left_arg, double right_arg);
 
-// double calcSin(double left_arg, double right_arg);
-// double calcCos(double left_arg, double right_arg);
-// double calcTg (double left_arg, double right_arg);
-// double calcCtg(double left_arg, double right_arg);
 
-// double calcArcsin(double left_arg, double right_arg);
-// double calcArccos(double left_arg, double right_arg);
-// double calcArctg (double left_arg, double right_arg);
-// double calcArcctg(double left_arg, double right_arg);
+const operator_t OPERATORS[] = {
 
-// double calcSh (double left_arg, double right_arg);
-// double calcCh (double left_arg, double right_arg);
-// double calcTh (double left_arg, double right_arg);
-// double calcCth(double left_arg, double right_arg);
+    {.txt_form = "+"                , .len = sizeof("+")            , .code = ADD_CODE          , .is_need_to_parse = 1, .is_math = 1, .calc_func_p = calcAdd},
+    {.txt_form = "-"                , .len = sizeof("-")            , .code = SUB_CODE          , .is_need_to_parse = 1, .is_math = 1, .calc_func_p = calcSub},
+    {.txt_form = "*"                , .len = sizeof("*")            , .code = MUL_CODE          , .is_need_to_parse = 1, .is_math = 1, .calc_func_p = calcMul},
+    {.txt_form = "/"                , .len = sizeof("/")            , .code = ADD_CODE          , .is_need_to_parse = 1, .is_math = 1, .calc_func_p = calcDiv},
 
-// double calcPow(double left_arg, double right_arg);
-// double calcLn (double left_arg, double right_arg);
-// double calcLog(double left_arg, double right_arg);
-// double calcExp(double left_arg, double right_arg);
-
-
-const math_op_t MATH_OPS[] = {
-
-    {.txt_form = "+"     , .num_of_args = 2, .calc_func_p = calcAdd   , .asm_txt_code = "ADD"},
-    {.txt_form = "-"     , .num_of_args = 2, .calc_func_p = calcSub   , .asm_txt_code = "SUB"},
-    {.txt_form = "*"     , .num_of_args = 2, .calc_func_p = calcMul   , .asm_txt_code = "MUL"},
-    {.txt_form = "/"     , .num_of_args = 2, .calc_func_p = calcDiv   , .asm_txt_code = "DIV"},
-
-    // {.txt_form = "sin"   , .num_of_args = 1, .calc_func_p = calcSin   , .math_priority = 0},
-    // {.txt_form = "cos"   , .num_of_args = 1, .calc_func_p = calcCos   , .math_priority = 0},
-    // {.txt_form = "tg"    , .num_of_args = 1, .calc_func_p = calcTg    , .math_priority = 0},
-    // {.txt_form = "ctg"   , .num_of_args = 1, .calc_func_p = calcCtg   , .math_priority = 0},
-
-    // {.txt_form = "arcsin", .num_of_args = 1, .calc_func_p = calcArcsin, .math_priority = 0},
-    // {.txt_form = "arccos", .num_of_args = 1, .calc_func_p = calcArccos, .math_priority = 0},
-    // {.txt_form = "arctg" , .num_of_args = 1, .calc_func_p = calcArctg , .math_priority = 0},
-    // {.txt_form = "arcctg", .num_of_args = 1, .calc_func_p = calcArcctg, .math_priority = 0},
-
-    // {.txt_form = "sh"    , .num_of_args = 1, .calc_func_p = calcSh    , .math_priority = 0},
-    // {.txt_form = "ch"    , .num_of_args = 1, .calc_func_p = calcCh    , .math_priority = 0},
-    // {.txt_form = "th"    , .num_of_args = 1, .calc_func_p = calcTh    , .math_priority = 0},
-    // {.txt_form = "cth"   , .num_of_args = 1, .calc_func_p = calcCth   , .math_priority = 0},
-
-    // {.txt_form = "^"     , .num_of_args = 2, .calc_func_p = calcPow   , .math_priority = 0},
-    // {.txt_form = "ln"    , .num_of_args = 1, .calc_func_p = calcLn    , .math_priority = 0},
-    // {.txt_form = "log"   , .num_of_args = 2, .calc_func_p = calcLog   , .math_priority = 0},
-    // {.txt_form = "exp"   , .num_of_args = 1, .calc_func_p = calcExp   , .math_priority = 0}
+    
+    {.txt_form = "signal"           , .len = sizeof("signal")       , .code = VAR_INIT_CODE     , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = "prozvonit"        , .len = sizeof("prozvonit")    , .code = IF_CODE           , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = "{"                , .len = sizeof("{")            , .code = L_P_CURLY_CODE    , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = "}"                , .len = sizeof("}")            , .code = R_P_CURLY_CODE    , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = "izmerit"          , .len = sizeof("izmerit")      , .code = INPUT_CODE        , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = "vivesti"          , .len = sizeof("vivesti")      , .code = OUTPUT_CODE       , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = "("                , .len = sizeof("(")            , .code = L_P_ROUND_CODE    , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = ")"                , .len = sizeof(")")            , .code = R_P_ROUND_CODE    , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = "="                , .len = sizeof("=")            , .code = EQUAL_CODE        , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = ";"                , .len = sizeof(";")            , .code = EOL_CODE          , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = "OP_CONNECT"       , .len = sizeof("OP_CONNECT")   , .code = OP_CONNECT_CODE   , .is_need_to_parse = 0, .is_math = 0, .calc_func_p = NULL   },
 };
 
-//Номера, которые хранятся в ноде
-enum lang_op_codes{
-
-    L_P_ROUND_CODE   = 0,
-    R_P_ROUND_CODE   = 1,
-    EQUAL_CODE       = 2,
-    EOL_CODE         = 3,
-    OP_CONNECT_CODE  = 4,
-    VAR_INIT_CODE    = 5,
-    IF_CODE          = 6,
-    L_P_CURLY_CODE   = 7,
-    R_P_CURLY_CODE   = 8,
-    INPUT_CODE       = 9,
-    OUTPUT_CODE      = 10,
-    NEW_VAR_VAL      = 11
-};
-
-//Соответствующие обозначения в языке или фиктивные
-const char* const LANG_OPS[] = {
-
-    "(",
-    ")",
-    "=",
-    ";",
-    "OP_CONNECT",  // Фиктивное
-    "signal",
-    "prozvonit",
-    "{",
-    "}",
-    "izmerit",
-    "vivesti_na_oscilograph",
-    "="            // Фиктивное
-};
 
 #endif

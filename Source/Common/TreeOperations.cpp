@@ -40,21 +40,14 @@ node_t* createConstNode(double value,  position_t pos, node_t* left_p, node_t* r
 
 node_t* createVarNode(const char* const value,  position_t pos, node_t* left_p, node_t* right_p){
 
-    node_full_value_t full_node_value = {.node_type = VARIABLE_NODE, .value = { .var_name  = strdup(value)}};
+    node_full_value_t full_node_value = {.node_type = VARIABLE_NODE, .value = { .name  = strdup(value)}};
 
     return createNode(full_node_value, pos, left_p, right_p);
 }
 
-node_t* createMathOpNode(math_op_codes value,  position_t pos, node_t* left_p, node_t* right_p){
+node_t* createOpNode(operator_codes value,  position_t pos, node_t* left_p, node_t* right_p){
 
-    node_full_value_t full_node_value = {.node_type = MATH_OP_NODE, .value = { .math_op_code = value}};
-
-    return createNode(full_node_value, pos, left_p, right_p);
-}
-
-node_t* createLangOpNode(lang_op_codes value,  position_t pos, node_t* left_p, node_t* right_p){
-
-    node_full_value_t full_node_value = {.node_type = LANG_OP_NODE, .value = { .lang_op_code = value}};
+    node_full_value_t full_node_value = {.node_type = OPERATOR_NODE, .value = { .operator_code = value}};
 
     return createNode(full_node_value, pos, left_p, right_p);
 }

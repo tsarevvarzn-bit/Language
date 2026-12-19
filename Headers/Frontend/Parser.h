@@ -38,4 +38,6 @@ node_t* checkOnEOL          (parsing_context_t* const parsing_context_p, node_t*
 bool isVarInTable           (const char* const name, const char* const vars_array);
 bool addVarInTable          (const char* const name,       char* const vars_array);
 
+void printNamesTable        (const char* const names_array, FILE* const out_file);
+
 #endif

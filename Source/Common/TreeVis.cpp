@@ -180,17 +180,13 @@ const char* getNodeColor(const node_t* const root_p){
 
             return CONST_NODE_COLOR;
 
-        case MATH_OP_NODE:
+        case OPERATOR_NODE:
 
             return MATH_OP_NODE_COLOR;
 
         case VARIABLE_NODE:
 
             return VARIABLE_NODE_COLOR;
-
-        case LANG_OP_NODE:
-
-            return LANG_OP_NODE_COLOR;
 
         default:
 

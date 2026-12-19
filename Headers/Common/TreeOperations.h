@@ -9,8 +9,7 @@ node_t* createNode     (node_full_value_t full_value, position_t pos, node_t* le
 
 node_t* createConstNode (double            value, position_t pos, node_t* left_p, node_t* right_p);
 node_t* createVarNode   (const char* const value, position_t pos, node_t* left_p, node_t* right_p);
-node_t* createMathOpNode(math_op_codes     value, position_t pos, node_t* left_p, node_t* right_p);
-node_t* createLangOpNode(lang_op_codes     value, position_t pos, node_t* left_p, node_t* right_p);
+node_t* createOpNode    (operator_codes    value, position_t pos, node_t* left_p, node_t* right_p);
 node_t* createSheet     (node_t* const parent_p, branch_codes branch_code, node_full_value_t full_value, position_t pos);
 
 return_codes deleteNode       (node_t* const node_p);

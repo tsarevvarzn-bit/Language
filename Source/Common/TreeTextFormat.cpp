@@ -274,17 +274,17 @@
 
 //     full_value_p->node_type = MATH_OP_NODE;
 
-//     for(size_t i = 0; i < (sizeof(MATH_OPS)/sizeof(math_op_t)); i++){
+//     for(size_t i = 0; i < (sizeof(OPERATORS)/sizeof(math_op_t)); i++){
 
-//         if(strncmp(tree_text + *symbol_idx_p, MATH_OPS[i].txt_form, strlen(MATH_OPS[i].txt_form)) == 0){
+//         if(strncmp(tree_text + *symbol_idx_p, OPERATORS[i].txt_form, strlen(OPERATORS[i].txt_form)) == 0){
 
 //             full_value_p->value.math_op_code = (math_op_codes) i;
 
-//             ON_DEBUG_CONSOLE( printf("Detected operation %s\n", MATH_OPS[i].txt_form); )
+//             ON_DEBUG_CONSOLE( printf("Detected operation %s\n", OPERATORS[i].txt_form); )
 
 //             break;
 
-//         }else if(i == sizeof(MATH_OPS) - 1){
+//         }else if(i == sizeof(OPERATORS) - 1){
 
 //             ON_DEBUG_CONSOLE( printf(RED_COLOR "ERROR: incorrect data in file of tree, in %llu idx incorrect name of operation\n" DEFAULT_COLOR, *symbol_idx_p); )
 
@@ -306,14 +306,9 @@ void printValueOfNode(FILE* const out_file_p, const node_full_value_t node_full_
             fprintf(out_file_p, "%lg", node_full_value.value.const_value);
             break;
 
-        case MATH_OP_NODE:
+        case OPERATOR_NODE:
 
-            printMathOp(out_file_p, node_full_value);
-            break;
-
-        case LANG_OP_NODE:
-
-            printLangOp(out_file_p, node_full_value);
+            printOperator(out_file_p, node_full_value);
             break;
 
         case VARIABLE_NODE:
@@ -327,22 +322,22 @@ void printValueOfNode(FILE* const out_file_p, const node_full_value_t node_full_
     }
 }
 
-void printMathOp(FILE* const out_file_p, const node_full_value_t node_full_value){
+void printOperator(FILE* const out_file_p, const node_full_value_t node_full_value){
 
     assert(out_file_p);
-    assert(node_full_value.node_type == MATH_OP_NODE);
+    assert(node_full_value.node_type == OPERATOR_NODE);
 
-    fprintf(out_file_p, "%s", MATH_OPS[node_full_value.value.math_op_code].txt_form);
+    for(int i = 0; i < (int) (sizeof(OPERATORS) / sizeof(OPERATORS[0])); i++){
 
-}
+        if(OPERATORS[i].code == node_full_value.value.operator_code){
+            
+            fprintf(out_file_p, "%s", OPERATORS[i].txt_form);
+            return;
+        }
+    }
 
-void printLangOp(FILE* const out_file_p, const node_full_value_t node_full_value){
-
-    assert(out_file_p);
-    assert(node_full_value.node_type == LANG_OP_NODE);
-
-    fprintf(out_file_p, "%s", LANG_OPS[node_full_value.value.lang_op_code]);
-
+    printf(RED_COLOR "ERROR: printOperator() can't find operator with %d code\n" DEFAULT_COLOR,
+        node_full_value.value.operator_code);
 }
 
 void printVar(FILE* const out_file_p, const node_full_value_t node_full_value){
@@ -350,7 +345,7 @@ void printVar(FILE* const out_file_p, const node_full_value_t node_full_value){
     assert(out_file_p);
     assert(node_full_value.node_type == VARIABLE_NODE);
 
-    fprintf(out_file_p, "%s", node_full_value.value.var_name);
+    fprintf(out_file_p, "%s", node_full_value.value.name);
 }
 
 void printNodeType(FILE* const out_file_p, const node_full_value_t node_full_value){
@@ -364,19 +359,14 @@ void printNodeType(FILE* const out_file_p, const node_full_value_t node_full_val
             fprintf(out_file_p, "CONST");
             break;
 
-        case MATH_OP_NODE:
+        case OPERATOR_NODE:
 
-            fprintf(out_file_p, "MATH_OP");
+            fprintf(out_file_p, "OPERATOR");
             break;
 
         case VARIABLE_NODE:
 
             fprintf(out_file_p, "VARIABLE");
-            break;
-
-        case LANG_OP_NODE:
-
-            fprintf(out_file_p, "LANG_OP");
             break;
 
         default:

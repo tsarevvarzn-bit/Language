@@ -2,6 +2,8 @@
 
 void visListOfTokens(const tokens_array_t tok_array){
 
+    assert(tok_array.first_token_p);
+
     FILE* out_dot_file_p = fopen(NAME_OF_DOT_DATA_FILE, "w");
 
     if(out_dot_file_p == NULL){
@@ -46,7 +48,7 @@ void addListToVisualization(const tokens_array_t tok_array, FILE* const out_file
 
     for(int i = 0; i < tok_array.num_of_tokens; i++){
 
-        addTokenToVisualization(&tok_array.first_token_p[i], out_file_p);
+        addTokenToVisualization(&(tok_array.first_token_p[i]), out_file_p);
 
         if(tok_array.num_of_tokens - i > 1){
 
@@ -71,13 +73,13 @@ void addTokenToVisualization(node_t* const node_p, FILE* const out_file_p){
     node_p, node_p->position.str, node_p->position.symbol);
 
     printNodeType(out_file_p, node_p->full_value);
-
+    
     fprintf(out_file_p,
     "|\n               value = \\<"
     );
 
-    if(node_p->full_value.node_type == LANG_OP_NODE && 
-      (node_p->full_value.value.lang_op_code == L_P_CURLY_CODE || node_p->full_value.value.lang_op_code == R_P_CURLY_CODE)){
+    if(node_p->full_value.node_type == OPERATOR_NODE && 
+      (node_p->full_value.value.operator_code == L_P_CURLY_CODE || node_p->full_value.value.operator_code == R_P_CURLY_CODE)){
 
         fprintf(out_file_p, "\\");
     }
