@@ -71,8 +71,8 @@ const operator_t OPERATORS[] = {
     {.txt_form = "OP_CONNECT"       , .len = sizeof("OP_CONNECT")   , .ast_form = "OP"  , .code = OP_CONNECT_CODE   , .is_need_to_parse = 0, .is_math = 0, .calc_func_p = NULL   },
 
     {.txt_form = "spaiat"           , .len = sizeof("spaiat")       , .ast_form = "DEF" , .code = FUNC_DEF_CODE     , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
-    {.txt_form = "vkluchit"         , .len = sizeof("vkluchit")     , .ast_form = "CALL", .code = FUNC_CALL_CODE    , .is_need_to_parse = 0, .is_math = 0, .calc_func_p = NULL   },
-    {.txt_form = "vikluchit"        , .len = sizeof("vikluchit")    , .ast_form = "RET" , .code = FUNC_RET_CODE     , .is_need_to_parse = 0, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = "vkluchit"         , .len = sizeof("vkluchit")     , .ast_form = "CALL", .code = FUNC_CALL_CODE    , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = "vikluchit"        , .len = sizeof("vikluchit")    , .ast_form = "RET" , .code = FUNC_RET_CODE     , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
 };
 
 

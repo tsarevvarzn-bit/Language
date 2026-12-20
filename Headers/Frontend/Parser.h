@@ -24,23 +24,26 @@ node_t* getFunction         (parsing_context_t* const parsing_context_p);
 
 node_t* getCommands         (parsing_context_t* const parsing_context_p);
 node_t* getCommand          (parsing_context_t* const parsing_context_p);
+
 node_t* getInit             (parsing_context_t* const parsing_context_p);
 node_t* getIf               (parsing_context_t* const parsing_context_p);
 node_t* getVarEqual         (parsing_context_t* const parsing_context_p);
 node_t* getOutput           (parsing_context_t* const parsing_context_p);
+node_t* getRet              (parsing_context_t* const parsing_context_p);
 
 node_t* getExpression       (parsing_context_t* const parsing_context_p);
 node_t* getMulDiv           (parsing_context_t* const parsing_context_p);
 node_t* getParenthesis      (parsing_context_t* const parsing_context_p);
 
-node_t* getNumberOrVarOrIn  (parsing_context_t* const parsing_context_p);
+node_t* getNumVarInCAll     (parsing_context_t* const parsing_context_p);
 node_t* getNumber           (parsing_context_t* const parsing_context_p);
 node_t* getVar              (parsing_context_t* const parsing_context_p);
 node_t* getInput            (parsing_context_t* const parsing_context_p);
+node_t* getCall             (parsing_context_t* const parsing_context_p);
 
 node_t* checkOnEOL          (parsing_context_t* const parsing_context_p, node_t* val);
 
 bool varToIdx               (node_t * const node_p, const char* const vars_array);
-bool addVarInTable          (FILE* const out_file, const char* const name,       char* const vars_array, node_t* const node_p);
+bool addVarInTable          (FILE* const out_file, char* const vars_array, node_t* const node_p);
 
 #endif

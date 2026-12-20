@@ -1,7 +1,7 @@
 digraph {
 
     graph [
-        rankdir=LR,
+        rankdir=TB,
         nodesep=0.5,
         ranksep=0.8,
         bgcolor="#312d4b"
@@ -17,543 +17,195 @@ digraph {
         style = filled
         fillcolor = "yellow"
     ]
-    "000001C568766F80" [label= "{{
-               token_str = 1 |
-               token_symbol = 1 |
-               node type = OPERATOR|
-               value = \<DEF\>}}", fillcolor = "yellow"]
-
-   "000001C568766F80"->"000001C568766FB0"
-    "000001C568766FB0" [label= "{{
-               token_str = 1 |
-               token_symbol = 8 |
-               node type = VARIABLE|
-               value = \<[calc_fib]\>}}", fillcolor = "#4fb6b6"]
-
-   "000001C568766FB0"->"000001C568766FE0"
-    "000001C568766FE0" [label= "{{
-               token_str = 1 |
-               token_symbol = 16 |
-               node type = OPERATOR|
-               value = \<(\>}}", fillcolor = "yellow"]
-
-   "000001C568766FE0"->"000001C568767010"
-    "000001C568767010" [label= "{{
-               token_str = 1 |
-               token_symbol = 17 |
-               node type = OPERATOR|
-               value = \<INIT\>}}", fillcolor = "yellow"]
-
-   "000001C568767010"->"000001C568767040"
-    "000001C568767040" [label= "{{
-               token_str = 1 |
-               token_symbol = 24 |
-               node type = VARIABLE|
-               value = \<[n]\>}}", fillcolor = "#4fb6b6"]
-
-   "000001C568767040"->"000001C568767070"
-    "000001C568767070" [label= "{{
-               token_str = 1 |
-               token_symbol = 25 |
-               node type = OPERATOR|
-               value = \<)\>}}", fillcolor = "yellow"]
-
-   "000001C568767070"->"000001C5687670A0"
-    "000001C5687670A0" [label= "{{
-               token_str = 1 |
-               token_symbol = 26 |
-               node type = OPERATOR|
-               value = \<\{\>}}", fillcolor = "yellow"]
-
-   "000001C5687670A0"->"000001C5687670D0"
-    "000001C5687670D0" [label= "{{
-               token_str = 3 |
-               token_symbol = 5 |
-               node type = OPERATOR|
-               value = \<IF\>}}", fillcolor = "yellow"]
-
-   "000001C5687670D0"->"000001C568767100"
-    "000001C568767100" [label= "{{
-               token_str = 3 |
-               token_symbol = 14 |
-               node type = OPERATOR|
-               value = \<(\>}}", fillcolor = "yellow"]
-
-   "000001C568767100"->"000001C568767130"
-    "000001C568767130" [label= "{{
-               token_str = 3 |
-               token_symbol = 15 |
-               node type = VARIABLE|
-               value = \<[n]\>}}", fillcolor = "#4fb6b6"]
-
-   "000001C568767130"->"000001C568767160"
-    "000001C568767160" [label= "{{
-               token_str = 3 |
-               token_symbol = 17 |
-               node type = OPERATOR|
-               value = \<=\>}}", fillcolor = "yellow"]
-
-   "000001C568767160"->"000001C568767190"
-    "000001C568767190" [label= "{{
-               token_str = 3 |
-               token_symbol = 18 |
-               node type = OPERATOR|
-               value = \<=\>}}", fillcolor = "yellow"]
-
-   "000001C568767190"->"000001C5687671C0"
-    "000001C5687671C0" [label= "{{
-               token_str = 3 |
-               token_symbol = 20 |
-               node type = CONST|
-               value = \<0\>}}", fillcolor = "#40b940"]
-
-   "000001C5687671C0"->"000001C5687671F0"
-    "000001C5687671F0" [label= "{{
-               token_str = 3 |
-               token_symbol = 21 |
-               node type = OPERATOR|
-               value = \<)\>}}", fillcolor = "yellow"]
-
-   "000001C5687671F0"->"000001C568767220"
-    "000001C568767220" [label= "{{
-               token_str = 3 |
-               token_symbol = 22 |
-               node type = OPERATOR|
-               value = \<\{\>}}", fillcolor = "yellow"]
-
-   "000001C568767220"->"000001C568767250"
-    "000001C568767250" [label= "{{
-               token_str = 5 |
-               token_symbol = 9 |
-               node type = OPERATOR|
-               value = \<IF\>}}", fillcolor = "yellow"]
-
-   "000001C568767250"->"000001C568767280"
-    "000001C568767280" [label= "{{
-               token_str = 5 |
-               token_symbol = 18 |
-               node type = OPERATOR|
-               value = \<(\>}}", fillcolor = "yellow"]
-
-   "000001C568767280"->"000001C5687672B0"
-    "000001C5687672B0" [label= "{{
-               token_str = 5 |
-               token_symbol = 19 |
-               node type = VARIABLE|
-               value = \<[n]\>}}", fillcolor = "#4fb6b6"]
-
-   "000001C5687672B0"->"000001C5687672E0"
-    "000001C5687672E0" [label= "{{
-               token_str = 5 |
-               token_symbol = 21 |
-               node type = OPERATOR|
-               value = \<=\>}}", fillcolor = "yellow"]
-
-   "000001C5687672E0"->"000001C568767310"
-    "000001C568767310" [label= "{{
-               token_str = 5 |
-               token_symbol = 22 |
-               node type = OPERATOR|
-               value = \<=\>}}", fillcolor = "yellow"]
-
-   "000001C568767310"->"000001C568767340"
-    "000001C568767340" [label= "{{
-               token_str = 5 |
-               token_symbol = 24 |
-               node type = CONST|
-               value = \<1\>}}", fillcolor = "#40b940"]
-
-   "000001C568767340"->"000001C568767370"
-    "000001C568767370" [label= "{{
-               token_str = 5 |
-               token_symbol = 25 |
-               node type = OPERATOR|
-               value = \<)\>}}", fillcolor = "yellow"]
-
-   "000001C568767370"->"000001C5687673A0"
-    "000001C5687673A0" [label= "{{
-               token_str = 5 |
-               token_symbol = 26 |
-               node type = OPERATOR|
-               value = \<\{\>}}", fillcolor = "yellow"]
-
-   "000001C5687673A0"->"000001C5687673D0"
-    "000001C5687673D0" [label= "{{
-               token_str = 7 |
-               token_symbol = 13 |
-               node type = OPERATOR|
-               value = \<INIT\>}}", fillcolor = "yellow"]
-
-   "000001C5687673D0"->"000001C568767400"
-    "000001C568767400" [label= "{{
-               token_str = 7 |
-               token_symbol = 20 |
-               node type = VARIABLE|
-               value = \<[f_prev]\>}}", fillcolor = "#4fb6b6"]
-
-   "000001C568767400"->"000001C568767430"
-    "000001C568767430" [label= "{{
-               token_str = 7 |
-               token_symbol = 32 |
-               node type = OPERATOR|
-               value = \<=\>}}", fillcolor = "yellow"]
-
-   "000001C568767430"->"000001C568767460"
-    "000001C568767460" [label= "{{
-               token_str = 7 |
-               token_symbol = 34 |
-               node type = VARIABLE|
-               value = \<[calc_fib]\>}}", fillcolor = "#4fb6b6"]
-
-   "000001C568767460"->"000001C568767490"
-    "000001C568767490" [label= "{{
-               token_str = 7 |
-               token_symbol = 42 |
-               node type = OPERATOR|
-               value = \<(\>}}", fillcolor = "yellow"]
-
-   "000001C568767490"->"000001C5687674C0"
-    "000001C5687674C0" [label= "{{
-               token_str = 7 |
-               token_symbol = 43 |
-               node type = VARIABLE|
-               value = \<[n]\>}}", fillcolor = "#4fb6b6"]
-
-   "000001C5687674C0"->"000001C5687674F0"
-    "000001C5687674F0" [label= "{{
-               token_str = 7 |
-               token_symbol = 44 |
-               node type = OPERATOR|
-               value = \<-\>}}", fillcolor = "yellow"]
-
-   "000001C5687674F0"->"000001C568767520"
-    "000001C568767520" [label= "{{
-               token_str = 7 |
-               token_symbol = 45 |
-               node type = CONST|
-               value = \<1\>}}", fillcolor = "#40b940"]
-
-   "000001C568767520"->"000001C568767550"
-    "000001C568767550" [label= "{{
-               token_str = 7 |
-               token_symbol = 46 |
-               node type = OPERATOR|
-               value = \<)\>}}", fillcolor = "yellow"]
-
-   "000001C568767550"->"000001C568767580"
-    "000001C568767580" [label= "{{
-               token_str = 7 |
-               token_symbol = 47 |
-               node type = OPERATOR|
-               value = \<;\>}}", fillcolor = "yellow"]
-
-   "000001C568767580"->"000001C5687675B0"
-    "000001C5687675B0" [label= "{{
-               token_str = 8 |
-               token_symbol = 13 |
-               node type = OPERATOR|
-               value = \<INIT\>}}", fillcolor = "yellow"]
-
-   "000001C5687675B0"->"000001C5687675E0"
-    "000001C5687675E0" [label= "{{
-               token_str = 8 |
-               token_symbol = 20 |
-               node type = VARIABLE|
-               value = \<[f_prev_prev]\>}}", fillcolor = "#4fb6b6"]
-
-   "000001C5687675E0"->"000001C568767610"
-    "000001C568767610" [label= "{{
-               token_str = 8 |
-               token_symbol = 32 |
-               node type = OPERATOR|
-               value = \<=\>}}", fillcolor = "yellow"]
-
-   "000001C568767610"->"000001C568767640"
-    "000001C568767640" [label= "{{
-               token_str = 8 |
-               token_symbol = 34 |
-               node type = VARIABLE|
-               value = \<[calc_fib]\>}}", fillcolor = "#4fb6b6"]
-
-   "000001C568767640"->"000001C568767670"
-    "000001C568767670" [label= "{{
-               token_str = 8 |
-               token_symbol = 42 |
-               node type = OPERATOR|
-               value = \<(\>}}", fillcolor = "yellow"]
-
-   "000001C568767670"->"000001C5687676A0"
-    "000001C5687676A0" [label= "{{
-               token_str = 8 |
-               token_symbol = 43 |
-               node type = VARIABLE|
-               value = \<[n]\>}}", fillcolor = "#4fb6b6"]
-
-   "000001C5687676A0"->"000001C5687676D0"
-    "000001C5687676D0" [label= "{{
-               token_str = 8 |
-               token_symbol = 44 |
-               node type = OPERATOR|
-               value = \<-\>}}", fillcolor = "yellow"]
-
-   "000001C5687676D0"->"000001C568767700"
-    "000001C568767700" [label= "{{
-               token_str = 8 |
-               token_symbol = 45 |
-               node type = CONST|
-               value = \<2\>}}", fillcolor = "#40b940"]
-
-   "000001C568767700"->"000001C568767730"
-    "000001C568767730" [label= "{{
-               token_str = 8 |
-               token_symbol = 46 |
-               node type = OPERATOR|
-               value = \<)\>}}", fillcolor = "yellow"]
-
-   "000001C568767730"->"000001C568767760"
-    "000001C568767760" [label= "{{
-               token_str = 8 |
-               token_symbol = 47 |
-               node type = OPERATOR|
-               value = \<;\>}}", fillcolor = "yellow"]
-
-   "000001C568767760"->"000001C568767790"
-    "000001C568767790" [label= "{{
-               token_str = 10 |
-               token_symbol = 13 |
-               node type = VARIABLE|
-               value = \<[vikluchit]\>}}", fillcolor = "#4fb6b6"]
-
-   "000001C568767790"->"000001C5687677C0"
-    "000001C5687677C0" [label= "{{
-               token_str = 10 |
-               token_symbol = 23 |
-               node type = VARIABLE|
-               value = \<[f_prev]\>}}", fillcolor = "#4fb6b6"]
-
-   "000001C5687677C0"->"000001C5687677F0"
-    "000001C5687677F0" [label= "{{
-               token_str = 10 |
-               token_symbol = 30 |
-               node type = OPERATOR|
-               value = \<+\>}}", fillcolor = "yellow"]
-
-   "000001C5687677F0"->"000001C568767820"
-    "000001C568767820" [label= "{{
-               token_str = 10 |
-               token_symbol = 32 |
-               node type = VARIABLE|
-               value = \<[f_prev_prev]\>}}", fillcolor = "#4fb6b6"]
-
-   "000001C568767820"->"000001C568767850"
-    "000001C568767850" [label= "{{
-               token_str = 10 |
-               token_symbol = 43 |
-               node type = OPERATOR|
-               value = \<;\>}}", fillcolor = "yellow"]
-
-   "000001C568767850"->"000001C568767880"
-    "000001C568767880" [label= "{{
-               token_str = 11 |
-               token_symbol = 9 |
-               node type = OPERATOR|
-               value = \<\}\>}}", fillcolor = "yellow"]
-
-   "000001C568767880"->"000001C5687678B0"
-    "000001C5687678B0" [label= "{{
-               token_str = 13 |
-               token_symbol = 9 |
-               node type = VARIABLE|
-               value = \<[vikluchit]\>}}", fillcolor = "#4fb6b6"]
-
-   "000001C5687678B0"->"000001C5687678E0"
-    "000001C5687678E0" [label= "{{
-               token_str = 13 |
-               token_symbol = 19 |
-               node type = CONST|
-               value = \<1\>}}", fillcolor = "#40b940"]
-
-   "000001C5687678E0"->"000001C568767910"
-    "000001C568767910" [label= "{{
-               token_str = 13 |
-               token_symbol = 20 |
-               node type = OPERATOR|
-               value = \<;\>}}", fillcolor = "yellow"]
-
-   "000001C568767910"->"000001C568767940"
-    "000001C568767940" [label= "{{
-               token_str = 14 |
-               token_symbol = 5 |
-               node type = OPERATOR|
-               value = \<\}\>}}", fillcolor = "yellow"]
-
-   "000001C568767940"->"000001C568767970"
-    "000001C568767970" [label= "{{
-               token_str = 16 |
-               token_symbol = 5 |
-               node type = VARIABLE|
-               value = \<[vikluchit]\>}}", fillcolor = "#4fb6b6"]
-
-   "000001C568767970"->"000001C5687679A0"
-    "000001C5687679A0" [label= "{{
-               token_str = 16 |
-               token_symbol = 15 |
-               node type = CONST|
-               value = \<0\>}}", fillcolor = "#40b940"]
-
-   "000001C5687679A0"->"000001C5687679D0"
-    "000001C5687679D0" [label= "{{
-               token_str = 16 |
-               token_symbol = 16 |
-               node type = OPERATOR|
-               value = \<;\>}}", fillcolor = "yellow"]
-
-   "000001C5687679D0"->"000001C568767A00"
-    "000001C568767A00" [label= "{{
-               token_str = 17 |
-               token_symbol = 1 |
-               node type = OPERATOR|
-               value = \<\}\>}}", fillcolor = "yellow"]
-
-   "000001C568767A00"->"000001C568767A30"
-    "000001C568767A30" [label= "{{
-               token_str = 19 |
-               token_symbol = 1 |
-               node type = OPERATOR|
-               value = \<DEF\>}}", fillcolor = "yellow"]
-
-   "000001C568767A30"->"000001C568767A60"
-    "000001C568767A60" [label= "{{
-               token_str = 19 |
-               token_symbol = 8 |
-               node type = VARIABLE|
-               value = \<[main]\>}}", fillcolor = "#4fb6b6"]
-
-   "000001C568767A60"->"000001C568767A90"
-    "000001C568767A90" [label= "{{
-               token_str = 19 |
-               token_symbol = 12 |
-               node type = OPERATOR|
-               value = \<(\>}}", fillcolor = "yellow"]
-
-   "000001C568767A90"->"000001C568767AC0"
-    "000001C568767AC0" [label= "{{
-               token_str = 19 |
-               token_symbol = 13 |
-               node type = OPERATOR|
-               value = \<INIT\>}}", fillcolor = "yellow"]
-
-   "000001C568767AC0"->"000001C568767AF0"
-    "000001C568767AF0" [label= "{{
-               token_str = 19 |
-               token_symbol = 20 |
-               node type = VARIABLE|
-               value = \<[a]\>}}", fillcolor = "#4fb6b6"]
-
-   "000001C568767AF0"->"000001C568767B20"
-    "000001C568767B20" [label= "{{
-               token_str = 19 |
-               token_symbol = 21 |
-               node type = OPERATOR|
-               value = \<)\>}}", fillcolor = "yellow"]
-
-   "000001C568767B20"->"000001C568767B50"
-    "000001C568767B50" [label= "{{
-               token_str = 19 |
-               token_symbol = 22 |
-               node type = OPERATOR|
-               value = \<\{\>}}", fillcolor = "yellow"]
-
-   "000001C568767B50"->"000001C568767B80"
-    "000001C568767B80" [label= "{{
-               token_str = 21 |
-               token_symbol = 5 |
-               node type = OPERATOR|
-               value = \<INIT\>}}", fillcolor = "yellow"]
-
-   "000001C568767B80"->"000001C568767BB0"
-    "000001C568767BB0" [label= "{{
-               token_str = 21 |
-               token_symbol = 12 |
-               node type = VARIABLE|
-               value = \<[N]\>}}", fillcolor = "#4fb6b6"]
-
-   "000001C568767BB0"->"000001C568767BE0"
-    "000001C568767BE0" [label= "{{
-               token_str = 21 |
-               token_symbol = 14 |
-               node type = OPERATOR|
-               value = \<=\>}}", fillcolor = "yellow"]
-
-   "000001C568767BE0"->"000001C568767C10"
-    "000001C568767C10" [label= "{{
-               token_str = 21 |
-               token_symbol = 16 |
-               node type = OPERATOR|
-               value = \<IN\>}}", fillcolor = "yellow"]
-
-   "000001C568767C10"->"000001C568767C40"
-    "000001C568767C40" [label= "{{
-               token_str = 21 |
-               token_symbol = 23 |
-               node type = OPERATOR|
-               value = \<;\>}}", fillcolor = "yellow"]
-
-   "000001C568767C40"->"000001C568767C70"
-    "000001C568767C70" [label= "{{
-               token_str = 22 |
-               token_symbol = 5 |
-               node type = OPERATOR|
-               value = \<OUT\>}}", fillcolor = "yellow"]
-
-   "000001C568767C70"->"000001C568767CA0"
-    "000001C568767CA0" [label= "{{
-               token_str = 22 |
-               token_symbol = 13 |
-               node type = VARIABLE|
-               value = \<[vkluchit]\>}}", fillcolor = "#4fb6b6"]
-
-   "000001C568767CA0"->"000001C568767CD0"
-    "000001C568767CD0" [label= "{{
-               token_str = 22 |
-               token_symbol = 22 |
-               node type = VARIABLE|
-               value = \<[calc_fib]\>}}", fillcolor = "#4fb6b6"]
-
-   "000001C568767CD0"->"000001C568767D00"
-    "000001C568767D00" [label= "{{
-               token_str = 22 |
-               token_symbol = 30 |
-               node type = OPERATOR|
-               value = \<(\>}}", fillcolor = "yellow"]
-
-   "000001C568767D00"->"000001C568767D30"
-    "000001C568767D30" [label= "{{
-               token_str = 22 |
-               token_symbol = 31 |
-               node type = VARIABLE|
-               value = \<[N]\>}}", fillcolor = "#4fb6b6"]
-
-   "000001C568767D30"->"000001C568767D60"
-    "000001C568767D60" [label= "{{
-               token_str = 22 |
-               token_symbol = 32 |
-               node type = OPERATOR|
-               value = \<)\>}}", fillcolor = "yellow"]
-
-   "000001C568767D60"->"000001C568767D90"
-    "000001C568767D90" [label= "{{
-               token_str = 22 |
-               token_symbol = 33 |
-               node type = OPERATOR|
-               value = \<;\>}}", fillcolor = "yellow"]
-
-   "000001C568767D90"->"000001C568767DC0"
-    "000001C568767DC0" [label= "{{
-               token_str = 23 |
-               token_symbol = 1 |
-               node type = OPERATOR|
-               value = \<\}\>}}", fillcolor = "yellow"]
+    "000001B558ABB5D0" [label = "OP", fillcolor = "yellow"]
 
+    "000001B558ABAD50" [label = "DEF", fillcolor = "yellow"]
+
+    "000001B558AB6FB0" [label = "[calc_fib]", fillcolor = "#4fb6b6"]
+
+    "000001B558AA7DE0" [label = "OP", fillcolor = "yellow"]
+
+    "000001B558AB7040" [label = "[0]", fillcolor = "#4fb6b6"]
+
+    "000001B558ABB610" [label = "OP", fillcolor = "yellow"]
+
+    "000001B558ABB210" [label = "IF", fillcolor = "yellow"]
+
+    "000001B558AA8320" [label = "-", fillcolor = "yellow"]
+
+    "000001B558AB7130" [label = "[0]", fillcolor = "#4fb6b6"]
+
+    "000001B558AB7190" [label = "0", fillcolor = "#40b940"]
+
+   "000001B558AA8320"->"000001B558AB7130"
+   "000001B558AA8320"->"000001B558AB7190"
+   {rank=same; "000001B558AB7130"; "000001B558AB7130"}
+    "000001B558ABAF10" [label = "OP", fillcolor = "yellow"]
+
+    "000001B558ABAA10" [label = "IF", fillcolor = "yellow"]
+
+    "000001B558AA7B20" [label = "-", fillcolor = "yellow"]
+
+    "000001B558AB7280" [label = "[0]", fillcolor = "#4fb6b6"]
+
+    "000001B558AB72E0" [label = "1", fillcolor = "#40b940"]
+
+   "000001B558AA7B20"->"000001B558AB7280"
+   "000001B558AA7B20"->"000001B558AB72E0"
+   {rank=same; "000001B558AB7280"; "000001B558AB7280"}
+    "000001B558AA8560" [label = "OP", fillcolor = "yellow"]
+
+    "000001B558AA7E20" [label = "INIT", fillcolor = "yellow"]
+
+    "000001B558AB73A0" [label = "[1]", fillcolor = "#4fb6b6"]
+
+    "000001B558AA8520" [label = "CALL", fillcolor = "yellow"]
+
+    "000001B558AB7430" [label = "[calc_fib]", fillcolor = "#4fb6b6"]
+
+    "000001B558AA85A0" [label = "-", fillcolor = "yellow"]
+
+    "000001B558AB7490" [label = "[0]", fillcolor = "#4fb6b6"]
+
+    "000001B558AB74F0" [label = "1", fillcolor = "#40b940"]
+
+   "000001B558AA85A0"->"000001B558AB7490"
+   "000001B558AA85A0"->"000001B558AB74F0"
+   {rank=same; "000001B558AB7490"; "000001B558AB7490"}
+   "000001B558AA8520"->"000001B558AB7430"
+   "000001B558AA8520"->"000001B558AA85A0"
+   {rank=same; "000001B558AB7430"; "000001B558AB7430"}
+   "000001B558AA7E20"->"000001B558AB73A0"
+   "000001B558AA7E20"->"000001B558AA8520"
+   {rank=same; "000001B558AB73A0"; "000001B558AB73A0"}
+    "000001B558ABB750" [label = "OP", fillcolor = "yellow"]
+
+    "000001B558AA7F20" [label = "INIT", fillcolor = "yellow"]
+
+    "000001B558AB75B0" [label = "[2]", fillcolor = "#4fb6b6"]
+
+    "000001B558AA7EE0" [label = "CALL", fillcolor = "yellow"]
+
+    "000001B558AB7640" [label = "[calc_fib]", fillcolor = "#4fb6b6"]
+
+    "000001B558AA7EA0" [label = "-", fillcolor = "yellow"]
+
+    "000001B558AB76A0" [label = "[0]", fillcolor = "#4fb6b6"]
+
+    "000001B558AB7700" [label = "2", fillcolor = "#40b940"]
+
+   "000001B558AA7EA0"->"000001B558AB76A0"
+   "000001B558AA7EA0"->"000001B558AB7700"
+   {rank=same; "000001B558AB76A0"; "000001B558AB76A0"}
+   "000001B558AA7EE0"->"000001B558AB7640"
+   "000001B558AA7EE0"->"000001B558AA7EA0"
+   {rank=same; "000001B558AB7640"; "000001B558AB7640"}
+   "000001B558AA7F20"->"000001B558AB75B0"
+   "000001B558AA7F20"->"000001B558AA7EE0"
+   {rank=same; "000001B558AB75B0"; "000001B558AB75B0"}
+    "000001B558ABB3D0" [label = "OP", fillcolor = "yellow"]
+
+    "000001B558ABB1D0" [label = "RET", fillcolor = "yellow"]
+
+    "000001B558ABAB50" [label = "-", fillcolor = "yellow"]
+
+    "000001B558AB77C0" [label = "[1]", fillcolor = "#4fb6b6"]
+
+    "000001B558AB7820" [label = "[2]", fillcolor = "#4fb6b6"]
+
+   "000001B558ABAB50"->"000001B558AB77C0"
+   "000001B558ABAB50"->"000001B558AB7820"
+   {rank=same; "000001B558AB77C0"; "000001B558AB77C0"}
+   "000001B558ABB1D0"->"000001B558ABAB50"
+   "000001B558ABB3D0"->"000001B558ABB1D0"
+   "000001B558ABB750"->"000001B558AA7F20"
+   "000001B558ABB750"->"000001B558ABB3D0"
+   {rank=same; "000001B558AA7F20"; "000001B558AA7F20"}
+   "000001B558AA8560"->"000001B558AA7E20"
+   "000001B558AA8560"->"000001B558ABB750"
+   {rank=same; "000001B558AA7E20"; "000001B558AA7E20"}
+   "000001B558ABAA10"->"000001B558AA7B20"
+   "000001B558ABAA10"->"000001B558AA8560"
+   {rank=same; "000001B558AA7B20"; "000001B558AA7B20"}
+    "000001B558ABB590" [label = "OP", fillcolor = "yellow"]
+
+    "000001B558ABB290" [label = "RET", fillcolor = "yellow"]
+
+    "000001B558AB78E0" [label = "1", fillcolor = "#40b940"]
+
+   "000001B558ABB290"->"000001B558AB78E0"
+   "000001B558ABB590"->"000001B558ABB290"
+   "000001B558ABAF10"->"000001B558ABAA10"
+   "000001B558ABAF10"->"000001B558ABB590"
+   {rank=same; "000001B558ABAA10"; "000001B558ABAA10"}
+   "000001B558ABB210"->"000001B558AA8320"
+   "000001B558ABB210"->"000001B558ABAF10"
+   {rank=same; "000001B558AA8320"; "000001B558AA8320"}
+    "000001B558ABB510" [label = "OP", fillcolor = "yellow"]
+
+    "000001B558ABAE50" [label = "RET", fillcolor = "yellow"]
+
+    "000001B558AB79A0" [label = "0", fillcolor = "#40b940"]
+
+   "000001B558ABAE50"->"000001B558AB79A0"
+   "000001B558ABB510"->"000001B558ABAE50"
+   "000001B558ABB610"->"000001B558ABB210"
+   "000001B558ABB610"->"000001B558ABB510"
+   {rank=same; "000001B558ABB210"; "000001B558ABB210"}
+   "000001B558AA7DE0"->"000001B558AB7040"
+   "000001B558AA7DE0"->"000001B558ABB610"
+   {rank=same; "000001B558AB7040"; "000001B558AB7040"}
+   "000001B558ABAD50"->"000001B558AB6FB0"
+   "000001B558ABAD50"->"000001B558AA7DE0"
+   {rank=same; "000001B558AB6FB0"; "000001B558AB6FB0"}
+    "000001B558ABB690" [label = "OP", fillcolor = "yellow"]
+
+    "000001B558ABB550" [label = "DEF", fillcolor = "yellow"]
+
+    "000001B558AB7A60" [label = "[main]", fillcolor = "#4fb6b6"]
+
+    "000001B558ABB250" [label = "OP", fillcolor = "yellow"]
+
+    "000001B558AB7AF0" [label = "[0]", fillcolor = "#4fb6b6"]
+
+    "000001B558ABB490" [label = "OP", fillcolor = "yellow"]
+
+    "000001B558ABB790" [label = "INIT", fillcolor = "yellow"]
+
+    "000001B558AB7BB0" [label = "[1]", fillcolor = "#4fb6b6"]
+
+    "000001B558AB7C10" [label = "IN", fillcolor = "yellow"]
+
+   "000001B558ABB790"->"000001B558AB7BB0"
+   "000001B558ABB790"->"000001B558AB7C10"
+   {rank=same; "000001B558AB7BB0"; "000001B558AB7BB0"}
+    "000001B558ABB710" [label = "OP", fillcolor = "yellow"]
+
+    "000001B558ABB2D0" [label = "OUT", fillcolor = "yellow"]
+
+    "000001B558ABA850" [label = "CALL", fillcolor = "yellow"]
+
+    "000001B558AB7CD0" [label = "[calc_fib]", fillcolor = "#4fb6b6"]
+
+    "000001B558AB7D30" [label = "[1]", fillcolor = "#4fb6b6"]
+
+   "000001B558ABA850"->"000001B558AB7CD0"
+   "000001B558ABA850"->"000001B558AB7D30"
+   {rank=same; "000001B558AB7CD0"; "000001B558AB7CD0"}
+   "000001B558ABB2D0"->"000001B558ABA850"
+   "000001B558ABB710"->"000001B558ABB2D0"
+   "000001B558ABB490"->"000001B558ABB790"
+   "000001B558ABB490"->"000001B558ABB710"
+   {rank=same; "000001B558ABB790"; "000001B558ABB790"}
+   "000001B558ABB250"->"000001B558AB7AF0"
+   "000001B558ABB250"->"000001B558ABB490"
+   {rank=same; "000001B558AB7AF0"; "000001B558AB7AF0"}
+   "000001B558ABB550"->"000001B558AB7A60"
+   "000001B558ABB550"->"000001B558ABB250"
+   {rank=same; "000001B558AB7A60"; "000001B558AB7A60"}
+   "000001B558ABB690"->"000001B558ABB550"
+   "000001B558ABB5D0"->"000001B558ABAD50"
+   "000001B558ABB5D0"->"000001B558ABB690"
+   {rank=same; "000001B558ABAD50"; "000001B558ABAD50"}
 
 }
