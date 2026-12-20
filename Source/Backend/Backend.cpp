@@ -153,6 +153,8 @@ return_codes printIf(backend_context_t* const back_context_p, const node_t* cons
 
     static int num_of_if = 0;
 
+    int num_of_this_if = num_of_if;
+
     ASSERT(root_p->left_p  != NULL, "there is no left kid of if - expected expression")
     ASSERT(root_p->right_p != NULL, "there is no right kid of if - expected code")
 
@@ -161,17 +163,17 @@ return_codes printIf(backend_context_t* const back_context_p, const node_t* cons
     fprintf(OUT_FILE,
         "\n\tPUSH 0\n"
         "\tJE :endif_%d //Проверяем, является ли выражение нулем\n\n",
-    num_of_if);
+    num_of_this_if);
     
     num_of_if++;
-
+    
     RET_IF_ERROR(printCommandsInFile(back_context_p, root_p->right_p))
     
-    num_of_if--;
-
     fprintf(OUT_FILE,
         "\n\t:endif_%d\n",
-    num_of_if);    
+    num_of_this_if);
+
+    
 
     return RET_CORRECT;
 }

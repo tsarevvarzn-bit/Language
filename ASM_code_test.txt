@@ -16,7 +16,7 @@ HLT
 	SUB
 
 	PUSH 0
-	JE :endif_0 //Проверяем, является ли выражение нулем
+	JE :endif_1 //Проверяем, является ли выражение нулем
 
 	PUSH [BX + 0] //Переменная n
 	PUSH 1
@@ -57,11 +57,11 @@ HLT
 	ADD
 	RET
 
-	:endif_0
+	:endif_1
 	PUSH 1
 	RET
 
-	:endif_1
+	:endif_0
 	PUSH 0
 	RET
 :func_main

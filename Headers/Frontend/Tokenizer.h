@@ -6,7 +6,7 @@
 #include "..\Common\TreeOperations.h"
 #include "..\Common\Operations.h"
 
-const int MAX_NUM_OF_TOKENS = 100;
+const int MAX_NUM_OF_TOKENS = 1000;
 
 struct tokenization_context_t{
 

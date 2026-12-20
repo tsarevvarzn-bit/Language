@@ -20,10 +20,10 @@ enum branch_codes{
 
 union node_value_union_t{
 
-    double            const_value           ;
-    operator_codes    operator_code         ;
-    char              name[MAX_LEN_OF_VAR_NAME]                  ;
-    int               idx_in_table_of_names ;
+    double            const_value               ;
+    operator_codes    operator_code             ;
+    char              name[MAX_LEN_OF_VAR_NAME] ;
+    int               idx_in_table_of_names     ;
 };
 
 struct node_full_value_t{

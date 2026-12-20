@@ -18,21 +18,13 @@ int main(const int argc, const char* * argv){
         return errno;
     }
 
-    // printf("1\n");
 
     visListOfTokens(tokens_array);
 
-    // printf("2\n");
 
     parseTokensAndPrintAST(tokens_array, txt, "AST_after_frontend.txt");
 
     free(txt);
-
-
-
-    
-
-    // printCommandsTreeInAsmFile(result, "TestAsm.txt");
 }
 
 char* getTxtFromFile(const char* const name_of_file){

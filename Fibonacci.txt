@@ -21,11 +21,3 @@ spaiat main(signal a){
     signal N = izmerit;
     vivesti vkluchit calc_fib(N);
 }
-
-//Прогрессия
-//Квадратка
-//Фибоначчи
-
-
-
-

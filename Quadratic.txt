@@ -1,0 +1,82 @@
+spaiat calc_fib(signal n){
+
+    prozvonit(n - 0){
+
+        prozvonit(n - 1){
+
+            signal f_prev      = vkluchit calc_fib(n-1);
+            signal f_prev_prev = vkluchit calc_fib(n-2);
+
+            vikluchit f_prev + f_prev_prev;
+        }
+
+        vikluchit 1;
+    }
+
+    vikluchit 0;
+}
+
+spaiat main(signal fict){
+
+    signal a = izmerit;
+    signal b = izmerit;
+    signal c = izmerit;
+
+    if(a - 0){
+
+        // Квадратный случай
+
+        signal descr = b * b - 4 * a * c;
+
+        if(descr - 0){
+
+            //Дискриминант не равен нулю
+
+            vivesti 2
+
+            RET 2;
+
+            // vivesti 0 - b / (2 * a);
+            
+        }
+
+        // Нулевой дискриминант
+
+        vivesti 1;
+
+        vivesti 0 - b / (2 * a);
+
+        RET 1;
+        
+    }
+
+
+    // Линейный случай
+
+    if(c - 0){
+
+        // Один корень
+        vivesti 1;
+
+        vivesti 0 - c / b;
+
+        vikluchit;
+
+    }
+    
+    vivesti 3;
+
+    vikluchit;
+
+    // Бесконечное количество корней
+
+    RET 3;
+}
+
+//Прогрессия
+//Квадратка
+//Фибоначчи
+
+
+
+

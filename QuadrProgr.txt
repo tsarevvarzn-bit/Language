@@ -1,0 +1,24 @@
+spaiat calc_fib(signal n){
+
+    prozvonit(n - 0){
+
+        prozvonit(n - 1){
+
+            signal f_prev      = vkluchit calc_fib(n-1);
+            signal f_prev_prev = vkluchit calc_fib(n-2);
+
+            vikluchit f_prev + f_prev_prev;
+        }
+
+        vikluchit 1;
+    }
+
+    vikluchit 0;
+}
+
+spaiat main(signal a){
+
+    signal n = izmerit;
+
+    
+}
