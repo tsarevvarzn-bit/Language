@@ -60,7 +60,9 @@ return_codes parseTokensAndPrintAST(tokens_array_t tok_array, const char* const 
 
     visualizeTree(root_p);
 
-    printTreeInFile(root_p, "AST_after_frontend.txt");
+    printSubtreeInFile(root_p, OUT_FILE);
+
+    fclose(OUT_FILE);
 
     return RET_CORRECT;
 }

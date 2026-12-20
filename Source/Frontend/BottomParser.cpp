@@ -217,7 +217,9 @@ node_t* getExpression(parsing_context_t* const parsing_context_p){
 
     node_t* right_part = NULL;
 
-    while(TYPE == OPERATOR_NODE && (OP_CODE == ADD_CODE || OP_CODE == SUB_CODE) && IDX != TOK_NUM){
+    operator_codes op_code = OP_CODE;
+
+    while(TYPE == OPERATOR_NODE && (op_code == ADD_CODE || op_code == SUB_CODE) && IDX != TOK_NUM){
 
         printf(YELLOW_COLOR "Detect AddSub in %d str %d idx\n" DEFAULT_COLOR, POS.str, POS.symbol);
 
@@ -233,7 +235,7 @@ node_t* getExpression(parsing_context_t* const parsing_context_p){
 
         right_part = getMulDiv(parsing_context_p);
 
-        if(OP_CODE == ADD_CODE){
+        if(op_code == ADD_CODE){
 
             left_part  = createOpNode(ADD_CODE, POS, left_part, right_part);
 
@@ -241,6 +243,8 @@ node_t* getExpression(parsing_context_t* const parsing_context_p){
             
             left_part  = createOpNode(SUB_CODE, POS, left_part, right_part);
         }
+
+        op_code = OP_CODE;
     }
 
     return left_part;
@@ -262,7 +266,9 @@ node_t* getMulDiv(parsing_context_t* const parsing_context_p){
 
     printf("Try to detect MulDiv in %d str %d symbol\n", POS.str, POS.symbol);
 
-    while(TYPE == OPERATOR_NODE && (OP_CODE == MUL_CODE || OP_CODE == DIV_CODE) && IDX != TOK_NUM){
+    operator_codes op_code = OP_CODE;
+
+    while(TYPE == OPERATOR_NODE && (op_code == MUL_CODE || op_code == DIV_CODE) && IDX != TOK_NUM){
 
         printf(YELLOW_COLOR "Detected MulDiv on %d str %d idx\n" DEFAULT_COLOR, 
             POS.str, POS.symbol);
@@ -279,7 +285,7 @@ node_t* getMulDiv(parsing_context_t* const parsing_context_p){
 
         right_part = getParenthesis(parsing_context_p);
 
-        if(OP_CODE == MUL_CODE){
+        if(op_code == MUL_CODE){
             
             left_part = createOpNode(MUL_CODE, POS, left_part, right_part);
 
@@ -287,6 +293,8 @@ node_t* getMulDiv(parsing_context_t* const parsing_context_p){
 
             left_part = createOpNode(DIV_CODE, POS, left_part, right_part);
         }
+
+        op_code = OP_CODE;
     }
 
     return left_part;
@@ -428,10 +436,10 @@ node_t* getCall(parsing_context_t* const parsing_context_p){
 
     int start_idx = IDX;
 
-    printf("Try to getCall on %d str %d symbol, type: ", POS.str, POS.symbol);
-    printNodeType(OUT_FILE, TOKENS[IDX].full_value);
-    printf("\nval: ");
-    printValueOfNode(OUT_FILE, TOKENS[IDX].full_value);
+    // printf("Try to getCall on %d str %d symbol, type: ", POS.str, POS.symbol);
+    // printNodeType(OUT_FILE, TOKENS[IDX].full_value);
+    // printf("\nval: ");
+    // printValueOfNode(OUT_FILE, TOKENS[IDX].full_value);
 
     if((TYPE == OPERATOR_NODE) && (OP_CODE == FUNC_CALL_CODE)){
 

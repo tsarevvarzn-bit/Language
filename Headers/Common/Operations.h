@@ -55,7 +55,7 @@ const operator_t OPERATORS[] = {
     {.txt_form = "+"                , .len = sizeof("+")            , .ast_form = "+"   , .code = ADD_CODE          , .is_need_to_parse = 1, .is_math = 1, .calc_func_p = calcAdd},
     {.txt_form = "-"                , .len = sizeof("-")            , .ast_form = "-"   , .code = SUB_CODE          , .is_need_to_parse = 1, .is_math = 1, .calc_func_p = calcSub},
     {.txt_form = "*"                , .len = sizeof("*")            , .ast_form = "*"   , .code = MUL_CODE          , .is_need_to_parse = 1, .is_math = 1, .calc_func_p = calcMul},
-    {.txt_form = "/"                , .len = sizeof("/")            , .ast_form = "/"   , .code = ADD_CODE          , .is_need_to_parse = 1, .is_math = 1, .calc_func_p = calcDiv},
+    {.txt_form = "/"                , .len = sizeof("/")            , .ast_form = "/"   , .code = DIV_CODE          , .is_need_to_parse = 1, .is_math = 1, .calc_func_p = calcDiv},
 
     
     {.txt_form = "signal"           , .len = sizeof("signal")       , .ast_form = "INIT", .code = VAR_INIT_CODE     , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
