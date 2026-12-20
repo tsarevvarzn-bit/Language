@@ -13,7 +13,6 @@ spaiat calc_fib(signal n){
         vikluchit 1;
     }
 
-    signal fictive_var = 34*67.1/2;
     vikluchit 0;
 }
 

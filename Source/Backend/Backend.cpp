@@ -138,7 +138,7 @@ return_codes printVarInitCode(backend_context_t* const back_context_p, const nod
     RET_IF_ERROR(calculateExprInStack(back_context_p, root_p->right_p))
 
     fprintf(OUT_FILE, 
-        "\tPUSH [BX + %d] // Инициализация переменной %s\n",
+        "\tPOP [BX + %d] // Инициализация переменной %s\n",
     root_p->left_p->full_value.value.idx_in_table_of_names, getNameOfVar(back_context_p, root_p->left_p));
 
     return RET_CORRECT;
@@ -162,14 +162,16 @@ return_codes printIf(backend_context_t* const back_context_p, const node_t* cons
         "\n\tPUSH 0\n"
         "\tJE :endif_%d //Проверяем, является ли выражение нулем\n\n",
     num_of_if);
+    
+    num_of_if++;
 
     RET_IF_ERROR(printCommandsInFile(back_context_p, root_p->right_p))
     
+    num_of_if--;
+
     fprintf(OUT_FILE,
         "\n\t:endif_%d\n",
-    num_of_if);
-
-    num_of_if++;
+    num_of_if);    
 
     return RET_CORRECT;
 }
@@ -220,16 +222,16 @@ return_codes printCall(backend_context_t* const back_context_p, const node_t* co
 
     fprintf(OUT_FILE,
         "\tPUSH BX\n"
-        "\tPUSH %d // Размер стекового фрейма вызываемой функции\n"
+        "\tPUSH %d // Размер стекового фрейма этой функции\n"
         "\tADD\n"
         "\tPOP BX\n\n"
-        "\tPUSH [BX + 0] //Положили параметр в стековый фрейм функции\n"
+        "\tPOP [BX + 0] //Положили параметр в стековый фрейм функции\n"
         "\tCALL :func_%s\n\n"
         "\tPUSH BX\n"
-        "\tPUSH %d // Размер стекового фрейма вызываемой функции\n"
+        "\tPUSH %d // Размер стекового фрейма этой функции\n"
         "\tSUB\n"
         "\tPOP BX\n\n",
-    NUM_OF_VARS, FUNC_NAME, NUM_OF_VARS);
+    NUM_OF_VARS, root_p->left_p->full_value.value.name, NUM_OF_VARS);
 
     return RET_CORRECT;
 }

@@ -2,8 +2,7 @@ calc_fib
 0 | n
 1 | f_prev
 2 | f_prev_prev
-3 | fictive_var
 main
 0 | a
 1 | N
-(OP(DEF([calc_fib])(OP([0])(OP(IF(SUB([0])(0))(OP(IF(SUB([0])(1))(OP(INIT([1])(CALL([calc_fib])(SUB([0])(1))))(OP(INIT([2])(CALL([calc_fib])(SUB([0])(2))))(OP(RET(ADD([1])([2])))))))(OP(RET(1)))))(OP(INIT([3])(DIV(MUL(34)(67.1))(2)))(OP(RET(0)))))))(OP(DEF([main])(OP([0])(OP(INIT([1])(IN)))))))
+(OP(DEF([calc_fib])(OP([0])(OP(IF(SUB([0])(0))(OP(IF(SUB([0])(1))(OP(INIT([1])(CALL([calc_fib])(SUB([0])(1))))(OP(INIT([2])(CALL([calc_fib])(SUB([0])(2))))(OP(RET(ADD([1])([2])))))))(OP(RET(1)))))(OP(RET(0))))))(OP(DEF([main])(OP([0])(OP(INIT([1])(IN))(OP(OUT(CALL([calc_fib])([1])))))))))
