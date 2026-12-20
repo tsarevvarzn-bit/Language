@@ -32,6 +32,7 @@ struct operator_t{
 
     const char*       txt_form        ;
     const int         len             ;
+    const char*       ast_form        ;
     int               code            ;
     bool              is_need_to_parse;
     bool              is_math         ;
@@ -46,23 +47,23 @@ double calcDiv(double left_arg, double right_arg);
 
 const operator_t OPERATORS[] = {
 
-    {.txt_form = "+"                , .len = sizeof("+")            , .code = ADD_CODE          , .is_need_to_parse = 1, .is_math = 1, .calc_func_p = calcAdd},
-    {.txt_form = "-"                , .len = sizeof("-")            , .code = SUB_CODE          , .is_need_to_parse = 1, .is_math = 1, .calc_func_p = calcSub},
-    {.txt_form = "*"                , .len = sizeof("*")            , .code = MUL_CODE          , .is_need_to_parse = 1, .is_math = 1, .calc_func_p = calcMul},
-    {.txt_form = "/"                , .len = sizeof("/")            , .code = ADD_CODE          , .is_need_to_parse = 1, .is_math = 1, .calc_func_p = calcDiv},
+    {.txt_form = "+"                , .len = sizeof("+")            , .ast_form = "+"   , .code = ADD_CODE          , .is_need_to_parse = 1, .is_math = 1, .calc_func_p = calcAdd},
+    {.txt_form = "-"                , .len = sizeof("-")            , .ast_form = "-"   , .code = SUB_CODE          , .is_need_to_parse = 1, .is_math = 1, .calc_func_p = calcSub},
+    {.txt_form = "*"                , .len = sizeof("*")            , .ast_form = "*"   , .code = MUL_CODE          , .is_need_to_parse = 1, .is_math = 1, .calc_func_p = calcMul},
+    {.txt_form = "/"                , .len = sizeof("/")            , .ast_form = "/"   , .code = ADD_CODE          , .is_need_to_parse = 1, .is_math = 1, .calc_func_p = calcDiv},
 
     
-    {.txt_form = "signal"           , .len = sizeof("signal")       , .code = VAR_INIT_CODE     , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
-    {.txt_form = "prozvonit"        , .len = sizeof("prozvonit")    , .code = IF_CODE           , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
-    {.txt_form = "{"                , .len = sizeof("{")            , .code = L_P_CURLY_CODE    , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
-    {.txt_form = "}"                , .len = sizeof("}")            , .code = R_P_CURLY_CODE    , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
-    {.txt_form = "izmerit"          , .len = sizeof("izmerit")      , .code = INPUT_CODE        , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
-    {.txt_form = "vivesti"          , .len = sizeof("vivesti")      , .code = OUTPUT_CODE       , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
-    {.txt_form = "("                , .len = sizeof("(")            , .code = L_P_ROUND_CODE    , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
-    {.txt_form = ")"                , .len = sizeof(")")            , .code = R_P_ROUND_CODE    , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
-    {.txt_form = "="                , .len = sizeof("=")            , .code = EQUAL_CODE        , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
-    {.txt_form = ";"                , .len = sizeof(";")            , .code = EOL_CODE          , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
-    {.txt_form = "OP_CONNECT"       , .len = sizeof("OP_CONNECT")   , .code = OP_CONNECT_CODE   , .is_need_to_parse = 0, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = "signal"           , .len = sizeof("signal")       , .ast_form = "INIT", .code = VAR_INIT_CODE     , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = "prozvonit"        , .len = sizeof("prozvonit")    , .ast_form = "IF"  , .code = IF_CODE           , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = "{"                , .len = sizeof("{")            , .ast_form = "{"    , .code = L_P_CURLY_CODE    , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = "}"                , .len = sizeof("}")            , .ast_form = "}"    , .code = R_P_CURLY_CODE    , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = "izmerit"          , .len = sizeof("izmerit")      , .ast_form = "IN"  , .code = INPUT_CODE        , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = "vivesti"          , .len = sizeof("vivesti")      , .ast_form = "OUT" , .code = OUTPUT_CODE       , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = "("                , .len = sizeof("(")            , .ast_form = "("    , .code = L_P_ROUND_CODE    , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = ")"                , .len = sizeof(")")            , .ast_form = ")"    , .code = R_P_ROUND_CODE    , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = "="                , .len = sizeof("=")            , .ast_form = "="   , .code = EQUAL_CODE        , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = ";"                , .len = sizeof(";")            , .ast_form = ";"    , .code = EOL_CODE          , .is_need_to_parse = 1, .is_math = 0, .calc_func_p = NULL   },
+    {.txt_form = "OP_CONNECT"       , .len = sizeof("OP_CONNECT")   , .ast_form = "OP"  , .code = OP_CONNECT_CODE   , .is_need_to_parse = 0, .is_math = 0, .calc_func_p = NULL   },
 };
 
 

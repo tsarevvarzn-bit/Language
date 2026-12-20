@@ -37,7 +37,7 @@ tokens_array_t splitOnTokens(const char* const txt){
 
     tokenization_context_t* tok_context_p = &tok_context;
 
-    while(true){
+    while(TOK_IDX < MAX_NUM_OF_TOKENS){
         
         skipCommentsAndSpaces(tok_context_p);
 
@@ -69,6 +69,11 @@ tokens_array_t splitOnTokens(const char* const txt){
 
         TOK_IDX++; 
     }    
+
+    printf(RED_COLOR "ERROR: too many tokens, max num of tokens: %d" DEFAULT_COLOR, MAX_NUM_OF_TOKENS);
+
+    tokens_array_t tok_array = {.first_token_p = NULL, .num_of_tokens = 0};
+    return tok_array;
 }
 
 void skipCommentsAndSpaces(tokenization_context_t* const tok_context_p){

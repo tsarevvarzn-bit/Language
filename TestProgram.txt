@@ -1,10 +1,30 @@
-signal x = 9;
-signal y = 0;
-signal var_3 = 0;
-signal var_lab = 0;
-prozvonit(x-1){
-    signal z = 0;
-    z = 3;
-    z = izmerit + 4;
-    vivesti z;
+spaiat calc_fib(signal n){
+
+    prozvonit(n == 0){
+
+        prozvonit(n == 1){
+
+            signal f_prev      = calc_fib(n-1);
+            signal f_prev_prev = calc_fib(n-2);
+
+            RET f_prev + f_prev_prev;
+        }
+
+        RET 1;
+    }
+
+    RET 0;
 }
+
+spaiat main(){
+
+    signal N = izmerit;
+    vivesti CALL calc_fib(N);
+}
+
+//Квадратка
+//Фибоначчи
+
+
+
+

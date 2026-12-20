@@ -3,7 +3,7 @@
 
 #include "Common.h"
 #include "TreeOperations.h"
-#include "TreeTextFormat.h"
+#include "TreeWriter.h"
 #include "..\Frontend\Tokenizer.h"
 
 const int         LEN_OF_STR_FOR_SYS_CALL = 250;

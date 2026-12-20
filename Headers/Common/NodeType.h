@@ -8,6 +8,7 @@ enum types_of_node{
     CONST_NODE      = 0,
     OPERATOR_NODE   = 1,
     VARIABLE_NODE   = 2,
+    VAR_IDX_NODE    = 3,
 };
 
 enum branch_codes{
@@ -21,6 +22,7 @@ union node_value_union_t{
     double            const_value   ;
     operator_codes    operator_code ;
     const char*       name          ;
+    int               idx_in_table_of_names;
 };
 
 struct node_full_value_t{
@@ -44,12 +46,10 @@ struct node_t{
     position_t        position  ;
 };
 
+struct ast_t{
 
-
-// struct node_t{
-    
-//     node_t*    node_p      ;
-//     position_t position    ;
-// };
+    node_t*           root_p;
+    const char* const vars_name;
+};
 
 #endif

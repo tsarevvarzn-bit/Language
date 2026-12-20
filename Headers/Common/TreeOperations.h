@@ -3,7 +3,7 @@
 
 #include "Common.h"
 #include "NodeType.h"
-#include "TreeTextFormat.h"
+#include "TreeWriter.h"
 
 node_t* createNode     (node_full_value_t full_value, position_t pos, node_t* left_p, node_t* right_p);
 

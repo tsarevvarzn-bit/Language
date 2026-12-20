@@ -18,17 +18,21 @@ int main(const int argc, const char* * argv){
         return errno;
     }
 
-    printf("1\n");
+    // printf("1\n");
 
     visListOfTokens(tokens_array);
 
-    printf("2\n");
+    // printf("2\n");
 
-    node_t* result = getG(tokens_array, txt);
+    ast_t result = getG(tokens_array, txt);
 
     free(txt);
 
-    visualizeTree(result);
+    visualizeTree(result.root_p);
+
+    printTreeInFile(result, "AST_after_frontend.txt");
+
+    
 
     // printCommandsTreeInAsmFile(result, "TestAsm.txt");
 }

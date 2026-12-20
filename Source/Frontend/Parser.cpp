@@ -31,7 +31,7 @@
     ASSERT_SYNTAX(IDX != TOK_NUM && TYPE == OPERATOR_NODE && OP_CODE == check_value, comment)  
 
 
-node_t* getG(tokens_array_t tok_array, const char* const txt){
+ast_t getG(tokens_array_t tok_array, const char* const txt){
 
     assert(txt);
 
@@ -45,13 +45,19 @@ node_t* getG(tokens_array_t tok_array, const char* const txt){
 
     parsing_context_t* parsing_context_p = &parsing_context;
 
+    ast_t return_value{
+
+        .root_p = NULL,
+        .vars_name = VARS
+    };
+
     if(VARS == NULL){
 
         printf(RED_COLOR "ERROR: can't allocate enough memory for var names table for parsing\n" DEFAULT_COLOR);
-        return NULL;
+        return return_value;
     }
 
-    node_t* val = getCommands(&parsing_context);
+    return_value.root_p = getCommands(&parsing_context);
 
     if(IDX != TOK_NUM){
 
@@ -59,11 +65,12 @@ node_t* getG(tokens_array_t tok_array, const char* const txt){
             POS.str, POS.symbol);
         printSyntaxError(txt, POS);
 
-        return NULL;
+        return return_value;
     }
 
     printNamesTable(VARS, stdout);
-    return val;
+
+    return return_value;
 }
 
 node_t* getCommands(parsing_context_t* const parsing_context_p){
@@ -89,6 +96,8 @@ node_t* getCommands(parsing_context_t* const parsing_context_p){
     
     return first_p;
 }
+
+// func_connect(main(param(a)(param(b)))())(func_connect(calc_descr(param(a)())())(func_connect(calc_lin_eq()())()))
 
 node_t* getCommand(parsing_context_t* const parsing_context_p){
 
@@ -135,7 +144,7 @@ node_t* getInit(parsing_context_t* const parsing_context_p){
     if(IDX != TOK_NUM && TYPE == VARIABLE_NODE){
 
         var = &(TOKENS[IDX]);
-        ASSERT_SYNTAX(! isVarInTable(var->full_value.value.name, VARS), "re-initialization of the variable")
+        // ASSERT_SYNTAX(! isVarInTable(var->full_value.value.name, VARS), "re-initialization of the variable")
         IDX++;
 
     }else{
@@ -160,7 +169,7 @@ node_t* getInit(parsing_context_t* const parsing_context_p){
         return NULL;
     }
 
-    addVarInTable(var->full_value.value.name, VARS);
+    addVarInTable(var->full_value.value.name, VARS, TOKENS + start_idx + 1);
 
     printf(YELLOW_COLOR "Detected init on %d str %d idx\n" DEFAULT_COLOR, 
         START_POS.str, START_POS.symbol);
@@ -222,14 +231,17 @@ node_t* getVarEqual(parsing_context_t* const parsing_context_p){
 
     int start_idx = IDX;
 
-    if(! (TYPE == VARIABLE_NODE)){
+    if(! (TYPE == VARIABLE_NODE || TYPE == VAR_IDX_NODE)){
 
         return NULL;
     }
 
-    node_t* var = &TOKENS[IDX];
+    ASSERT_SYNTAX(TYPE == VARIABLE_NODE, "error of parsing, variable with idx before parsing")
 
-    ASSERT_SYNTAX(isVarInTable(var->full_value.value.name, VARS), "expected initialization of var before usage")
+    ASSERT_SYNTAX(varToIdx(TOKENS + IDX, VARS), "expected initialization of var before usage")
+
+    node_t* var = &TOKENS[IDX];
+    
     IDX++;
 
     ASSERT_LANG_TOKEN(EQUAL_CODE, "expected = before new value of var")
@@ -449,16 +461,16 @@ node_t* getVar(parsing_context_t* const parsing_context_p){
 
     int start_idx = IDX;
 
+    ASSERT_SYNTAX(TOKENS[IDX].full_value.node_type != VAR_IDX_NODE, "error of parsing, variable with idx before parsing")
+
     if(TYPE == VARIABLE_NODE){
 
-        const char* const name = TOKENS[IDX].full_value.value.name;
-        ASSERT_SYNTAX(isVarInTable(name, VARS), "expected initialization of var before usage")
-
+        ASSERT_SYNTAX(varToIdx(TOKENS + IDX, VARS), "expected initialization before usage")
         printf(YELLOW_COLOR "Detected var on %d str %d idx\n" DEFAULT_COLOR, 
             POS.str, POS.symbol);
-        node_t* new_node = &(TOKENS[IDX]);
+
         IDX++;
-        return new_node;
+        return &(TOKENS[IDX - 1]);
     }
 
     return NULL;
@@ -500,14 +512,18 @@ node_t* checkOnEOL(parsing_context_t* const parsing_context_p, node_t* val){
     return val;
 }
 
-bool isVarInTable(const char* const name, const char* const vars_array){
+bool varToIdx(node_t * const node_p, const char* const vars_array){
 
-    assert(name);
+    assert(node_p);
     assert(vars_array);
+    assert(node_p->full_value.node_type == VARIABLE_NODE);
 
     for(int i = 0; i < MAX_NUM_OF_VARS; i++){
 
-        if(strncmp(name, vars_array + i * MAX_LEN_OF_VAR_NAME, MAX_LEN_OF_VAR_NAME) == 0){
+        if(strncmp(node_p->full_value.value.name, vars_array + i * MAX_LEN_OF_VAR_NAME, MAX_LEN_OF_VAR_NAME) == 0){
+
+            node_p->full_value.node_type = VAR_IDX_NODE;
+            node_p->full_value.value.idx_in_table_of_names = i;
             return true;
         }
     }
@@ -515,16 +531,26 @@ bool isVarInTable(const char* const name, const char* const vars_array){
     return false;
 }
 
-bool addVarInTable(const char* const name, char* const vars_array){
+bool addVarInTable(const char* const name, char* const vars_array, node_t* node_p){
 
     assert(name);
     assert(vars_array);
+    assert(node_p);
+    if(node_p->full_value.node_type != VARIABLE_NODE){
+
+        printf("addVarInTable type and value: ");
+
+        printNodeType(stdout, node_p->full_value);
+        printValueOfNode(stdout, node_p->full_value);
+    }
 
     for(int i = 0; i < MAX_NUM_OF_VARS; i++){
 
         if(vars_array[i * MAX_LEN_OF_VAR_NAME] == '\0'){
 
             strncpy(vars_array + i * MAX_LEN_OF_VAR_NAME, name, MAX_LEN_OF_VAR_NAME);
+            node_p->full_value.node_type = VAR_IDX_NODE;
+            node_p->full_value.value.idx_in_table_of_names = i;
             return true;
         }
     }
@@ -533,26 +559,6 @@ bool addVarInTable(const char* const name, char* const vars_array){
     return false;
 }
 
-void printNamesTable(const char* const names_array, FILE* const out_file){
-
-    assert(names_array);
-    assert(out_file);
-
-    fprintf(out_file, "Table of var names:\n");
-
-    for(int i = 0; i < MAX_NUM_OF_VARS; i++){
-
-        if(names_array[i * MAX_LEN_OF_VAR_NAME] == '\0'){
-
-            fprintf(out_file, "------------------------\n");
-            return;
-            
-        }else{
-
-            fprintf(out_file, "%d | %s\n", i, names_array + i * MAX_LEN_OF_VAR_NAME);
-        }
-    }
-}
 
 #undef TOKENS
 #undef TOK_NUM

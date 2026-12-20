@@ -9,6 +9,7 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <fcntl.h>
 
 #include "Colors.h"
 
@@ -30,7 +31,6 @@ enum return_codes{
     RET_ERROR,
     RET_CORRECT
 };
-
 
 #ifdef DEBUG_VIS
 

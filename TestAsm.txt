@@ -1,0 +1,96 @@
+CALL :func_main
+HLT
+
+:func_calc_fib
+
+    PUSH [BX+0] //n
+    PUSH 0
+
+    JNE :end_if_1 
+
+        PUSH [BX+0] //n
+        PUSH 1
+
+        JNE :end_if_2
+
+            PUSH [BX+0]
+            PUSH 1
+            SUB
+
+            PUSH BX
+            PUSH 3  //Размер фрейма calc_fib
+            ADD
+            POP BX
+
+            PUSH [BX] //Положили параметр
+            CALL :func_calc_fib
+
+            PUSH BX
+            PUSH 3  //Размер фрейма calc_fib
+            SUB
+            POP BX
+
+            POP [BX + 1] //f_prev
+
+            PUSH [BX+0]
+            PUSH 2
+            SUB
+
+            PUSH BX
+            PUSH 3  //Размер фрейма calc_fib
+            ADD
+            POP BX
+
+            PUSH [BX] //Положили параметр
+            CALL :func_calc_fib
+
+            PUSH BX
+            PUSH 3  //Размер фрейма calc_fib
+            SUB
+            POP BX
+
+            POP [BX + 2] //f_prev_prev
+
+            PUSH [BX + 1] //f_prev
+            PUSH [BX + 2] //f_prev_prev
+
+            ADD
+
+            RET
+
+        :end_if_2
+
+        PUSH 1
+        RET
+
+    :end_if_1
+
+    PUSH 0
+    RET
+
+:func_main
+
+    IN
+    POP [0]
+
+    PUSH [0]
+
+    PUSH BX
+    PUSH 3  //Размер фрейма calc_fib
+    ADD
+    POP BX
+
+    PUSH[BX]
+    CALL :calc_fib
+
+    PUSH BX
+    PUSH 3  //Размер фрейма calc_fib
+    SUB
+    POP BX
+
+    OUT
+
+    RET
+
+
+

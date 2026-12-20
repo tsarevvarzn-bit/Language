@@ -187,6 +187,10 @@ const char* getNodeColor(const node_t* const root_p){
         case VARIABLE_NODE:
 
             return VARIABLE_NODE_COLOR;
+        
+        case VAR_IDX_NODE:
+
+            return VARIABLE_NODE_COLOR;
 
         default:
 

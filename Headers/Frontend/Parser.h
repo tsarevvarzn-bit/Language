@@ -15,7 +15,7 @@ struct parsing_context_t{
           char* const   var_names;
 };
 
-node_t* getG                (tokens_array_t tok_array, const char* const txt);
+ast_t getG                (tokens_array_t tok_array, const char* const txt);
 
 node_t* getCommands         (parsing_context_t* const parsing_context_p);
 node_t* getCommand          (parsing_context_t* const parsing_context_p);
@@ -35,9 +35,7 @@ node_t* getInput            (parsing_context_t* const parsing_context_p);
 
 node_t* checkOnEOL          (parsing_context_t* const parsing_context_p, node_t* val);
 
-bool isVarInTable           (const char* const name, const char* const vars_array);
-bool addVarInTable          (const char* const name,       char* const vars_array);
-
-void printNamesTable        (const char* const names_array, FILE* const out_file);
+bool varToIdx               (node_t * const node_p, const char* const vars_array);
+bool addVarInTable          (const char* const name,       char* const vars_array, node_t* const node_p);
 
 #endif

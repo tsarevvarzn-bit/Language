@@ -17,135 +17,135 @@ digraph {
         style = filled
         fillcolor = "yellow"
     ]
-    "0000015AA0C98160" [label = "OP_CONNECT", fillcolor = "yellow"]
+    "0000025FA0A67F60" [label = "OP", fillcolor = "yellow"]
 
-    "0000015AA0C98460" [label = "signal", fillcolor = "yellow"]
+    "0000025FA0A67EE0" [label = "INIT", fillcolor = "yellow"]
 
-    "0000015AA0CA6FB0" [label = "x", fillcolor = "#4fb6b6"]
+    "0000025FA0A76FB0" [label = "[0]", fillcolor = "#4fb6b6"]
 
-    "0000015AA0CA7010" [label = "9", fillcolor = "#40b940"]
+    "0000025FA0A77010" [label = "9", fillcolor = "#40b940"]
 
-   "0000015AA0C98460"->"0000015AA0CA6FB0"
-   "0000015AA0C98460"->"0000015AA0CA7010"
-   {rank=same; "0000015AA0CA6FB0"; "0000015AA0CA6FB0"}
-    "0000015AA0C982A0" [label = "OP_CONNECT", fillcolor = "yellow"]
+   "0000025FA0A67EE0"->"0000025FA0A76FB0"
+   "0000025FA0A67EE0"->"0000025FA0A77010"
+   {rank=same; "0000025FA0A76FB0"; "0000025FA0A76FB0"}
+    "0000025FA0A68020" [label = "OP", fillcolor = "yellow"]
 
-    "0000015AA0C983E0" [label = "signal", fillcolor = "yellow"]
+    "0000025FA0A67FA0" [label = "INIT", fillcolor = "yellow"]
 
-    "0000015AA0CA70A0" [label = "y", fillcolor = "#4fb6b6"]
+    "0000025FA0A770A0" [label = "[1]", fillcolor = "#4fb6b6"]
 
-    "0000015AA0CA7100" [label = "0", fillcolor = "#40b940"]
+    "0000025FA0A77100" [label = "0", fillcolor = "#40b940"]
 
-   "0000015AA0C983E0"->"0000015AA0CA70A0"
-   "0000015AA0C983E0"->"0000015AA0CA7100"
-   {rank=same; "0000015AA0CA70A0"; "0000015AA0CA70A0"}
-    "0000015AA0C97D60" [label = "OP_CONNECT", fillcolor = "yellow"]
+   "0000025FA0A67FA0"->"0000025FA0A770A0"
+   "0000025FA0A67FA0"->"0000025FA0A77100"
+   {rank=same; "0000025FA0A770A0"; "0000025FA0A770A0"}
+    "0000025FA0A68360" [label = "OP", fillcolor = "yellow"]
 
-    "0000015AA0C97CE0" [label = "signal", fillcolor = "yellow"]
+    "0000025FA0A682A0" [label = "INIT", fillcolor = "yellow"]
 
-    "0000015AA0CA7190" [label = "var_3", fillcolor = "#4fb6b6"]
+    "0000025FA0A77190" [label = "[2]", fillcolor = "#4fb6b6"]
 
-    "0000015AA0CA71F0" [label = "0", fillcolor = "#40b940"]
+    "0000025FA0A771F0" [label = "0", fillcolor = "#40b940"]
 
-   "0000015AA0C97CE0"->"0000015AA0CA7190"
-   "0000015AA0C97CE0"->"0000015AA0CA71F0"
-   {rank=same; "0000015AA0CA7190"; "0000015AA0CA7190"}
-    "0000015AA0C98820" [label = "OP_CONNECT", fillcolor = "yellow"]
+   "0000025FA0A682A0"->"0000025FA0A77190"
+   "0000025FA0A682A0"->"0000025FA0A771F0"
+   {rank=same; "0000025FA0A77190"; "0000025FA0A77190"}
+    "0000025FA0A68420" [label = "OP", fillcolor = "yellow"]
 
-    "0000015AA0C982E0" [label = "signal", fillcolor = "yellow"]
+    "0000025FA0A683A0" [label = "INIT", fillcolor = "yellow"]
 
-    "0000015AA0CA7280" [label = "var_lab", fillcolor = "#4fb6b6"]
+    "0000025FA0A77280" [label = "[3]", fillcolor = "#4fb6b6"]
 
-    "0000015AA0CA72E0" [label = "0", fillcolor = "#40b940"]
+    "0000025FA0A772E0" [label = "0", fillcolor = "#40b940"]
 
-   "0000015AA0C982E0"->"0000015AA0CA7280"
-   "0000015AA0C982E0"->"0000015AA0CA72E0"
-   {rank=same; "0000015AA0CA7280"; "0000015AA0CA7280"}
-    "0000015AA0CAA2B0" [label = "OP_CONNECT", fillcolor = "yellow"]
+   "0000025FA0A683A0"->"0000025FA0A77280"
+   "0000025FA0A683A0"->"0000025FA0A772E0"
+   {rank=same; "0000025FA0A77280"; "0000025FA0A77280"}
+    "0000025FA0A79FB0" [label = "OP", fillcolor = "yellow"]
 
-    "0000015AA0CA9D30" [label = "prozvonit", fillcolor = "yellow"]
+    "0000025FA0A79830" [label = "IF", fillcolor = "yellow"]
 
-    "0000015AA0C97A60" [label = "-", fillcolor = "yellow"]
+    "0000025FA0A68460" [label = "-", fillcolor = "yellow"]
 
-    "0000015AA0CA73A0" [label = "x", fillcolor = "#4fb6b6"]
+    "0000025FA0A773A0" [label = "[0]", fillcolor = "#4fb6b6"]
 
-    "0000015AA0CA7400" [label = "1", fillcolor = "#40b940"]
+    "0000025FA0A77400" [label = "1", fillcolor = "#40b940"]
 
-   "0000015AA0C97A60"->"0000015AA0CA73A0"
-   "0000015AA0C97A60"->"0000015AA0CA7400"
-   {rank=same; "0000015AA0CA73A0"; "0000015AA0CA73A0"}
-    "0000015AA0CA9C30" [label = "OP_CONNECT", fillcolor = "yellow"]
+   "0000025FA0A68460"->"0000025FA0A773A0"
+   "0000025FA0A68460"->"0000025FA0A77400"
+   {rank=same; "0000025FA0A773A0"; "0000025FA0A773A0"}
+    "0000025FA0A7A0B0" [label = "OP", fillcolor = "yellow"]
 
-    "0000015AA0C97AA0" [label = "signal", fillcolor = "yellow"]
+    "0000025FA0A684A0" [label = "INIT", fillcolor = "yellow"]
 
-    "0000015AA0CA74C0" [label = "z", fillcolor = "#4fb6b6"]
+    "0000025FA0A774C0" [label = "[4]", fillcolor = "#4fb6b6"]
 
-    "0000015AA0CA7520" [label = "0", fillcolor = "#40b940"]
+    "0000025FA0A77520" [label = "0", fillcolor = "#40b940"]
 
-   "0000015AA0C97AA0"->"0000015AA0CA74C0"
-   "0000015AA0C97AA0"->"0000015AA0CA7520"
-   {rank=same; "0000015AA0CA74C0"; "0000015AA0CA74C0"}
-    "0000015AA0CAA2F0" [label = "OP_CONNECT", fillcolor = "yellow"]
+   "0000025FA0A684A0"->"0000025FA0A774C0"
+   "0000025FA0A684A0"->"0000025FA0A77520"
+   {rank=same; "0000025FA0A774C0"; "0000025FA0A774C0"}
+    "0000025FA0A79B70" [label = "OP", fillcolor = "yellow"]
 
-    "0000015AA0CA97F0" [label = "=", fillcolor = "yellow"]
+    "0000025FA0A7A0F0" [label = "=", fillcolor = "yellow"]
 
-    "0000015AA0CA7580" [label = "z", fillcolor = "#4fb6b6"]
+    "0000025FA0A77580" [label = "[4]", fillcolor = "#4fb6b6"]
 
-    "0000015AA0CA75E0" [label = "3", fillcolor = "#40b940"]
+    "0000025FA0A775E0" [label = "3", fillcolor = "#40b940"]
 
-   "0000015AA0CA97F0"->"0000015AA0CA7580"
-   "0000015AA0CA97F0"->"0000015AA0CA75E0"
-   {rank=same; "0000015AA0CA7580"; "0000015AA0CA7580"}
-    "0000015AA0CAA1F0" [label = "OP_CONNECT", fillcolor = "yellow"]
+   "0000025FA0A7A0F0"->"0000025FA0A77580"
+   "0000025FA0A7A0F0"->"0000025FA0A775E0"
+   {rank=same; "0000025FA0A77580"; "0000025FA0A77580"}
+    "0000025FA0A79A70" [label = "OP", fillcolor = "yellow"]
 
-    "0000015AA0CAA4F0" [label = "=", fillcolor = "yellow"]
+    "0000025FA0A79A30" [label = "=", fillcolor = "yellow"]
 
-    "0000015AA0CA7640" [label = "z", fillcolor = "#4fb6b6"]
+    "0000025FA0A77640" [label = "[4]", fillcolor = "#4fb6b6"]
 
-    "0000015AA0CAA0B0" [label = "-", fillcolor = "yellow"]
+    "0000025FA0A79F70" [label = "-", fillcolor = "yellow"]
 
-    "0000015AA0CA76A0" [label = "izmerit", fillcolor = "yellow"]
+    "0000025FA0A776A0" [label = "IN", fillcolor = "yellow"]
 
-    "0000015AA0CA7700" [label = "4", fillcolor = "#40b940"]
+    "0000025FA0A77700" [label = "4", fillcolor = "#40b940"]
 
-   "0000015AA0CAA0B0"->"0000015AA0CA76A0"
-   "0000015AA0CAA0B0"->"0000015AA0CA7700"
-   {rank=same; "0000015AA0CA76A0"; "0000015AA0CA76A0"}
-   "0000015AA0CAA4F0"->"0000015AA0CA7640"
-   "0000015AA0CAA4F0"->"0000015AA0CAA0B0"
-   {rank=same; "0000015AA0CA7640"; "0000015AA0CA7640"}
-    "0000015AA0CA9CB0" [label = "OP_CONNECT", fillcolor = "yellow"]
+   "0000025FA0A79F70"->"0000025FA0A776A0"
+   "0000025FA0A79F70"->"0000025FA0A77700"
+   {rank=same; "0000025FA0A776A0"; "0000025FA0A776A0"}
+   "0000025FA0A79A30"->"0000025FA0A77640"
+   "0000025FA0A79A30"->"0000025FA0A79F70"
+   {rank=same; "0000025FA0A77640"; "0000025FA0A77640"}
+    "0000025FA0A79970" [label = "OP", fillcolor = "yellow"]
 
-    "0000015AA0CA9CF0" [label = "vivesti", fillcolor = "yellow"]
+    "0000025FA0A7A130" [label = "OUT", fillcolor = "yellow"]
 
-    "0000015AA0CA7790" [label = "z", fillcolor = "#4fb6b6"]
+    "0000025FA0A77790" [label = "[4]", fillcolor = "#4fb6b6"]
 
-   "0000015AA0CA9CF0"->"0000015AA0CA7790"
-   "0000015AA0CA9CB0"->"0000015AA0CA9CF0"
-   "0000015AA0CAA1F0"->"0000015AA0CAA4F0"
-   "0000015AA0CAA1F0"->"0000015AA0CA9CB0"
-   {rank=same; "0000015AA0CAA4F0"; "0000015AA0CAA4F0"}
-   "0000015AA0CAA2F0"->"0000015AA0CA97F0"
-   "0000015AA0CAA2F0"->"0000015AA0CAA1F0"
-   {rank=same; "0000015AA0CA97F0"; "0000015AA0CA97F0"}
-   "0000015AA0CA9C30"->"0000015AA0C97AA0"
-   "0000015AA0CA9C30"->"0000015AA0CAA2F0"
-   {rank=same; "0000015AA0C97AA0"; "0000015AA0C97AA0"}
-   "0000015AA0CA9D30"->"0000015AA0C97A60"
-   "0000015AA0CA9D30"->"0000015AA0CA9C30"
-   {rank=same; "0000015AA0C97A60"; "0000015AA0C97A60"}
-   "0000015AA0CAA2B0"->"0000015AA0CA9D30"
-   "0000015AA0C98820"->"0000015AA0C982E0"
-   "0000015AA0C98820"->"0000015AA0CAA2B0"
-   {rank=same; "0000015AA0C982E0"; "0000015AA0C982E0"}
-   "0000015AA0C97D60"->"0000015AA0C97CE0"
-   "0000015AA0C97D60"->"0000015AA0C98820"
-   {rank=same; "0000015AA0C97CE0"; "0000015AA0C97CE0"}
-   "0000015AA0C982A0"->"0000015AA0C983E0"
-   "0000015AA0C982A0"->"0000015AA0C97D60"
-   {rank=same; "0000015AA0C983E0"; "0000015AA0C983E0"}
-   "0000015AA0C98160"->"0000015AA0C98460"
-   "0000015AA0C98160"->"0000015AA0C982A0"
-   {rank=same; "0000015AA0C98460"; "0000015AA0C98460"}
+   "0000025FA0A7A130"->"0000025FA0A77790"
+   "0000025FA0A79970"->"0000025FA0A7A130"
+   "0000025FA0A79A70"->"0000025FA0A79A30"
+   "0000025FA0A79A70"->"0000025FA0A79970"
+   {rank=same; "0000025FA0A79A30"; "0000025FA0A79A30"}
+   "0000025FA0A79B70"->"0000025FA0A7A0F0"
+   "0000025FA0A79B70"->"0000025FA0A79A70"
+   {rank=same; "0000025FA0A7A0F0"; "0000025FA0A7A0F0"}
+   "0000025FA0A7A0B0"->"0000025FA0A684A0"
+   "0000025FA0A7A0B0"->"0000025FA0A79B70"
+   {rank=same; "0000025FA0A684A0"; "0000025FA0A684A0"}
+   "0000025FA0A79830"->"0000025FA0A68460"
+   "0000025FA0A79830"->"0000025FA0A7A0B0"
+   {rank=same; "0000025FA0A68460"; "0000025FA0A68460"}
+   "0000025FA0A79FB0"->"0000025FA0A79830"
+   "0000025FA0A68420"->"0000025FA0A683A0"
+   "0000025FA0A68420"->"0000025FA0A79FB0"
+   {rank=same; "0000025FA0A683A0"; "0000025FA0A683A0"}
+   "0000025FA0A68360"->"0000025FA0A682A0"
+   "0000025FA0A68360"->"0000025FA0A68420"
+   {rank=same; "0000025FA0A682A0"; "0000025FA0A682A0"}
+   "0000025FA0A68020"->"0000025FA0A67FA0"
+   "0000025FA0A68020"->"0000025FA0A68360"
+   {rank=same; "0000025FA0A67FA0"; "0000025FA0A67FA0"}
+   "0000025FA0A67F60"->"0000025FA0A67EE0"
+   "0000025FA0A67F60"->"0000025FA0A68020"
+   {rank=same; "0000025FA0A67EE0"; "0000025FA0A67EE0"}
 
 }
