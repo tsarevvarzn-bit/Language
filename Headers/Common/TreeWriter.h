@@ -4,7 +4,7 @@
 #include "Common.h"
 #include "TreeOperations.h"
 
-return_codes printTreeInFile      (ast_t ast, const char* const name_of_out_file);
+return_codes printTreeInFile(node_t* root_p, const char* const name_of_out_file);
 void         printSubtreeInFile   (const node_t* const root_p, FILE* const out_file_p);
 
 void printValueOfNode(FILE* const out_file_p, const node_full_value_t node_full_value);

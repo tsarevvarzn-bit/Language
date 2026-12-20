@@ -24,13 +24,11 @@ int main(const int argc, const char* * argv){
 
     // printf("2\n");
 
-    ast_t result = getG(tokens_array, txt);
+    parseTokensAndPrintAST(tokens_array, txt, "AST_after_frontend.txt");
 
     free(txt);
 
-    visualizeTree(result.root_p);
 
-    printTreeInFile(result, "AST_after_frontend.txt");
 
     
 

@@ -12,6 +12,7 @@ const char* const CONST_NODE_COLOR        = "#40b940";
 const char* const MATH_OP_NODE_COLOR      = "yellow"   ;
 const char* const LANG_OP_NODE_COLOR      = "#554dec";
 const char* const VARIABLE_NODE_COLOR     = "#4fb6b6";
+const char* const FUNCTION_NODE_COLOR     = "#b64f9b";
 
 
 const char* const NAME_OF_DOT_DATA_FILE = ".\\Dump\\Log\\DataForVisualization.dot";

@@ -6,16 +6,21 @@
 #include "..\Common\NodeType.h"
 #include "..\Common\TreeOperations.h"
 #include "Tokenizer.h"
+#include "..\Common\Vis.h"
 
 struct parsing_context_t{
 
     tokens_array_t      tok_array;
     int                 idx      ;
     const char* const   txt      ;
-          char* const   var_names;
+          char*         var_names;
+    FILE*               out_file ;
 };
 
-ast_t getG                (tokens_array_t tok_array, const char* const txt);
+return_codes parseTokensAndPrintAST(tokens_array_t tok_array, const char* const txt, const char* const out_file_name);
+
+node_t* getFunctions        (parsing_context_t* const parsing_context_p);
+node_t* getFunction         (parsing_context_t* const parsing_context_p);
 
 node_t* getCommands         (parsing_context_t* const parsing_context_p);
 node_t* getCommand          (parsing_context_t* const parsing_context_p);
@@ -36,6 +41,6 @@ node_t* getInput            (parsing_context_t* const parsing_context_p);
 node_t* checkOnEOL          (parsing_context_t* const parsing_context_p, node_t* val);
 
 bool varToIdx               (node_t * const node_p, const char* const vars_array);
-bool addVarInTable          (const char* const name,       char* const vars_array, node_t* const node_p);
+bool addVarInTable          (FILE* const out_file, const char* const name,       char* const vars_array, node_t* const node_p);
 
 #endif

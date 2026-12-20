@@ -1,6 +1,6 @@
 #include "..\..\Headers\Common\TreeWriter.h"
 
-return_codes printTreeInFile(ast_t ast, const char* const name_of_out_file){
+return_codes printTreeInFile(node_t* root_p, const char* const name_of_out_file){
 
     assert(name_of_out_file);
 
@@ -12,9 +12,8 @@ return_codes printTreeInFile(ast_t ast, const char* const name_of_out_file){
         return RET_ERROR;
     }  
 
-    printNamesTable(ast.vars_name, out_file_p);
 
-    printSubtreeInFile(ast.root_p, out_file_p);
+    printSubtreeInFile(root_p, out_file_p);
 
     fprintf(out_file_p, "\n");
 
@@ -97,6 +96,11 @@ void printNodeType(FILE* const out_file_p, const node_full_value_t node_full_val
         case VAR_IDX_NODE:
 
             fprintf(out_file_p, "VARIABLE IDX");
+            break;
+
+        case FUNCTION_NODE:
+
+            fprintf(out_file_p, "FUNCTION");
             break;
 
         default:

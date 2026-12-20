@@ -23,7 +23,6 @@ struct tokens_array_t{
     int     num_of_tokens;
 };
 
-
 tokens_array_t splitOnTokens    (const char* const txt);
 void skipCommentsAndSpaces      (tokenization_context_t* const tok_context_p);
 void skipShortComment           (tokenization_context_t* const tok_context_p);
@@ -31,7 +30,7 @@ void skipLongComment            (tokenization_context_t* const tok_context_p);
 void skipSpaces                 (tokenization_context_t* const tok_context_p);
 void skipComment                (tokenization_context_t* const tok_context_p);
 bool tryToParseOperator         (tokenization_context_t* const tok_context_p);
-bool tryToParseVar              (tokenization_context_t* const tok_context_p);
+bool tryToParseVarFunc          (tokenization_context_t* const tok_context_p);
 bool tryToParseNum              (tokenization_context_t* const tok_context_p);
 
 void printSyntaxError           (const char* const txt, const position_t position);

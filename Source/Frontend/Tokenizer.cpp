@@ -49,8 +49,8 @@ tokens_array_t splitOnTokens(const char* const txt){
         }else if(tryToParseNum        (tok_context_p) == RET_CORRECT){
             ON_DEBUG_CONSOLE(printf("Tokenization number in %d str %d symbol\n", POS.str, POS.symbol);)
 
-        }else if(tryToParseVar        (tok_context_p) == RET_CORRECT){
-            ON_DEBUG_CONSOLE(printf("Tokenization variable in %d str %d symbol\n", POS.str, POS.symbol);)
+        }else if(tryToParseVarFunc       (tok_context_p) == RET_CORRECT){
+            ON_DEBUG_CONSOLE(printf("Tokenization var of function in %d str %d symbol\n", POS.str, POS.symbol);)
 
         }else if(TXT[TXT_IDX] == '\0'){
             ON_DEBUG_CONSOLE(printf(YELLOW_COLOR "Tokenization end of file in %d str, %d symbol, end of tokenization\n" DEFAULT_COLOR, 
@@ -196,13 +196,13 @@ bool tryToParseOperator(tokenization_context_t* const tok_context_p){
     return false;
 }
 
-bool tryToParseVar(tokenization_context_t* const tok_context_p){
+bool tryToParseVarFunc(tokenization_context_t* const tok_context_p){
 
     assert(tok_context_p);
 
     position_t start_pos = POS;
 
-    char name_of_var[MAX_LEN_OF_VAR_NAME + 1] = "";
+    char name[MAX_LEN_OF_VAR_NAME + 1] = "";
 
     if(! isalpha(TXT[TXT_IDX])){
 
@@ -215,22 +215,22 @@ bool tryToParseVar(tokenization_context_t* const tok_context_p){
 
         if(i >= MAX_LEN_OF_VAR_NAME){
 
-            printf(RED_COLOR "SYNTAX ERROR: too long name of var (max %d symbols) in %d idx\n" DEFAULT_COLOR, MAX_LEN_OF_VAR_NAME, TXT_IDX);
+            printf(RED_COLOR "SYNTAX ERROR: too long name of var or function (max %d symbols) in %d idx\n" DEFAULT_COLOR, MAX_LEN_OF_VAR_NAME, TXT_IDX);
             printSyntaxError(TXT, POS);
 
             return NULL;
         }
 
-        name_of_var[i] = TXT[TXT_IDX];
+        name[i] = TXT[TXT_IDX];
         
         i++;
         TXT_IDX++;
         POS.symbol++;
     }
 
-    name_of_var[i] = '\0';
+    name[i] = '\0';
 
-    node_value_union_t value = {.name = strdup(name_of_var)};
+    node_value_union_t value = {.name = strdup(name)};
     TOK_ARRAY[TOK_IDX].full_value = {.node_type = VARIABLE_NODE, .value = value};
     TOK_ARRAY[TOK_IDX].position   = start_pos;  
     NODE_INIT

@@ -267,6 +267,11 @@ void printValueOfNode(FILE* const out_file_p, const node_full_value_t node_full_
             fprintf(out_file_p, "[%d]", node_full_value.value.idx_in_table_of_names);
             break;
 
+        case FUNCTION_NODE:
+
+            fprintf(out_file_p, "%s", node_full_value.value.name);
+            break;
+
         default:
 
             printf(RED_COLOR "ERROR: incorrect node value type\n" DEFAULT_COLOR);

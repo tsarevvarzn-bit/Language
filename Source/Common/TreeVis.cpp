@@ -192,6 +192,10 @@ const char* getNodeColor(const node_t* const root_p){
 
             return VARIABLE_NODE_COLOR;
 
+        case FUNCTION_NODE:
+
+            return FUNCTION_NODE_COLOR;
+
         default:
 
             printf(RED_COLOR "ERROR: incorrect type of node %p while getting the color of node\n", root_p);

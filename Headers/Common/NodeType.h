@@ -9,6 +9,7 @@ enum types_of_node{
     OPERATOR_NODE   = 1,
     VARIABLE_NODE   = 2,
     VAR_IDX_NODE    = 3,
+    FUNCTION_NODE   = 4,
 };
 
 enum branch_codes{
@@ -19,10 +20,10 @@ enum branch_codes{
 
 union node_value_union_t{
 
-    double            const_value   ;
-    operator_codes    operator_code ;
-    const char*       name          ;
-    int               idx_in_table_of_names;
+    double            const_value           ;
+    operator_codes    operator_code         ;
+    const char*       name                  ;
+    int               idx_in_table_of_names ;
 };
 
 struct node_full_value_t{
