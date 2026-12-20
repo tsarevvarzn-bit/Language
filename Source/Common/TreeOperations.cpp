@@ -40,7 +40,9 @@ node_t* createConstNode(double value,  position_t pos, node_t* left_p, node_t* r
 
 node_t* createVarNode(const char* const value,  position_t pos, node_t* left_p, node_t* right_p){
 
-    node_full_value_t full_node_value = {.node_type = VARIABLE_NODE, .value = { .name  = strdup(value)}};
+    node_full_value_t full_node_value = {.node_type = VARIABLE_NODE, .value = { .name  = ""}};
+
+    strncpy(full_node_value.value.name, value, MAX_LEN_OF_VAR_NAME);
 
     return createNode(full_node_value, pos, left_p, right_p);
 }

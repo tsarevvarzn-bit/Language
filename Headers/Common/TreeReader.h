@@ -19,6 +19,9 @@ return_codes parseVarValue      (const char* const        tree_text   ,
                                  size_t* const            symbol_idx_p,
                                  node_full_value_t* const full_value_p);
 
+return_codes parseFuncValue(const char* const       tree_text   ,
+                           size_t* const            symbol_idx_p,
+                           node_full_value_t* const full_value_p);
 return_codes parseConstValue    (const char* const        tree_text   ,
                                 size_t* const             symbol_idx_p,
                                 node_full_value_t* const  full_value_p);

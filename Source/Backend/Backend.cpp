@@ -12,35 +12,35 @@ if(func == RET_ERROR){      \
 #define OP_CODE     (root_p->full_value.value.operator_code)
 
     
-return_codes printCommandsTreeInAsmFile(node_t* root_p, const char* const name_of_asm_file, const char* const vars_array){
+// return_codes printCommandsTreeInAsmFile(node_t* root_p, const char* const name_of_asm_file, const char* const vars_array){
 
-    assert(root_p);
-    assert(name_of_asm_file);
+//     assert(root_p);
+//     assert(name_of_asm_file);
 
-    backend_context_t back_context = {
+//     backend_context_t back_context = {
 
-        .out_file = fopen(name_of_asm_file, "w"),
-        .vars_table = createVarsTable(vars_array)
-    };
+//         .out_file = fopen(name_of_asm_file, "w"),
+//         .vars_table = createVarsTable(vars_array)
+//     };
 
-    if(back_context.out_file == NULL){
+//     if(back_context.out_file == NULL){
 
-        printf(RED_COLOR "ERROR: can't open file for asm out with name: <%s>\n" DEFAULT_COLOR, name_of_asm_file);
-        return RET_ERROR;
-    }
+//         printf(RED_COLOR "ERROR: can't open file for asm out with name: <%s>\n" DEFAULT_COLOR, name_of_asm_file);
+//         return RET_ERROR;
+//     }
 
-    printf("Start recoursing\n");
+//     printf("Start recoursing\n");
 
-    printCommandsInFile(back_context, root_p);
+//     printCommandsInFile(back_context, root_p);
 
-    printf("End recoursing\n");
+//     printf("End recoursing\n");
     
-    fclose(back_context.out_file);
+//     fclose(back_context.out_file);
 
-    printf(GREEN_COLOR "Correct printing asm code in %s file\n" DEFAULT_COLOR, name_of_asm_file);
+//     printf(GREEN_COLOR "Correct printing asm code in %s file\n" DEFAULT_COLOR, name_of_asm_file);
 
-    return RET_CORRECT;
-}
+//     return RET_CORRECT;
+// }
 
 return_codes printCommandsInFile(const backend_context_t back_context, const node_t* const root_p){
     

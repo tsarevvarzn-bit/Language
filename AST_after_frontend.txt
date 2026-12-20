@@ -6,4 +6,5 @@ calc_fib
 main
 0 | a
 1 | N
+efn
 (OP(DEF([calc_fib])(OP([0])(OP(IF(-([0])(0))(OP(IF(-([0])(1))(OP(INIT([1])(CALL([calc_fib])(-([0])(1))))(OP(INIT([2])(CALL([calc_fib])(-([0])(2))))(OP(RET(+([1])([2])))))))(OP(RET(1)))))(OP(INIT([3])(/(*(34)(67.1))(2)))(OP(RET(0)))))))(OP(DEF([main])(OP([0])(OP(INIT([1])(IN))(OP(OUT(CALL([calc_fib])([1])))))))))

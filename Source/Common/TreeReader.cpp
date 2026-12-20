@@ -43,8 +43,6 @@ return_codes startProcessingFile(node_t** const root_p_p, const char* const tree
 
     size_t symbol_idx = 1;
 
-    // processNamesTable()
-
     node_full_value_t full_value = {};
 
     if(parseNodeValue(tree_text, &symbol_idx, &full_value) == RET_ERROR){ // При этом скипаем до (
@@ -145,9 +143,17 @@ return_codes parseNodeValue(const char* const        tree_text   ,
 
     if(tree_text[*symbol_idx_p] == '['){
 
+        printf("Detected [ on %llu idx\n", *symbol_idx_p);
+
         (*symbol_idx_p)++;
-        return_code = parseVarValue(tree_text, symbol_idx_p, full_value_p);
-        (*symbol_idx_p)++;
+
+        if(isdigit(tree_text[*symbol_idx_p])){
+
+            return_code = parseVarValue(tree_text, symbol_idx_p, full_value_p);
+        }else{
+
+            return_code = parseFuncValue(tree_text, symbol_idx_p, full_value_p);
+        }
 
     }else if(isdigit(tree_text[*symbol_idx_p]) || (tree_text[*symbol_idx_p] == '-' && isdigit(tree_text[(*symbol_idx_p) + 1]))){
 
@@ -189,6 +195,34 @@ return_codes parseVarValue(const char* const        tree_text   ,
     return RET_ERROR;
 }
 
+return_codes parseFuncValue(const char* const       tree_text   ,
+                           size_t* const            symbol_idx_p,
+                           node_full_value_t* const full_value_p){
+
+    assert(tree_text);
+    assert(symbol_idx_p);
+    assert(full_value_p);
+
+
+    full_value_p->node_type = FUNCTION_NODE;
+
+    printf("\n%s\n", tree_text + (*symbol_idx_p));
+
+    // printf("%d", sscanf(tree_text + (*symbol_idx_p), "%[^]]", (full_value_p->value.name)));
+
+    // char buf[100] = "";
+
+    if(sscanf(tree_text + (*symbol_idx_p), "%[^]]", (full_value_p->value.name)) == 1){
+
+        printf("TreeReader readed func with name %s\n", full_value_p->value.name);
+        return RET_CORRECT;
+    }
+
+    printf("can't read\n");
+
+    return RET_ERROR;
+}
+
 return_codes parseConstValue(const char* const        tree_text   ,
                              size_t* const            symbol_idx_p,
                              node_full_value_t* const full_value_p){
@@ -223,9 +257,9 @@ return_codes parseOperationValue(const char* const        tree_text   ,
 
     for(size_t i = 0; i < (sizeof(OPERATORS)/sizeof(OPERATORS[0])); i++){
 
-        if(OPERATORS[i].is_need_to_parse && (strncmp(tree_text + *symbol_idx_p, OPERATORS[i].ast_form, strlen(OPERATORS[i].ast_form)) == 1)){
+        if(strncmp(tree_text + *symbol_idx_p, OPERATORS[i].ast_form, strlen(OPERATORS[i].ast_form)) == 0){
 
-            full_value_p->value.operator_code = (operator_codes) i;
+            full_value_p->value.operator_code = (operator_codes) OPERATORS[i].code;
 
             ON_DEBUG_CONSOLE( printf("Detected operation %s\n", OPERATORS[i].txt_form); )
 

@@ -22,7 +22,7 @@ union node_value_union_t{
 
     double            const_value           ;
     operator_codes    operator_code         ;
-    const char*       name                  ;
+    char              name[MAX_LEN_OF_VAR_NAME]                  ;
     int               idx_in_table_of_names ;
 };
 
