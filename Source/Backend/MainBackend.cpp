@@ -14,7 +14,8 @@ int main(const int argc, const char* * argv){
 
         .out_file = fopen(argv[1], "w"),
         .funcs = {},
-        .num_of_funcs = 0
+        .num_of_funcs = 0,
+        .current_func = 0
     }; 
 
     if(back_context.out_file == NULL){
@@ -27,7 +28,7 @@ int main(const int argc, const char* * argv){
         printf(RED_COLOR "ERROR: incorrect reading of AST\n" DEFAULT_COLOR);
     }
 
-    printCommandsInFile(back_context, root_p);
+    printCommandsInFile(&back_context, root_p);
 
     
 

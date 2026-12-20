@@ -21,6 +21,7 @@ struct backend_context_t{
     FILE*       const out_file          ;
     funct_t     funcs[MAX_NUM_OF_FUNCS] ;
     int         num_of_funcs            ;
+    int         current_func            ;
 };
 
 /*!SECTION
@@ -106,16 +107,21 @@ ADD
 POP [bx + 2] // 2 - индекс 
 
 */
-return_codes printCommandsTreeInAsmFile (node_t* root_p, const char* const name_of_asm_file, const char* const vars_array);
+return_codes printTreeInAsmFile         (backend_context_t* const back_context_p, const node_t* const root_p);
 
-return_codes printCommandsInFile        (const backend_context_t back_context, const node_t* const root_p);
-return_codes printVarInitCode           (const backend_context_t back_context, const node_t* const root_p);
-return_codes printIf                    (const backend_context_t back_context, const node_t* const root_p);
-return_codes printOutput                (const backend_context_t back_context, const node_t* const root_p);
-return_codes printNewVarVal             (const backend_context_t back_context, const node_t* const root_p);
-return_codes calculateExprInStack       (const backend_context_t back_context, const node_t* const root_p);
-return_codes putVarValueInStack         (const backend_context_t back_context, const node_t* const root_p);
+return_codes printFuncDefsInFile        (backend_context_t* const back_context_p, const node_t* const root_p);
+return_codes printFuncDefCode           (backend_context_t* const back_context_p, const node_t* const root_p);
 
-// back_var_info_t*  createVarsTable            (const char* const vars);
+return_codes printCommandsInFile        (backend_context_t* const back_context_p, const node_t* const root_p);
+
+return_codes printVarInitCode           (backend_context_t* const back_context_p, const node_t* const root_p);
+return_codes printIf                    (backend_context_t* const back_context_p, const node_t* const root_p);
+return_codes printOutput                (backend_context_t* const back_context_p, const node_t* const root_p);
+return_codes printNewVarVal             (backend_context_t* const back_context_p, const node_t* const root_p);
+return_codes printCall                  (backend_context_t* const back_context_p, const node_t* const root_p);
+return_codes printRet                   (backend_context_t* const back_context_p, const node_t* const root_p);
+return_codes calculateExprInStack       (backend_context_t* const back_context_p, const node_t* const root_p);
+
+char*        getNameOfVar          (backend_context_t* const back_context_p, const node_t* const root_p);
 
 #endif

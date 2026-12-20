@@ -230,7 +230,8 @@ bool tryToParseVarFunc(tokenization_context_t* const tok_context_p){
 
     name[i] = '\0';
 
-    node_value_union_t value = {.name = strdup(name)};
+    node_value_union_t value = {.name = NULL};
+    strncpy(value.name, name, MAX_LEN_OF_VAR_NAME);
     TOK_ARRAY[TOK_IDX].full_value = {.node_type = VARIABLE_NODE, .value = value};
     TOK_ARRAY[TOK_IDX].position   = start_pos;  
     NODE_INIT
