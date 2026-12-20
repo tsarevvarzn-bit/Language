@@ -1,0 +1,14 @@
+PUSH 0
+POP BX
+CALL :func_main
+HLT
+
+:func_calc_fib
+
+PUSH 0
+JE :endif_0 //Проверяем, является ли выражение нулем
+
+
+PUSH 0
+JE :endif_0 //Проверяем, является ли выражение нулем
+

@@ -6,10 +6,10 @@ if(func == RET_ERROR){      \
     return RET_ERROR;       \
 }
 
-#define ASSERT(expr, comment)                   \
-if(! (expr)){                                   \
-    printf(RED_COLOR "ERROR:" comment "\n");    \
-    return RET_ERROR;                           \
+#define ASSERT(expr, comment)                               \
+if(! (expr)){                                               \
+    printf(RED_COLOR "ERROR: " comment "\n" DEFAULT_COLOR);  \
+    return RET_ERROR;                                       \
 }
 
 #define OUT_FILE        (back_context_p->out_file)
@@ -53,7 +53,9 @@ return_codes printFuncDefsInFile(backend_context_t* const back_context_p, const 
 
     }else if(OP_CODE == FUNC_DEF_CODE){ 
 
-        return printFuncDefCode (back_context_p, root_p);
+        return_codes ret_code = printFuncDefCode (back_context_p, root_p);
+        FUNC_IDX++;
+        return ret_code;
 
     }else{
         
@@ -67,17 +69,24 @@ return_codes printFuncDefCode(backend_context_t* const back_context_p, const nod
     
     assert(OP_CODE == FUNC_DEF_CODE);
 
+    // printValueOfNode(stdout, root_p->full_value);
+    //         printValueOfNode(stdout, root_p->left_p->full_value);
+    //         printValueOfNode(stdout, root_p->right_p->full_value);
+
     ASSERT(root_p->left_p != NULL, "left kid of func def is null - incorrect tree")
-    ASSERT(root_p->left_p->full_value.node_type == VARIABLE_NODE, "left kid of func def is not a name of func - incorrect tree")
+    ASSERT(root_p->left_p->full_value.node_type == FUNCTION_NODE, "left kid of func def is not a name of func - incorrect tree")
     ASSERT(root_p->right_p != NULL, "there is no right kid of var init node, expected expression")
 
     fprintf(OUT_FILE, 
         ":func_%s\n",
     root_p->left_p->full_value.value.name);
 
-    ASSERT(root_p->right_p->right_p != NULL, "there is no right of right kid of func def - code of func")
+    ASSERT(root_p->right_p->right_p != NULL, "there is no right kid of right kid of func def - code of func")
+    // printValueOfNode(stdout, root_p->full_value);   
+    // printValueOfNode(stdout, root_p->left_p->full_value);
+    // printValueOfNode(stdout, root_p->right_p->full_value);
     
-    return printCommandsInFile(back_context_p, root_p->right_p->right_p);
+    return printCommandsInFile(back_context_p, (root_p->right_p)->right_p);
 }
 
 return_codes printCommandsInFile(backend_context_t* const back_context_p, const node_t* const root_p){
@@ -111,16 +120,16 @@ return_codes printCommandsInFile(backend_context_t* const back_context_p, const 
         case FUNC_RET_CODE:     return printRet         (back_context_p, root_p);
 
         default:
-            printf(RED_COLOR "ERROR: incorrect lang operation code on input of printCommandsInFile(): %d", 
+            printf(RED_COLOR "ERROR: incorrect lang operation code on input of printCommandsInFile(): %d" DEFAULT_COLOR, 
                 root_p->full_value.value.operator_code);
-
-            printValueOfNode(st)
+                
             return RET_ERROR;
     }
 }
 
 return_codes printVarInitCode(backend_context_t* const back_context_p, const node_t* const root_p){
     
+    assert(root_p);
     assert(OP_CODE == VAR_INIT_CODE);
 
     ASSERT(root_p->left_p != NULL, "there is no left kid of init - expected var")
@@ -172,7 +181,7 @@ return_codes printOutput(backend_context_t* const back_context_p, const node_t* 
 
     ASSERT(root_p->left_p, "there is no left kid of output - expected expression")
 
-    RET_IF_ERROR(calculateExprInStack(back_context_p, root_p->right_p))
+    RET_IF_ERROR(calculateExprInStack(back_context_p, root_p->left_p))
 
     fprintf(OUT_FILE,
         "OUT\n"
@@ -257,13 +266,27 @@ return_codes calculateExprInStack(backend_context_t* const back_context_p, const
 
         case OPERATOR_NODE:
 
-            RET_IF_ERROR(calculateExprInStack(back_context_p, root_p->left_p))
-            
-            RET_IF_ERROR(calculateExprInStack(back_context_p, root_p->right_p))
+            if(OPERATORS[OP_CODE].is_math){
 
-            fprintf(OUT_FILE,
-                "%s\n",
-            OPERATORS[root_p->full_value.value.operator_code].ast_form);
+                RET_IF_ERROR(calculateExprInStack(back_context_p, root_p->left_p))
+            
+                RET_IF_ERROR(calculateExprInStack(back_context_p, root_p->right_p))
+
+                fprintf(OUT_FILE,
+                    "%s\n",
+                OPERATORS[root_p->full_value.value.operator_code].ast_form);
+
+            }else if (OP_CODE == FUNC_CALL_CODE){
+
+                printCall(back_context_p, root_p);
+
+            }else{
+
+                printf(RED_COLOR "ERROR: calculateExprInStack() get node with incorrect op_code: %d\n" DEFAULT_COLOR,
+                    OP_CODE);
+                    
+                return RET_ERROR;
+            }
 
             return RET_CORRECT;
         
@@ -271,9 +294,10 @@ return_codes calculateExprInStack(backend_context_t* const back_context_p, const
             
             fprintf(OUT_FILE,
                 "PUSH [BX + %d] //Переменная %s\n",
-            root_p->left_p->full_value.value.idx_in_table_of_names, getNameOfVar(back_context_p, root_p->left_p));
+            root_p->full_value.value.idx_in_table_of_names, getNameOfVar(back_context_p, root_p));
             return RET_CORRECT;
         
+
         default:
 
             printf(RED_COLOR "ERROR: calculateExprInStack() get node with incorrect type: %d\n" DEFAULT_COLOR,
@@ -288,7 +312,7 @@ char* getNameOfVar(backend_context_t* const back_context_p, const node_t* const 
     assert(root_p);
     assert(root_p->full_value.node_type == VAR_IDX_NODE);
 
-    return VARS + root_p->full_value.value.idx_in_table_of_names;
+    return VARS + (root_p->full_value.value.idx_in_table_of_names) * MAX_LEN_OF_VAR_NAME;
 }
 
 #undef OUT_FILE    
