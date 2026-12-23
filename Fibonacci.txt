@@ -30,8 +30,10 @@ wqeg
 wqeg
  */
 
-spaiat new_func(){
+spaiat new_func(signal x){
 
+    signal y = 1
+    signal z = (x+y)
 
     
 }

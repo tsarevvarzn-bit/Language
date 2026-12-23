@@ -31,7 +31,9 @@
 #define ASSERT_LANG_TOKEN(check_value, comment)                                                 \
     ASSERT_SYNTAX(IDX != TOK_NUM && TYPE == OPERATOR_NODE && OP_CODE == check_value, comment)  
 
-
+#define ASSERT_LANG_TOKEN_AND_SKIP(check_value, comment)                                        \
+    ASSERT_LANG_TOKEN(check_value, comment)                                                     \
+    IDX++;
 
 return_codes parseTokensAndPrintAST(tokens_array_t tok_array, const char* const txt, const char* const out_file_name){
 
@@ -49,14 +51,8 @@ return_codes parseTokensAndPrintAST(tokens_array_t tok_array, const char* const 
 
     node_t* root_p = getFunctions(parsing_context_p);
 
-    if(IDX != TOK_NUM){
-
-        printf(RED_COLOR "PARSING ERROR: can't parsing, expected right function in %d str %d idx\n" DEFAULT_COLOR, 
-            POS.str, POS.symbol);
-        printSyntaxError(txt, POS);
-
+    if(IDX != TOK_NUM)
         return RET_ERROR;
-    }
 
     visualizeTree(root_p);
 
@@ -74,8 +70,11 @@ node_t* getFunctions(parsing_context_t* const parsing_context_p){
 
     node_t* left_part  = createOpNode(OP_CONNECT_CODE, POS, getFunction(parsing_context_p), NULL);
 
-    if(left_part->left_p == NULL)
-        return left_part;
+    if(left_part->left_p == NULL){
+
+        deleteTree(left_part);
+        return NULL;
+    }
 
     node_t* first_p = left_part;
     node_t* right_part = getFunction(parsing_context_p);
@@ -87,7 +86,7 @@ node_t* getFunctions(parsing_context_t* const parsing_context_p){
         right_part = getFunction(parsing_context_p);
 
     }
-    
+
     return first_p;
 }
 
@@ -111,31 +110,26 @@ node_t* getFunction(parsing_context_t* const parsing_context_p){
     IDX++;
 
 
-    ASSERT_LANG_TOKEN(L_P_ROUND_CODE, "expected '(' after name of function")
-    IDX++;
+    ASSERT_LANG_TOKEN_AND_SKIP(L_P_ROUND_CODE, "expected '(' after name of function")
     
-    ASSERT_LANG_TOKEN(VAR_INIT_CODE, "expected signal - var init after name of function")
-    IDX++;
+    ASSERT_LANG_TOKEN_AND_SKIP(VAR_INIT_CODE, "expected signal - var init after name of function")
 
     ASSERT_SYNTAX(TYPE == VARIABLE_NODE, "expected param of function")
     addVarInTable(OUT_FILE, VARS, TOKENS + IDX);
     node_t* func_right_root_p = createOpNode(OP_CONNECT_CODE, POS, TOKENS + IDX, NULL);
     IDX++;
 
-    ASSERT_LANG_TOKEN(R_P_ROUND_CODE, "expected ')' after name of function")
-    IDX++;
+    ASSERT_LANG_TOKEN_AND_SKIP(R_P_ROUND_CODE, "expected ')' after name of function")
 
 
-    ASSERT_LANG_TOKEN(L_P_CURLY_CODE, "expected '{' after name of function")
-    IDX++;
+    ASSERT_LANG_TOKEN_AND_SKIP(L_P_CURLY_CODE, "expected '{' after name of function")
 
     func_right_root_p->right_p = getCommands(parsing_context_p);
     node_t* func_root_p = createOpNode(FUNC_DEF_CODE, POS, func_name, func_right_root_p);
 
     ASSERT_SYNTAX(func_root_p != NULL, "expected code of function")
 
-    ASSERT_LANG_TOKEN(R_P_CURLY_CODE, "expected '}' after name of function")
-    IDX++;
+    ASSERT_LANG_TOKEN_AND_SKIP(R_P_CURLY_CODE, "expected '}' after name of function")
 
     return func_root_p;
 }
@@ -158,13 +152,10 @@ node_t* getCommands(parsing_context_t* const parsing_context_p){
         left_part->right_p = createOpNode(OP_CONNECT_CODE, POS, right_part, NULL);
         left_part = left_part->right_p;
         right_part = getCommand(parsing_context_p);
-
     }
     
     return first_p;
 }
-
-// func_connect(main(param(a)(param(b)))())(func_connect(calc_descr(param(a)())())(func_connect(calc_lin_eq()())()))
 
 node_t* getCommand(parsing_context_t* const parsing_context_p){
 
@@ -173,11 +164,9 @@ node_t* getCommand(parsing_context_t* const parsing_context_p){
 
     node_t* val = NULL;
 
-    printf("%d %d", POS.str, POS.symbol);
-
     printValueOfNode(stdout, TOKENS[IDX].full_value);
     
-    if(     (val = getInit(parsing_context_p)) != NULL){
+    if(      (val = getInit(parsing_context_p)) != NULL){
         
         return checkOnEOL(parsing_context_p, val);
 

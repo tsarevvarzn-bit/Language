@@ -6,3 +6,5 @@ main
 0 | a
 1 | N
 new_func
+0 | x
+1 | y
