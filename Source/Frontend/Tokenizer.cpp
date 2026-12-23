@@ -145,8 +145,11 @@ void skipLongComment(tokenization_context_t* const tok_context_p){
 
     assert(tok_context_p);
 
+    printf("Try to detect comment\n");
+
     if(TXT[TXT_IDX] == '/' && TXT[TXT_IDX + 1] == '*'){
         
+        printf("Start processing long comment in %d %d pos\n", POS.str, POS.symbol);
         TXT_IDX += 2;
         POS.symbol +=2;
         
@@ -161,6 +164,11 @@ void skipLongComment(tokenization_context_t* const tok_context_p){
                 POS.symbol = 1;
             }
         }
+
+        TXT_IDX += 2;
+        POS.symbol +=2;
+
+        printf("End processing long comment in %d %d pos\n", POS.str, POS.symbol);
 
         if(TXT[TXT_IDX] == '\0'){
 
