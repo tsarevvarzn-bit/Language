@@ -12,6 +12,7 @@
 #define OP_CODE     (TOKENS[IDX].full_value.value.operator_code)
 #define START_POS   (TOKENS[start_idx].position)
 
+
 #define RET_NULL_IF_END                                                             \
     if(IDX == TOK_NUM){                                                             \
             printf(YELLOW_COLOR "End of parsing by end of list\n" DEFAULT_COLOR);   \
@@ -28,14 +29,23 @@
         return NULL;                                                                \
     }                                                           
 
+#define ASSERT_SYNTAX_AND_SKIP(check_value, comment)                                            \
+    ASSERT_SYNTAX(check_value, comment)                                                     \
+    IDX++;
+
+
 #define ASSERT_LANG_TOKEN(check_value, comment)                                                 \
     ASSERT_SYNTAX(IDX != TOK_NUM && TYPE == OPERATOR_NODE && OP_CODE == check_value, comment)  
 
+#define ASSERT_LANG_TOKEN_AND_SKIP(check_value, comment)                                        \
+    ASSERT_LANG_TOKEN(check_value, comment)                                                     \
+    IDX++;
 
 
 node_t* getInit(parsing_context_t* const parsing_context_p){
 
     assert(parsing_context_p);
+    RET_NULL_IF_END
 
     int start_idx = IDX;
     
@@ -43,33 +53,21 @@ node_t* getInit(parsing_context_t* const parsing_context_p){
 
         return NULL;
     }
-
     IDX++;
-    node_t* var = NULL;
 
-    if(IDX != TOK_NUM && TYPE == VARIABLE_NODE){
+    ASSERT_SYNTAX(IDX != TOK_NUM && TYPE == VARIABLE_NODE, "expected name of new var")
+    node_t* var = &(TOKENS[IDX]);
+    IDX++;
 
-        var = &(TOKENS[IDX]);
-        // ASSERT_SYNTAX(! isVarInTable(var->full_value.value.name, VARS), "re-initialization of the variable")
-        IDX++;
-
-    }else{
-
-        printf(RED_COLOR "SYNTAX ERROR: expected name of new var in %d str %d idx\n" DEFAULT_COLOR, POS.str, POS.symbol);
-        printSyntaxError(TXT, POS);
-        IDX = start_idx;
-        return NULL;
-    }
 
     ASSERT_LANG_TOKEN(EQUAL_CODE, "expected = after name of new var")
     IDX++;
 
-    printf("Start to get expr in init\n");
+
     node_t* expr = getExpression(parsing_context_p);
-    printf("End to get expr in init\n");
     ASSERT_SYNTAX(expr != NULL, "expected expression - the value of new variable")
 
-    addVarInTable(OUT_FILE, VARS, TOKENS + start_idx + 1);
+    addVarInTable(OUT_FILE, VARS, var);
 
     printf(YELLOW_COLOR "Detected init on %d str %d idx\n" DEFAULT_COLOR, 
         START_POS.str, START_POS.symbol);
@@ -80,6 +78,7 @@ node_t* getInit(parsing_context_t* const parsing_context_p){
 node_t* getIf(parsing_context_t* const parsing_context_p){
 
     assert(parsing_context_p);
+    RET_NULL_IF_END
 
     int start_idx = IDX;
 
@@ -87,37 +86,19 @@ node_t* getIf(parsing_context_t* const parsing_context_p){
         return NULL;
     IDX++;
 
-    ASSERT_LANG_TOKEN(L_P_ROUND_CODE, "expected '('")
-    IDX++;
+    ASSERT_LANG_TOKEN_AND_SKIP(L_P_ROUND_CODE, "expected '(' after if")
 
     node_t* expr = getExpression(parsing_context_p);
-    if(expr == NULL){
+    ASSERT_SYNTAX(expr, "expected expression - if(...)")
 
-        printf(RED_COLOR "SYNTAX ERROR: expected expression - if(...) in %d str %d idx\n" DEFAULT_COLOR, 
-            POS.str, POS.symbol);
-        printSyntaxError(TXT, POS);
-        IDX = start_idx;
-        return NULL;
-    }
+    ASSERT_LANG_TOKEN_AND_SKIP(R_P_ROUND_CODE, "expected ')' after value of if")
 
-    ASSERT_LANG_TOKEN(R_P_ROUND_CODE, "expected ')'")
-    IDX++;
-
-    ASSERT_LANG_TOKEN(L_P_CURLY_CODE, "expected '{' - begin of code after if")
-    IDX++;
+    ASSERT_LANG_TOKEN_AND_SKIP(L_P_CURLY_CODE, "expected '{' - begin of code after if")
 
     node_t* inside_code = getCommands(parsing_context_p);
-    if(inside_code == NULL){
-
-        printf(RED_COLOR "SYNTAX ERROR: expected commands inside of if(){...} in %d str %d idx\n" DEFAULT_COLOR, 
-            POS.str, POS.symbol);
-        printSyntaxError(TXT, POS);
-        IDX = start_idx;
-        return NULL;
-    }  
-    printf("Token idx: %d, max idx: %d\n", IDX, TOK_NUM);
-    ASSERT_LANG_TOKEN(R_P_CURLY_CODE, "expected '}' after code of if")
-    IDX++;
+    ASSERT_SYNTAX(inside_code, "expected commands inside of if(){...}")
+ 
+    ASSERT_LANG_TOKEN_AND_SKIP(R_P_CURLY_CODE, "expected '}' after code of if")
 
     printf(YELLOW_COLOR "Detected if on %d str %d idx\n" DEFAULT_COLOR, 
         START_POS.str, START_POS.symbol);
@@ -128,13 +109,13 @@ node_t* getIf(parsing_context_t* const parsing_context_p){
 node_t* getVarEqual(parsing_context_t* const parsing_context_p){
 
     assert(parsing_context_p);
+    RET_NULL_IF_END
 
     int start_idx = IDX;
 
-    if(! (TYPE == VARIABLE_NODE || TYPE == VAR_IDX_NODE)){
-
+    if(! (TYPE == VARIABLE_NODE || TYPE == VAR_IDX_NODE))
         return NULL;
-    }
+    
 
     ASSERT_SYNTAX(TYPE == VARIABLE_NODE, "error of parsing, variable with idx before parsing")
 
@@ -144,12 +125,11 @@ node_t* getVarEqual(parsing_context_t* const parsing_context_p){
     
     IDX++;
 
-    ASSERT_LANG_TOKEN(EQUAL_CODE, "expected = before new value of var")
-    IDX++;
+
+    ASSERT_LANG_TOKEN_AND_SKIP(EQUAL_CODE, "expected = before new value of var")
 
     node_t* expr = getExpression(parsing_context_p);
-
-    ASSERT_SYNTAX(expr != NULL, "expected expression - the new value of variable")
+    ASSERT_SYNTAX(expr, "expected expression - the new value of variable")
 
     printf(YELLOW_COLOR "Detected new val of var on %d str %d idx\n" DEFAULT_COLOR, 
         START_POS.str, START_POS.symbol);
@@ -160,19 +140,17 @@ node_t* getVarEqual(parsing_context_t* const parsing_context_p){
 node_t* getOutput(parsing_context_t* const parsing_context_p){
 
     assert(parsing_context_p);
+    RET_NULL_IF_END
 
     int start_idx = IDX;
 
-    if(! (TYPE == OPERATOR_NODE && OP_CODE == OUTPUT_CODE)){
-
+    if(! (TYPE == OPERATOR_NODE && OP_CODE == OUTPUT_CODE))
         return NULL;
-    }
-
+    
     IDX++;
 
     node_t* expr = getExpression(parsing_context_p);
-    
-    ASSERT_SYNTAX(expr != NULL, "expected expression - the value for output")
+    ASSERT_SYNTAX(expr, "expected expression - the value for output")
 
     printf(YELLOW_COLOR "Detected output on %d str %d idx\n" DEFAULT_COLOR, 
         START_POS.str, START_POS.symbol);
@@ -183,19 +161,17 @@ node_t* getOutput(parsing_context_t* const parsing_context_p){
 node_t* getRet(parsing_context_t* const parsing_context_p){
 
     assert(parsing_context_p);
+    RET_NULL_IF_END
 
     int start_idx = IDX;
 
-    if(! (TYPE == OPERATOR_NODE && OP_CODE == FUNC_RET_CODE)){
-
+    if(! (TYPE == OPERATOR_NODE && OP_CODE == FUNC_RET_CODE))
         return NULL;
-    }
 
     IDX++;
 
     node_t* expr = getExpression(parsing_context_p);
-    
-    ASSERT_SYNTAX(expr != NULL, "expected expression - the value for return")
+    ASSERT_SYNTAX(expr, "expected expression - the value for return")
 
     printf(YELLOW_COLOR "Detected return on %d str %d idx\n" DEFAULT_COLOR, 
         START_POS.str, START_POS.symbol);
@@ -208,43 +184,28 @@ node_t* getExpression(parsing_context_t* const parsing_context_p){
     assert(parsing_context_p);
     RET_NULL_IF_END
 
+    int start_idx = IDX;
+
     node_t* left_part = getMulDiv(parsing_context_p);
 
-    if(left_part == NULL || IDX == TOK_NUM){
-
+    if(left_part == NULL || IDX == TOK_NUM)
         return left_part;
-    }
 
     node_t* right_part = NULL;
 
-    operator_codes op_code = OP_CODE;
+    operator_codes operation_op_code = OP_CODE;
 
-    while(TYPE == OPERATOR_NODE && (op_code == ADD_CODE || op_code == SUB_CODE) && IDX != TOK_NUM){
-
-        printf(YELLOW_COLOR "Detect AddSub in %d str %d idx\n" DEFAULT_COLOR, POS.str, POS.symbol);
+    while(TYPE == OPERATOR_NODE && (operation_op_code == ADD_CODE || operation_op_code == SUB_CODE) && IDX != TOK_NUM){
 
         IDX++;
         
-        if(IDX == TOK_NUM){
-
-            printf(RED_COLOR "SYNTAX ERROR: expected part of math expression after + ot - in %d str %d idx\n" DEFAULT_COLOR, 
-                POS.str, POS.symbol);
-            printSyntaxError(TXT, POS);
-            return NULL;
-        }
+        ASSERT_SYNTAX(IDX != TOK_NUM, "expected part of math expression after + or -")
 
         right_part = getMulDiv(parsing_context_p);
 
-        if(op_code == ADD_CODE){
+        left_part  = createOpNode(operation_op_code, POS, left_part, right_part);
 
-            left_part  = createOpNode(ADD_CODE, POS, left_part, right_part);
-
-        }else{
-            
-            left_part  = createOpNode(SUB_CODE, POS, left_part, right_part);
-        }
-
-        op_code = OP_CODE;
+        operation_op_code = OP_CODE;
     }
 
     return left_part;
@@ -255,46 +216,30 @@ node_t* getMulDiv(parsing_context_t* const parsing_context_p){
     assert(parsing_context_p);
     RET_NULL_IF_END
 
+    int start_idx = IDX;
+
     node_t* left_part  = getParenthesis(parsing_context_p);
 
-    if(left_part == NULL || IDX == TOK_NUM){
-
+    if(left_part == NULL || IDX == TOK_NUM)
         return left_part;
-    }
 
     node_t* right_part = NULL;
 
     printf("Try to detect MulDiv in %d str %d symbol\n", POS.str, POS.symbol);
 
-    operator_codes op_code = OP_CODE;
+    operator_codes operation_op_code = OP_CODE;
 
-    while(TYPE == OPERATOR_NODE && (op_code == MUL_CODE || op_code == DIV_CODE) && IDX != TOK_NUM){
-
-        printf(YELLOW_COLOR "Detected MulDiv on %d str %d idx\n" DEFAULT_COLOR, 
-            POS.str, POS.symbol);
+    while(TYPE == OPERATOR_NODE && (operation_op_code == MUL_CODE || operation_op_code == DIV_CODE) && IDX != TOK_NUM){
 
         IDX++;
         
-        if(IDX == TOK_NUM){
-
-            printf(RED_COLOR "SYNTAX ERROR: expected part of math expression after + ot - in %d str %d idx\n" DEFAULT_COLOR, 
-                POS.str, POS.symbol);
-            printSyntaxError(TXT, POS);
-            return NULL;
-        }
+        ASSERT_SYNTAX(IDX != TOK_NUM, "expected part of math expression after * or /")
 
         right_part = getParenthesis(parsing_context_p);
 
-        if(op_code == MUL_CODE){
-            
-            left_part = createOpNode(MUL_CODE, POS, left_part, right_part);
+        left_part  = createOpNode(operation_op_code, POS, left_part, right_part);
 
-        }else{
-
-            left_part = createOpNode(DIV_CODE, POS, left_part, right_part);
-        }
-
-        op_code = OP_CODE;
+        operation_op_code = OP_CODE;
     }
 
     return left_part;
@@ -311,23 +256,11 @@ node_t* getParenthesis(parsing_context_t* const parsing_context_p){
 
     if(TYPE == OPERATOR_NODE && OP_CODE == L_P_ROUND_CODE){
         
-        printf(YELLOW_COLOR "Detected ( in %d str %d idx\n" DEFAULT_COLOR, 
-            POS.str, POS.symbol);
-
         IDX++;
-
-        printf("Try to detect expression after ( in %d str %d idx\n", POS.str, POS.symbol);
 
         val = getExpression(parsing_context_p);
 
-        printf("Try to detect ) in %d str %d idx\n", POS.str, POS.symbol);
-
-        ASSERT_LANG_TOKEN(R_P_CURLY_CODE, "expected ')'")
-
-        printf(YELLOW_COLOR "Detected ) on %d str %d idx\n" DEFAULT_COLOR, 
-            POS.str, POS.symbol);
-        IDX++;
-
+        ASSERT_LANG_TOKEN_AND_SKIP(R_P_CURLY_CODE, "expected ')' in expression")
 
     }else{
 
@@ -341,6 +274,8 @@ node_t* getNumVarInCAll(parsing_context_t* const parsing_context_p){
 
     assert(parsing_context_p);
     RET_NULL_IF_END
+
+    int start_idx = IDX;
 
     node_t* val = NULL;
 
@@ -364,11 +299,7 @@ node_t* getNumVarInCAll(parsing_context_t* const parsing_context_p){
         return val;
     }
 
-    printf(RED_COLOR "SYNTAX ERROR: expected number or var in %d str %d idx\n" DEFAULT_COLOR, 
-        POS.str, POS.symbol);
-    printSyntaxError(TXT, POS);
-
-    return NULL;
+    ASSERT_SYNTAX(0, "expected number, var, in or call")
 }
 
 node_t* getNumber(parsing_context_t* const parsing_context_p){
@@ -382,9 +313,9 @@ node_t* getNumber(parsing_context_t* const parsing_context_p){
 
         printf(YELLOW_COLOR "Detected const on %d str %d idx\n" DEFAULT_COLOR, 
             POS.str, POS.symbol);
-        node_t* new_node = &(TOKENS[IDX]);
+        node_t* new_node_p = &(TOKENS[IDX]);
         IDX++;
-        return new_node;
+        return new_node_p;
     }
 
     return NULL;
@@ -397,16 +328,17 @@ node_t* getVar(parsing_context_t* const parsing_context_p){
 
     int start_idx = IDX;
 
-    ASSERT_SYNTAX(TOKENS[IDX].full_value.node_type != VAR_IDX_NODE, "error of parsing, variable with idx before parsing")
+    ASSERT_SYNTAX(TYPE != VAR_IDX_NODE, "error of parsing, variable with idx before parsing")
 
     if(TYPE == VARIABLE_NODE){
 
         ASSERT_SYNTAX(varToIdx(TOKENS + IDX, VARS), "expected initialization before usage")
         printf(YELLOW_COLOR "Detected var on %d str %d idx\n" DEFAULT_COLOR, 
             POS.str, POS.symbol);
-
+        
+        node_t* new_node_p = &(TOKENS[IDX]);
         IDX++;
-        return &(TOKENS[IDX - 1]);
+        return new_node_p;
     }
 
     return NULL;
@@ -421,9 +353,9 @@ node_t* getInput(parsing_context_t* const parsing_context_p){
 
         printf(YELLOW_COLOR "Detected input on %d str %d idx\n" DEFAULT_COLOR, 
             POS.str, POS.symbol);
-        node_t* new_node = &(TOKENS[IDX]);
+        node_t* new_node_p = &(TOKENS[IDX]);
         IDX++;
-        return new_node;
+        return new_node_p;
     }
 
     return NULL;
@@ -436,15 +368,7 @@ node_t* getCall(parsing_context_t* const parsing_context_p){
 
     int start_idx = IDX;
 
-    // printf("Try to getCall on %d str %d symbol, type: ", POS.str, POS.symbol);
-    // printNodeType(OUT_FILE, TOKENS[IDX].full_value);
-    // printf("\nval: ");
-    // printValueOfNode(OUT_FILE, TOKENS[IDX].full_value);
-
     if((TYPE == OPERATOR_NODE) && (OP_CODE == FUNC_CALL_CODE)){
-
-        printf(YELLOW_COLOR "Detected func call on %d str %d idx\n" DEFAULT_COLOR, 
-            POS.str, POS.symbol);
 
         IDX++;
 
@@ -456,12 +380,12 @@ node_t* getCall(parsing_context_t* const parsing_context_p){
         IDX++;
         
         node_t* param_p = getExpression(parsing_context_p);
-        ASSERT_SYNTAX(param_p != NULL, "expected expression - the value of param for call")
+        ASSERT_SYNTAX(param_p, "expected expression - the value of param for call")
 
         ASSERT_LANG_TOKEN(R_P_ROUND_CODE, "expected ')' after name of function for call")
         IDX++;
 
-        return createOpNode(FUNC_CALL_CODE, POS, func_name, param_p);
+        return createOpNode(FUNC_CALL_CODE, START_POS, func_name, param_p);
     }
 
     return NULL;
@@ -470,18 +394,11 @@ node_t* getCall(parsing_context_t* const parsing_context_p){
 node_t* checkOnEOL(parsing_context_t* const parsing_context_p, node_t* val){
 
     assert(parsing_context_p);
+    RET_NULL_IF_END
 
-    if(! (TYPE == OPERATOR_NODE && OP_CODE == EOL_CODE)){
+    int start_idx = IDX;
 
-        printf(RED_COLOR "SYNTAX ERROR: expected end of command %s in %d str %d symbol\n" DEFAULT_COLOR, 
-            OPERATORS[EOL_CODE].txt_form, POS.str, POS.symbol);
-
-        printSyntaxError(TXT, POS);
-
-        return NULL;
-    }
-
-    IDX++;
+    ASSERT_SYNTAX_AND_SKIP(TYPE == OPERATOR_NODE && OP_CODE == EOL_CODE, "expected ;")
 
     return val;
 }
@@ -509,16 +426,9 @@ bool addVarInTable(FILE* const out_file, char* const vars_array, node_t* node_p)
 
     assert(vars_array);
     assert(node_p);
+    assert(node_p->full_value.node_type == VARIABLE_NODE);
 
     const char* const name = node_p->full_value.value.name;
-
-    if(node_p->full_value.node_type != VARIABLE_NODE){
-
-        printf(RED_COLOR "ERROR: addVarInTable type and value of input node: " DEFAULT_COLOR);
-
-        printNodeType(stdout, node_p->full_value);
-        printValueOfNode(stdout, node_p->full_value);
-    }
 
     for(int i = 0; i < MAX_NUM_OF_VARS; i++){
 
@@ -526,8 +436,10 @@ bool addVarInTable(FILE* const out_file, char* const vars_array, node_t* node_p)
 
             fprintf(out_file, "%d | %s\n", i, name);
             strncpy(vars_array + i * MAX_LEN_OF_VAR_NAME, name, MAX_LEN_OF_VAR_NAME);
+
             node_p->full_value.node_type = VAR_IDX_NODE;
             node_p->full_value.value.idx_in_table_of_names = i;
+            
             return true;
         }
     }

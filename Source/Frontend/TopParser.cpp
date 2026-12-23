@@ -187,7 +187,6 @@ node_t* getCommand(parsing_context_t* const parsing_context_p){
         return checkOnEOL(parsing_context_p, val);
     }
 
-    printf("Can't get command\n");
     return NULL;
 }
 
